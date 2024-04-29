@@ -2,32 +2,19 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 214, 219, 220;
-  --background-end-rgb: 255, 255, 255;
+.bg-gradient {
+  background: linear-gradient(to bottom, #000000, #010007, #020108, #3016B2, #4722CC, #A954FD);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-start-rgb: 0, 0, 0;
-    --background-end-rgb: 0, 0, 0;
-  }
-}
+.shake-vertical{animation:shake-vertical 20s ease-in-out infinite}
+.shake-vertical-reverse{animation:shake-vertical 20s ease-in-out infinite reverse}
+@keyframes shake-vertical{0%,100%{transform:translateY(0)}10%,30%,50%,70%{transform:translateY(-8px)}20%,40%,60%{transform:translateY(8px)}80%{transform:translateY(6.4px)}90%{transform:translateY(-6.4px)}}
 
-body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
-}
+.grow { transition: all .2s ease-in-out; }
+.grow:hover { transform: scale(1.2); }
 
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
-  }
-}
+.slide-in-bottom{animation:slide-in-bottom .2s ease-in both}
+.slide-in-bottom-reverse{animation:slide-in-bottom .2s ease-in both reverse}
+@keyframes slide-in-bottom{0%{transform:translateY(15px);opacity:0}100%{transform:translateY(0);opacity:1}}
+
+
