@@ -6,6 +6,18 @@
   background: linear-gradient(to bottom, #000000, #010007, #020108, #3016B2, #4722CC, #A954FD);
 }
 
+.btn-gradient {
+  background: linear-gradient(93.55deg, #EB42F9 0%, #2E49D4 48.58%, #2059EE 100.17%);
+}
+
+.border-gradient {
+  border-bottom: 2px solid transparent;
+  border-image: linear-gradient(93.55deg, #EB42F9 0%, #2E49D4 48.58%, #2059EE 100.17%) 1;
+  border-image-slice: 1;
+}
+
+
+
 .shake-vertical{animation:shake-vertical 20s ease-in-out infinite}
 .shake-vertical-reverse{animation:shake-vertical 20s ease-in-out infinite reverse}
 @keyframes shake-vertical{0%,100%{transform:translateY(0)}10%,30%,50%,70%{transform:translateY(-8px)}20%,40%,60%{transform:translateY(8px)}80%{transform:translateY(6.4px)}90%{transform:translateY(-6.4px)}}
@@ -16,5 +28,3 @@
 .slide-in-bottom{animation:slide-in-bottom .2s ease-in both}
 .slide-in-bottom-reverse{animation:slide-in-bottom .2s ease-in both reverse}
 @keyframes slide-in-bottom{0%{transform:translateY(15px);opacity:0}100%{transform:translateY(0);opacity:1}}
-
-
