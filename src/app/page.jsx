@@ -15,8 +15,6 @@ import telegram from "./assets/socials/telegram.svg";
 import twitter from "./assets/socials/twitter.svg";
 import "./globals.css";
 
-import select from "./assets/sounds/selected.wav"
-
 import { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import gsap from "gsap";
@@ -117,11 +115,6 @@ export default function Home() {
     return feature;
   };
 
-  const playSound = () => {
-    const audio = new Audio(select); 
-    audio.play();
-  };
-
   return (
     <div className="h-screen w-screen bg-gradient ">
       <div
@@ -166,7 +159,6 @@ export default function Home() {
                   setIsAnimating(true);
                   if (selectedFeature == "all") animateMenu(index);
                   setSelectedFeature(illustration.id);
-                  playSound()
                 }}
                 className={`${
                   selectedFeature != illustration.id ? "shake-vertical" : ""
