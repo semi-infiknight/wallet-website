@@ -1,7 +1,6 @@
 "use client";
-import useSound from 'use-sound';
+import useSound from "use-sound";
 import Image from "next/image";
-import ellipsis from "./assets/bg-ellipse.svg";
 import dappConnection from "./assets/cropped-illustrations/dapp-connection.png";
 import gasless from "./assets/cropped-illustrations/gassless.png";
 import multichain from "./assets/cropped-illustrations/multichain.png";
@@ -11,8 +10,8 @@ import line from "./assets/line.svg";
 import logo from "./assets/walletx.png";
 import close from "./assets/close.svg";
 
-import select from './assets/sounds/selected.wav'
-import unselect from './assets/sounds/unselected.wav'
+import select from "./assets/sounds/selected.wav";
+import unselect from "./assets/sounds/unselected.wav";
 
 import discord from "./assets/socials/discord.svg";
 import telegram from "./assets/socials/telegram.svg";
@@ -24,12 +23,11 @@ import { motion } from "framer-motion";
 import gsap from "gsap";
 
 export default function Home() {
-  const [hoveredState, setHoveredState] = useState("");
   const [isAnimating, setIsAnimating] = useState(false);
   const [selectedFeature, setSelectedFeature] = useState("all");
 
-    const [play] = useSound(select);
-    const [playUnselect] = useSound(unselect);
+  const [play] = useSound(select, { volume: 0.25 });
+  const [playUnselect] = useSound(unselect, { volume: 0.25 });
 
   const illustrations = [
     {
@@ -39,17 +37,16 @@ export default function Home() {
       about:
         "Transcend blockchain boundaries and effortlessly manage your assets across multiple chains. Unlock the full potential of DecentralizedFinance (Defi) by swapping and bridging your assets across chains effortlessly.",
       css: "mb-[-5em]",
-      imgCss: ""
-      },
+      imgCss: "",
+    },
     {
       id: "gasless",
       image: gasless,
       name: "Gasless",
       about:
         "Enjoy the freedom of transacting onchain gasless using our cutting edge ad driven solution",
-        css: "ml-[-6em] mb-[5em]",
-        imgCss: ""
-
+      css: "ml-[-6em] mb-[5em]",
+      imgCss: "",
     },
     {
       id: "stateOfArt",
@@ -58,8 +55,8 @@ export default function Home() {
       about:
         "WalletX uses passkeys to authenticate the user and to sign transactions ensuring that your wallet is non-custordial and your assets are completely in your control",
       css: "ml-[-8em] mb-[-8em]",
-      imgCss: "p-10"
-      },
+      imgCss: "p-10",
+    },
     {
       id: "smartwallet",
       image: smartWallet,
@@ -67,9 +64,8 @@ export default function Home() {
       about:
         "Your wallets are built on top of ERC4337 (Account Abstraction) enabling you to batch your transactions and pay for transactoins using the ERC20 token of your choice along with many other features.",
       css: "ml-[-6em] mb-[5em]",
-      imgCss: ""
-      // css: "ml-[-16em] mb-[5em]"
-      },
+      imgCss: "",
+    },
     {
       id: "dappConnection",
       image: dappConnection,
@@ -77,9 +73,8 @@ export default function Home() {
       about:
         "WalletX being a browser extension wallet allows you to seamlessly connect  to your favourite dApps and explore the depths of the web3 ecosystem.",
       css: "ml-[-3em] mb-[-5em]",
-      imgCss: "p-0 pb-6"
-      // css: "ml-[-12em] mb-[-5em]"
-      },
+      imgCss: "p-0 pb-6",
+    },
   ];
 
   const iconsRef = useRef([]);
@@ -142,7 +137,7 @@ export default function Home() {
           if (selectedFeature != "all") {
             setSelectedFeature("all");
             animateMenu(null, true);
-            playUnselect()
+            playUnselect();
           }
           setIsAnimating(false);
         }}
@@ -170,14 +165,11 @@ export default function Home() {
               ref={(element) => (iconsRef.current[index] = element)}
             >
               <div
-                onMouseEnter={() => setHoveredState(illustration.id)}
-                onMouseLeave={() => setHoveredState("")}
                 onClick={() => {
                   setIsAnimating(true);
                   if (selectedFeature == "all") animateMenu(index);
                   if (selectedFeature == "all") play();
                   setSelectedFeature(illustration.id);
-                  
                 }}
                 className={`${
                   selectedFeature != illustration.id ? "shake-vertical" : ""
@@ -185,7 +177,9 @@ export default function Home() {
               >
                 <Image
                   src={illustration.image}
-                  className={`${selectedFeature == illustration.id ? "shake-rotate" : "grow"} h-[17em] w-fit p-6 ${illustration.imgCss}`}
+                  className={`${
+                    selectedFeature == illustration.id ? "shake-rotate" : "grow"
+                  } h-[17em] w-fit p-6 ${illustration.imgCss}`}
                   alt="multi-chain"
                 />
                 <p
@@ -194,7 +188,7 @@ export default function Home() {
                       ? "font-semibold w-fit text-white whitespace-nowrap px-2 py-1 absolute right-[50%] translate-x-[50%] bottom-[-2em]"
                       : "hidden"
                   }
-                > 
+                >
                   {illustration.name}
                 </p>
               </div>
@@ -238,7 +232,7 @@ export default function Home() {
           <div>
             <Image
               onClick={() => {
-                playUnselect()
+                playUnselect();
                 if (selectedFeature != "all") {
                   setSelectedFeature("all");
                   animateMenu(null, true);
