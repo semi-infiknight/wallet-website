@@ -1,14 +1,18 @@
 "use client";
+import useSound from 'use-sound';
 import Image from "next/image";
 import ellipsis from "./assets/bg-ellipse.svg";
-import dappConnection from "./assets/illustrations/dapp-connection.png";
-import gasless from "./assets/illustrations/gasless.png";
-import multichain from "./assets/illustrations/multichain.png";
-import smartWallet from "./assets/illustrations/smart-wallets.png";
-import stateOfArt from "./assets/illustrations/state-of-art.png";
+import dappConnection from "./assets/cropped-illustrations/dapp-connection.png";
+import gasless from "./assets/cropped-illustrations/gassless.png";
+import multichain from "./assets/cropped-illustrations/multichain.png";
+import smartWallet from "./assets/cropped-illustrations/smart-wallets.png";
+import stateOfArt from "./assets/cropped-illustrations/state-of-art.png";
 import line from "./assets/line.svg";
 import logo from "./assets/walletx.png";
 import close from "./assets/close.svg";
+
+import select from './assets/sounds/selected.wav'
+import unselect from './assets/sounds/unselected.wav'
 
 import discord from "./assets/socials/discord.svg";
 import telegram from "./assets/socials/telegram.svg";
@@ -24,6 +28,9 @@ export default function Home() {
   const [isAnimating, setIsAnimating] = useState(false);
   const [selectedFeature, setSelectedFeature] = useState("all");
 
+    const [play] = useSound(select);
+    const [playUnselect] = useSound(unselect);
+
   const illustrations = [
     {
       id: "multichain",
@@ -31,6 +38,18 @@ export default function Home() {
       name: "MultiChain",
       about:
         "Transcend blockchain boundaries and effortlessly manage your assets across multiple chains. Unlock the full potential of DecentralizedFinance (Defi) by swapping and bridging your assets across chains effortlessly.",
+      css: "mb-[-5em]",
+      imgCss: ""
+      },
+    {
+      id: "gasless",
+      image: gasless,
+      name: "Gasless",
+      about:
+        "Enjoy the freedom of transacting onchain gasless using our cutting edge ad driven solution",
+        css: "ml-[-6em] mb-[5em]",
+        imgCss: ""
+
     },
     {
       id: "stateOfArt",
@@ -38,28 +57,29 @@ export default function Home() {
       name: "State of Art",
       about:
         "WalletX uses passkeys to authenticate the user and to sign transactions ensuring that your wallet is non-custordial and your assets are completely in your control",
-    },
+      css: "ml-[-8em] mb-[-8em]",
+      imgCss: "p-10"
+      },
     {
       id: "smartwallet",
       image: smartWallet,
       name: "Smart Wallet",
       about:
         "Your wallets are built on top of ERC4337 (Account Abstraction) enabling you to batch your transactions and pay for transactoins using the ERC20 token of your choice along with many other features.",
-    },
+      css: "ml-[-6em] mb-[5em]",
+      imgCss: ""
+      // css: "ml-[-16em] mb-[5em]"
+      },
     {
       id: "dappConnection",
       image: dappConnection,
       name: "Dapp Connection",
       about:
         "WalletX being a browser extension wallet allows you to seamlessly connect  to your favourite dApps and explore the depths of the web3 ecosystem.",
-    },
-    {
-      id: "gasless",
-      image: gasless,
-      name: "Gasless",
-      about:
-        "Enjoy the freedom of transacting onchain gasless using our cutting edge ad driven solution",
-    },
+      css: "ml-[-3em] mb-[-5em]",
+      imgCss: "p-0 pb-6"
+      // css: "ml-[-12em] mb-[-5em]"
+      },
   ];
 
   const iconsRef = useRef([]);
@@ -122,15 +142,12 @@ export default function Home() {
           if (selectedFeature != "all") {
             setSelectedFeature("all");
             animateMenu(null, true);
+            playUnselect()
           }
           setIsAnimating(false);
         }}
         className="h-full w-full flex flex-col justify-around items-center overflow-hidden"
       >
-        <div className="absolute h-screen w-screen flex justify-center items-center blur-[60px]">
-          <Image src={ellipsis} className="h-[50vh] w-fit" alt="state-of-art" />
-        </div>
-
         <div
           className={
             selectedFeature != "all" ? "slide-out-top" : "slide-in-top"
@@ -140,7 +157,7 @@ export default function Home() {
           <a
             href="https://chromewebstore.google.com/detail/walletx-a-gasless-smart-w/mdjjoodeandllhefapdpnffjolechflh"
             target="_blank"
-            className="px-6 py-1 text-white w-fit rounded btn-gradient block mx-auto text-sm mt-4"
+            className="px-6 py-1 text-white font-bold w-fit rounded btn-gradient block mx-auto text-sm mt-4"
           >
             Download Now
           </a>
@@ -149,7 +166,7 @@ export default function Home() {
         <div className="flex w-fit h-[30%] relative items-center">
           {illustrations.map((illustration, index) => (
             <div
-              className="w-fit cursor-pointer"
+              className="w-fit cursor-pointer "
               ref={(element) => (iconsRef.current[index] = element)}
             >
               <div
@@ -158,27 +175,28 @@ export default function Home() {
                 onClick={() => {
                   setIsAnimating(true);
                   if (selectedFeature == "all") animateMenu(index);
+                  if (selectedFeature == "all") play();
                   setSelectedFeature(illustration.id);
+                  
                 }}
                 className={`${
                   selectedFeature != illustration.id ? "shake-vertical" : ""
-                }`}
+                } ${illustration.css}`}
               >
+                <Image
+                  src={illustration.image}
+                  className={`${selectedFeature == illustration.id ? "shake-rotate" : "grow"} h-[17em] w-fit p-6 ${illustration.imgCss}`}
+                  alt="multi-chain"
+                />
                 <p
                   className={
-                    hoveredState == illustration.id &&
                     selectedFeature != illustration.id
-                      ? "font-semibold w-fit text-white whitespace-nowrap border-gradient border-b-2 px-2 py-1 absolute right-[50%] translate-x-[50%] top-[-6em]"
+                      ? "font-semibold w-fit text-white whitespace-nowrap px-2 py-1 absolute right-[50%] translate-x-[50%] bottom-[-2em]"
                       : "hidden"
                   }
                 > 
                   {illustration.name}
                 </p>
-                <Image
-                  src={illustration.image}
-                  className={`${selectedFeature == illustration.id ? "shake-rotate" : "grow"} h-[14rem] w-fit `}
-                  alt="multi-chain"
-                />
               </div>
             </div>
           ))}
@@ -243,7 +261,7 @@ export default function Home() {
             <a
               href="https://chromewebstore.google.com/detail/walletx-a-gasless-smart-w/mdjjoodeandllhefapdpnffjolechflh"
               target="_blank"
-              className="bg-white px-4 py-2 w-fit text-black mx-auto rounded"
+              className="bg-white px-4 py-2 w-fit text-black mx-auto font-bold rounded"
             >
               Download
             </a>
