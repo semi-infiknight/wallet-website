@@ -216,7 +216,7 @@ export default function Home() {
               <Image src={telegram} className="h-8 w-fit" alt="telegram" />
             </a>
             <a
-              href="https://discord.gg/ucHHTkty"
+              href="https://discord.gg/zshAZpdVtf"
               target="_blank"
               onClick={() => console.log("clicked")}
             >
@@ -238,6 +238,7 @@ export default function Home() {
           <div>
             <Image
               onClick={() => {
+                playUnselect()
                 if (selectedFeature != "all") {
                   setSelectedFeature("all");
                   animateMenu(null, true);
