@@ -1,268 +1,204 @@
 "use client";
+import React, { useState } from "react";
+import { motion } from "framer-motion";
 import useSound from "use-sound";
 import Image from "next/image";
-import dappConnection from "./assets/cropped-illustrations/dapp-connection.png";
-import gasless from "./assets/cropped-illustrations/gassless.png";
-import multichain from "./assets/cropped-illustrations/multichain.png";
-import smartWallet from "./assets/cropped-illustrations/smart-wallets.png";
-import stateOfArt from "./assets/cropped-illustrations/state-of-art.png";
-import line from "./assets/line.svg";
+import illustrations from "./constants/illustration";
+
 import logo from "./assets/walletx.png";
-import close from "./assets/close.svg";
+import line from "./assets/line.svg";
+import twitter from "./assets/socials/twitter.svg";
+import discord from "./assets/socials/discord.svg";
+import telegram from "./assets/socials/telegram.svg";
+import Sidebar from "./components/Sidebar";
 
 import select from "./assets/sounds/selected.wav";
 import unselect from "./assets/sounds/unselected.wav";
 
-import discord from "./assets/socials/discord.svg";
-import telegram from "./assets/socials/telegram.svg";
-import twitter from "./assets/socials/twitter.svg";
-import "./globals.css";
-
-import { useRef, useState } from "react";
-import { motion } from "framer-motion";
-import gsap from "gsap";
+import dragStart from "./assets/sounds/dragStart.wav";
+import dragEnd from "./assets/sounds/dragEnd.wav";
 
 export default function Home() {
-  const [isAnimating, setIsAnimating] = useState(false);
-  const [selectedFeature, setSelectedFeature] = useState("all");
+  const [selectedFeature, setSelectedFeature] = useState("");
+  const [hovered, setHovered] = useState("");
 
-  const [play] = useSound(select, { volume: 0.25 });
+  const [playSelect] = useSound(select, { volume: 0.25 });
   const [playUnselect] = useSound(unselect, { volume: 0.25 });
 
-  const illustrations = [
-    {
-      id: "multichain",
-      image: multichain,
-      name: "MultiChain",
-      about:
-        "Transcend blockchain boundaries and effortlessly manage your assets across multiple chains. Unlock the full potential of DecentralizedFinance (Defi) by swapping and bridging your assets across chains effortlessly.",
-      css: "mb-[-5em]",
-      imgCss: "",
-    },
-    {
-      id: "gasless",
-      image: gasless,
-      name: "Gasless",
-      about:
-        "Enjoy the freedom of transacting onchain gasless using our cutting edge ad driven solution",
-      css: "ml-[-6em] mb-[5em]",
-      imgCss: "",
-    },
-    {
-      id: "stateOfArt",
-      image: stateOfArt,
-      name: "State of Art",
-      about:
-        "WalletX uses passkeys to authenticate the user and to sign transactions ensuring that your wallet is non-custordial and your assets are completely in your control",
-      css: "ml-[-8em] mb-[-8em]",
-      imgCss: "p-10",
-    },
-    {
-      id: "smartwallet",
-      image: smartWallet,
-      name: "Smart Wallet",
-      about:
-        "Your wallets are built on top of ERC4337 (Account Abstraction) enabling you to batch your transactions and pay for transactoins using the ERC20 token of your choice along with many other features.",
-      css: "ml-[-6em] mb-[5em]",
-      imgCss: "",
-    },
-    {
-      id: "dappConnection",
-      image: dappConnection,
-      name: "Dapp Connection",
-      about:
-        "WalletX being a browser extension wallet allows you to seamlessly connect  to your favourite dApps and explore the depths of the web3 ecosystem.",
-      css: "ml-[-3em] mb-[-5em]",
-      imgCss: "p-0 pb-6",
-    },
-  ];
+  const [playDragStart] = useSound(dragStart, { volume: 0.25 });
+  const [playDragEnd] = useSound(dragEnd, { volume: 0.25 });
 
-  const iconsRef = useRef([]);
-
-  const animateMenu = (elementIndex, revert = false) => {
-    if (isAnimating) return;
-
-    if (revert) {
-      console.log("reverting all");
-      gsap.to(iconsRef.current, {
-        x: 0,
-        scale: 1,
-        transform: "none",
-        opacity: 1,
-        duration: elementIndex > 3 ? 1 : 0.5,
-        ease: "power4.out",
-        onComplete: () => setIsAnimating(false),
-      });
-      return;
-    } else {
-      console.log("animating ", elementIndex);
-
-      const element = iconsRef.current[elementIndex];
-
-      const leftPosi = 0;
-      const leftOfElement = element.getBoundingClientRect().left;
-      const distanceToMove = leftPosi - leftOfElement + 300;
-
-      gsap.to(iconsRef.current, {
-        x: 0,
-        scale: 0,
-        opacity: 0,
-      });
-
-      gsap.to(element, {
-        x: distanceToMove,
-        scale: 1.3,
-        opacity: 1,
-        duration: elementIndex >= 2 ? 0.7 : 1,
-        ease: "power4.out",
-        onComplete: () => {
-          setIsAnimating(false);
-          console.log("Animating Single Element");
-        },
-      });
-    }
-  };
-
-  const getFeatureDetails = (id) => {
+  const getFeatureDetails = (name) => {
     const feature = illustrations.find(
-      (illustration) => illustration.id === id
+      (illustration) => illustration.name === name
     );
     return feature;
   };
 
-  return (
-    <div className="h-screen w-screen bg-gradient ">
-      <div
-        onClick={() => {
-          if (selectedFeature != "all") {
-            setSelectedFeature("all");
-            animateMenu(null, true);
-            playUnselect();
-          }
-          setIsAnimating(false);
-        }}
-        className="h-full w-full flex flex-col justify-around items-center overflow-hidden"
-      >
-        <div
-          className={
-            selectedFeature != "all" ? "slide-out-top" : "slide-in-top"
-          }
-        >
-          <Image src={logo} className="h-12 w-fit" alt="WalletX" />
-          <a
-            href="https://chromewebstore.google.com/detail/walletx-a-gasless-smart-w/mdjjoodeandllhefapdpnffjolechflh"
-            target="_blank"
-            className="px-6 py-1 text-white font-bold w-fit rounded btn-gradient block mx-auto text-sm mt-4"
-          >
-            Download Now
-          </a>
-        </div>
+  const closeBtn = () => {
+    setSelectedFeature("");
+  };
 
-        <div className="flex w-fit h-[30%] relative items-center">
-          {illustrations.map((illustration, index) => (
-            <div
-              className="w-fit cursor-pointer "
-              ref={(element) => (iconsRef.current[index] = element)}
+  const slideInTopVariants = {
+    hidden: { y: -500, opacity: 0 },
+    visible: { y: 0, opacity: 1 },
+  };
+
+  const slideOutTopVariants = {
+    hidden: { y: 0, opacity: 1 },
+    visible: { y: -500, opacity: 0 },
+  };
+
+  const slideInBottomVariants = {
+    hidden: { y: 0, opacity: 1 },
+    visible: { y: 500, opacity: 0 },
+  };
+
+  const slideOutBottomVariants = {
+    hidden: { y: 500, opacity: 0 },
+    visible: { y: 0, opacity: 1 },
+  };
+
+  return (
+    <motion.div className="h-screen w-screen overflow-y-hidden flex gap-4 flex-col p-4 justify-around relative items-center bg-gradient">
+      <motion.div
+        className=""
+        variants={selectedFeature ? slideInTopVariants : slideOutTopVariants}
+        initial="0"
+        animate="hidden"
+        transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
+      >
+        <Image src={logo} className="h-12 w-fit" alt="WalletX" />
+        <a
+          href="https://chromewebstore.google.com/detail/walletx-a-gasless-smart-w/mdjjoodeandllhefapdpnffjolechflh"
+          target="_blank"
+          className="px-6 py-1 text-white font-bold w-fit rounded btn-gradient block mx-auto text-sm mt-4"
+        >
+          Download Now
+        </a>
+      </motion.div>
+
+      <motion.div className="flex h-min lg:flex-nowrap lg:p-0 p-4 md:p-0 flex-wrap items-center justify-center ">
+        {illustrations.map((illustration, index) => (
+          <motion.div
+            onClick={() => {setSelectedFeature(illustration.name); playSelect()}}
+            
+            key={index}
+            className={`flex flex-col items-center w-1/2 xl:w-fit mb-2  cursor-pointer
+            ${selectedFeature == illustration.name && "absolute mt-[-2em]"}
+            ${selectedFeature == illustration.name && illustration.imgTranslate}
+            ${!selectedFeature && illustration.css}
+            ${
+              selectedFeature &&
+              selectedFeature != illustration.name &&
+              "hidden "
+            }
+            `}
+            animate={{
+              scale:
+                hovered === illustration.name &&
+                selectedFeature !== illustration.name
+                  ? 1.1
+                  : 1,
+
+              translateY:
+                selectedFeature !== illustration.name
+                  ? index % 2 === 0
+                    ? [5, 0]
+                    : [0, 5]
+                  : 0,
+
+              transition: {
+                translateY: {
+                  duration: hovered !== illustration.name ? 2 : undefined,
+                  repeat: hovered !== illustration.name ? Infinity : undefined,
+                  repeatType:
+                    hovered !== illustration.name ? "reverse" : undefined,
+                  ease: hovered !== illustration.name ? "easeInOut" : undefined,
+                },
+              },
+            }}
+            onHoverStart={() => setHovered(illustration.name)}
+            onHoverEnd={() => setHovered("")}
+          >
+            <motion.div
+              animate={{
+                rotate: selectedFeature ? [0, 6, -6, 6, -6, 0] : 0,
+              }}
+              transition={{
+                duration: selectedFeature ? 6 : 0,
+                repeat: selectedFeature ? Infinity : 0,
+                repeatType: selectedFeature ? "loop" : "none",
+                ease: selectedFeature ? "easeInOut" : "linear",
+              }}
             >
-              <div
-                onClick={() => {
-                  setIsAnimating(true);
-                  if (selectedFeature == "all") animateMenu(index);
-                  if (selectedFeature == "all") play();
-                  setSelectedFeature(illustration.id);
+              <motion.div
+                className="z-60"
+                animate={{
+                  scale: selectedFeature === illustration.name ? 1.5 : 1,
                 }}
-                className={`${
-                  selectedFeature != illustration.id ? "shake-vertical" : ""
-                } ${illustration.css}`}
+                drag={!selectedFeature && true}
+                dragConstraints={{ top: 0, bottom: 0, right: 0, left: 0 }}
+                dragTransition={{ bounceStiffness: 600, bounceDamping: 20 }}
+                dragElastic={0.5}
+                whileDrag={{ cursor: "grabbing" }}
               >
                 <Image
                   src={illustration.image}
-                  className={`${
-                    selectedFeature == illustration.id ? "shake-rotate" : "grow"
-                  } h-[17em] w-fit p-6 ${illustration.imgCss}`}
-                  alt="multi-chain"
+                  className={`max-h-[10rem] lg:max-h-[15rem] md:max-h-[11rem] lg:p-0  w-fit object-scale-down ${illustration.imgCss}`}
+                  alt={illustration.name}
+                  key={index}
+                  style={{ userSelect: "none" }}
+                  draggable="false"
                 />
-                <p
-                  className={
-                    selectedFeature != illustration.id
-                      ? "font-semibold w-fit text-white whitespace-nowrap px-2 py-1 absolute right-[50%] translate-x-[50%] bottom-[-2em]"
-                      : "hidden"
-                  }
-                >
-                  {illustration.name}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
+              </motion.div>
+            </motion.div>
 
-        <div
-          className={`${
-            selectedFeature != "all" ? "slide-out-bottom" : "slide-in-bottom "
-          } flex flex-col items-center z-10`}
-        >
-          <Image src={line} className="  w-[40vw]" alt="state-of-art" />
-          <div className="flex gap-12 mt-4">
-            <a href="https://twitter.com/getWalletX" target="_blank">
-              <Image src={twitter} className="h-8 w-fit" alt="twitter" />
-            </a>
-            <a href="https://t.me/getWalletX" target="_blank">
-              <Image src={telegram} className="h-8 w-fit" alt="telegram" />
-            </a>
-            <a
-              href="https://discord.gg/zshAZpdVtf"
-              target="_blank"
-              onClick={() => console.log("clicked")}
-            >
-              <Image src={discord} className="h-8 w-fit" alt="discord" />
-            </a>
-          </div>
-        </div>
-      </div>
-
-      {/* SIDEBAR  */}
-
-      {selectedFeature != "all" && (
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1, transition: { delay: 0.2 } }}
-          exit={{ opacity: 0 }}
-          className="w-1/2 py-[12rem]  h-full absolute flex top-0 right-0 text-white bg-white bg-opacity-40 z-50"
-        >
-          <div>
-            <Image
-              onClick={() => {
-                playUnselect();
-                if (selectedFeature != "all") {
-                  setSelectedFeature("all");
-                  animateMenu(null, true);
-                }
-                setIsAnimating(false);
-              }}
-              src={close}
-              className="h-10 w-fit mx-12 cursor-pointer"
-              alt="close"
-            />
-          </div>
-          <div className="flex flex-col justify-between w-fit mr-[5rem]">
-            <div>
-              <p className="text-5xl font-bold">
-                {getFeatureDetails(selectedFeature)?.name}
+            {!selectedFeature && (
+              <p className="text-center text-white font-semibold pt-2 ">
+                {illustration.name}
               </p>
-              <p className="text-2xl mt-[5rem]">
-                {getFeatureDetails(selectedFeature)?.about}
-              </p>
-            </div>
-            <a
-              href="https://chromewebstore.google.com/detail/walletx-a-gasless-smart-w/mdjjoodeandllhefapdpnffjolechflh"
-              target="_blank"
-              className="bg-white px-4 py-2 w-fit text-black mx-auto font-bold rounded"
-            >
-              Download
-            </a>
-          </div>
-        </motion.div>
+            )}
+          </motion.div>
+        ))}
+      </motion.div>
+
+      {selectedFeature && (
+        <Sidebar
+          name={getFeatureDetails(selectedFeature)?.name}
+          about={getFeatureDetails(selectedFeature)?.about}
+          closeBtn={closeBtn}
+        />
       )}
-    </div>
+
+      <motion.div
+        className={`${
+          selectedFeature != "all" ? "slide-out-bottom" : "slide-in-bottom "
+        } flex flex-col items-center z-10`}
+        variants={
+          selectedFeature ? slideOutBottomVariants : slideInBottomVariants
+        }
+        initial="0"
+        animate="hidden"
+        transition={{ duration: 0.3, ease: [0.55, 0.085, 0.68, 0.53] }}
+      >
+        <Image src={line} className="  w-[40vw]" alt="state-of-art" />
+        <div className="flex gap-12 mt-4">
+          <a href="https://twitter.com/getWalletX" target="_blank">
+            <Image src={twitter} className="h-8 w-fit" alt="twitter" />
+          </a>
+          <a href="https://t.me/getWalletX" target="_blank">
+            <Image src={telegram} className="h-8 w-fit" alt="telegram" />
+          </a>
+          <a
+            href="https://discord.gg/zshAZpdVtf"
+            target="_blank"
+            onClick={() => console.log("clicked")}
+          >
+            <Image src={discord} className="h-8 w-fit" alt="discord" />
+          </a>
+        </div>
+      </motion.div>
+    </motion.div>
   );
 }
