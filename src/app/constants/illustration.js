@@ -52,7 +52,7 @@ const illustrations = [
       about:
         "WalletX being a browser extension wallet allows you to seamlessly connect  to your favourite dApps and explore the depths of the web3 ecosystem.",
       css: "lg:ml-[-3em] lg:mb-[-5em]",
-      imgCss: "max-h-[17em]",
+      imgCss: "max-h-[9em] md:max-h-[11rem] lg:max-h-[15rem]",
       imgTranslate: "lg:left-[20vw]"
     },
   ];

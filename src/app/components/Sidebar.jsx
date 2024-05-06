@@ -8,9 +8,13 @@ import unselect from "../assets/sounds/unselected.wav";
 const Sidebar = ({ name, about, closeBtn }) => {
   const [playUnselect] = useSound(unselect, { volume: 0.25 });
 
+  function handleClick(event) {
+    event.stopPropagation();
+}
 
   return (
     <motion.div
+    onClick={handleClick}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1, transition: {duration: 0.5}}}
       exit={{ opacity: 0 }}

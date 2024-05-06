@@ -17,6 +17,7 @@ import unselect from "./assets/sounds/unselected.wav";
 
 import dragStart from "./assets/sounds/dragStart.wav";
 import dragEnd from "./assets/sounds/dragEnd.wav";
+import Link from "next/link";
 
 export default function Home() {
   const [selectedFeature, setSelectedFeature] = useState("");
@@ -60,7 +61,7 @@ export default function Home() {
   };
 
   return (
-    <motion.div className="h-screen w-screen overflow-y-hidden flex gap-4 flex-col p-4 justify-around relative items-center bg-gradient">
+    <motion.div onClick={()=>{selectedFeature && setSelectedFeature(""); selectedFeature && playUnselect()}} className="h-screen w-screen overflow-y-hidden flex gap-4 flex-col p-4 justify-around relative items-center bg-gradient">
       <motion.div
         className=""
         variants={selectedFeature ? slideInTopVariants : slideOutTopVariants}
@@ -81,8 +82,10 @@ export default function Home() {
       <motion.div className="flex h-min lg:flex-nowrap lg:p-0 p-4 md:p-0 flex-wrap items-center justify-center ">
         {illustrations.map((illustration, index) => (
           <motion.div
-            onClick={() => {setSelectedFeature(illustration.name); playSelect()}}
-            
+            onClick={() => {
+              setSelectedFeature(illustration.name);
+              selectedFeature == "" && playSelect();
+            }}
             key={index}
             className={`flex flex-col items-center w-1/2 xl:w-fit mb-2  cursor-pointer
             ${selectedFeature == illustration.name && "absolute mt-[-2em]"}
@@ -145,12 +148,12 @@ export default function Home() {
               >
                 <Image
                   src={illustration.image}
-                  className={`max-h-[10rem] lg:max-h-[15rem] md:max-h-[11rem] lg:p-0  w-fit object-scale-down ${illustration.imgCss}`}
+                  className={`max-h-[10rem] lg:max-h-[13rem] md:max-h-[11rem] lg:p-0  w-fit object-scale-down ${illustration.imgCss}`}
                   alt={illustration.name}
                   key={index}
                   style={{ userSelect: "none" }}
                   draggable="false"
-                />
+                  />
               </motion.div>
             </motion.div>
 
@@ -182,7 +185,7 @@ export default function Home() {
         animate="hidden"
         transition={{ duration: 0.3, ease: [0.55, 0.085, 0.68, 0.53] }}
       >
-        <Image src={line} className="  w-[40vw]" alt="state-of-art" />
+        <Image src={line} className=" w-[40vw]" alt="state-of-art" />
         <div className="flex gap-12 mt-4">
           <a href="https://twitter.com/getWalletX" target="_blank">
             <Image src={twitter} className="h-8 w-fit" alt="twitter" />
@@ -197,6 +200,11 @@ export default function Home() {
           >
             <Image src={discord} className="h-8 w-fit" alt="discord" />
           </a>
+        </div>
+        <div className="flex justify-center items-center gap-1 mt-4 mb-4  md:mb-0">
+          <span className="h-1 w-1 rounded-full bg-white "></span>
+          <Link href="/team" className="text-sm font-semibold text-white">TEAM</Link>
+          <span className="h-1 w-1 rounded-full bg-white "></span>
         </div>
       </motion.div>
     </motion.div>
