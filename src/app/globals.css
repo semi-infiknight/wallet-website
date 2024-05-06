@@ -2,6 +2,22 @@
 @tailwind components;
 @tailwind utilities;
 
+
+@font-face {
+  font-family: "Poppins";
+  src: url("./assets/fonts/Poppins-Regular.ttf");
+  font-display: "swap";
+  font-weight: 500;
+}
+
+body,
+body * {
+  font-family: "Poppins", sans-serif;
+  font-style: normal;
+
+  font-weight: normal;
+}
+
 .bg-gradient {
   background: linear-gradient(
     to bottom,
@@ -36,4 +52,23 @@
 ::selection { 
   color: white;
   background: #9d6cff
+}
+
+
+.image-translate-css{
+
+left:20vw;
+
+
+
+@media (min-width:300px){
+  top: 20vh;
+}
+@media (min-width:1024px){
+  left: 2vw;
+  top: 30vh;
+}
+@media (min-width:1270px){
+  left:20vw
+}
 }
