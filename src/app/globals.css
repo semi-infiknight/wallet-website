@@ -9,3 +9,22 @@
 .btn-gradient {
   background: linear-gradient(93.55deg, #EB42F9 0%, #2E49D4 48.58%, #2059EE 100.17%);
 }
+
+
+.image-translate-css{
+
+left:20vw;
+
+
+
+@media (min-width:300px){
+  top: 20vh;
+}
+@media (min-width:1024px){
+  left: 2vw;
+  top: 30vh;
+}
+@media (min-width:1270px){
+  left:20vw
+}
+}

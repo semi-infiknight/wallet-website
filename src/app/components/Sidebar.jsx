@@ -28,12 +28,12 @@ const Sidebar = ({ name, about, closeBtn }) => {
             alt="close"
           />
         <div className="flex flex-col lg:gap-[5%] gap-4 w-full">
-          <p className="lg:text-5xl text-3xl font-bold">{name}</p>
-          <p className="lg:text-2xl text-xl">{about}</p>
+          <p className="lg:text-5xl text-xl md:text-3xl font-bold">{name}</p>
+          <p className="lg:text-2xl text-base md:text-xl">{about}</p>
       <a
           href="https://chromewebstore.google.com/detail/walletx-a-gasless-smart-w/mdjjoodeandllhefapdpnffjolechflh"
           target="_blank"
-          className="px-6 py-2 text-black font-bold w-fit rounded bg-white block mx-auto text-sm lg:mt-8 mt-4 "
+          className="px-6 py-2 text-black font-bold w-fit rounded bg-white block mx-auto text-sm md:text-lg lg:mt-8 mt-4 "
         >
           Download Now!
         </a>

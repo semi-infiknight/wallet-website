@@ -145,7 +145,7 @@ export default function Home() {
               >
                 <Image
                   src={illustration.image}
-                  className={`max-h-[10rem] lg:max-h-[15rem] md:max-h-[11rem] lg:p-0  w-fit object-scale-down ${illustration.imgCss}`}
+                  className={`max-h-[10rem] lg:!max-h-[15rem] md:!max-h-[11rem] lg:p-0  w-fit object-scale-down ${illustration.imgCss}`}
                   alt={illustration.name}
                   key={index}
                   style={{ userSelect: "none" }}
