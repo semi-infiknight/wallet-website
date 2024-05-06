@@ -7,8 +7,8 @@
 
     const team = [
         {
-            name: "Bhumik",
-            image: bhumik,
+            name: "Suraj",
+            image: suraj,
         },
         {
             name: "Arjun",
@@ -27,8 +27,8 @@
             image: shakti,
         },
         {
-            name: "Suraj",
-            image: suraj,
+            name: "Bhumik",
+            image: bhumik,
         },
     ]
 

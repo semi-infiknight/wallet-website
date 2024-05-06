@@ -8,6 +8,7 @@ import Link from "next/link";
 
 const page = () => {
   const [screenWidth, setScreenWidth] = useState(0);
+  const [imgHover, setImgHover] = useState(false);
 
   useEffect(() => {
     setScreenWidth(window.innerWidth);
@@ -32,46 +33,48 @@ const page = () => {
   };
 
   return (
-      <motion.div
-        className="bg-gradient h-screen w-screen text-white flex items-center justify-center"
-      >
-        <Link href={"/"}>
-          <Image
-            src={back}
-            className=" absolute top-4 left-4 lg:h-12 h-8 w-fit"
-          />
-        </Link>
-        <motion.div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4">
-          {team.map((member, index) => (
-            <div key={index} className="flex justify-center">
+    <motion.div className="bg-gradient h-screen w-screen text-white flex items-center justify-center">
+      <Link href={"/"}>
+        <Image
+          src={back}
+          className=" absolute top-4 left-4 lg:h-12 h-8 w-fit"
+        />
+      </Link>
+      <motion.div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4">
+        {team.map((member, index) => (
+          <div key={index} className="flex justify-center">
+            <motion.div
+              animate={{
+                translateY: getTranslateYValue(index, screenWidth),
+              }}
+              onHoverStart={() => setImgHover(true)}
+              onHoverEnd={() => setImgHover(false)}
+              className="group relative shadow shadow-black bg-[#9d6cff] h-[11em] md:h-[18em] w-[7em] md:w-[10em] rounded-full overflow-hidden"
+            >
               <motion.div
-                animate={{
-                  translateY: getTranslateYValue(index, screenWidth),
-                }}
-                className="relative shadow shadow-black bg-[#9d6cff] h-[11em] md:h-[18em] w-[7em] md:w-[10em] rounded-full overflow-hidden"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.3 }}
               >
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ duration: 0.3 }}
-                >
-                  <p className="text-center mt-6 md:mt-12 font-semibold text-lg">
-                    {member.name}
-                  </p>
-                </motion.div>
+                <p className="text-center mt-6 md:mt-12 font-semibold text-lg">
+                  {member.name}
+                </p>
+              </motion.div>
+
                 <Image
-                  className="h-[10em]md:w-12 object-cover absolute bottom-0 rounded-b-full"
+                animate={{duration: 1}}
+                  className=" object-cover md:group-hover:scale-125 group-hover:scale-110  md:group-hover:-translate-y-4 group-hover:-translate-y-1 duration-500 transform  absolute bottom-0 rounded-b-full"
                   draggable={false}
                   src={member.image}
                   alt={member.name}
-                  width={192}
+                  width={192} 
                   height={192}
                 />
-              </motion.div>
-            </div>
-          ))}
-        </motion.div>
+            </motion.div>
+          </div>
+        ))}
       </motion.div>
+    </motion.div>
   );
 };
 
