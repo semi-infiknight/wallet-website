@@ -2,21 +2,19 @@
 @tailwind components;
 @tailwind utilities;
 
-
 @font-face {
-  font-family: "Poppins";
-  src: url("./assets/fonts/Poppins-Regular.ttf");
+  font-family: "Lexend Deca";
+  src: url("./assets/fonts/LexendDeca-Regular.ttf");
   font-display: "swap";
   font-weight: 500;
 }
 
 body,
 body * {
-  font-family: "Poppins", sans-serif;
+  font-family: "Lexend Deca", sans-serif;
   font-style: normal;
-
   font-weight: normal;
-}
+} 
 
 .bg-gradient {
   background: linear-gradient(
@@ -56,10 +54,7 @@ body * {
 
 
 .image-translate-css{
-
 left:20vw;
-
-
 
 @media (min-width:300px){
   top: 20vh;
@@ -71,4 +66,8 @@ left:20vw;
 @media (min-width:1270px){
   left:20vw
 }
+}
+
+.text-shadow {
+  text-shadow: 2px 2px 2px #000000;
 }
