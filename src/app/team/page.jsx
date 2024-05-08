@@ -154,7 +154,7 @@ const page = () => {
                     transition={{ duration: 0.2 }}
                     className="absolute w-fit px-4 py-2 bg-[#9d6cff] whitespace-nowrap -top-14 left-2 rounded-md"
                   >
-                    UI UX Volunter
+                    UI UX Volunteer
                     <div className="absolute rotate-45 min-h-4 min-w-4 w-fit bg-[#9d6cff] rounded-sm"></div>
                   </motion.div>
                 )}
@@ -185,7 +185,7 @@ const page = () => {
                     transition={{ duration: 0.2 }}
                     className="absolute w-fit px-4 py-2 bg-[#9d6cff] whitespace-nowrap -top-14 left-2 rounded-md"
                   >
-                     Graphics Volunter
+                     Graphics Volunteer
                     <div className="absolute rotate-45 min-h-4 min-w-4 w-fit bg-[#9d6cff] rounded-sm"></div>
                   </motion.div>
                 )}
