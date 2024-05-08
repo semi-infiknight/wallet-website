@@ -23,7 +23,7 @@ const About = ({ name }) => {
         scale: 0.9,
       }}
       transition={{ duration: 0.3 }}
-      className="text-lg w-[90%] md:w-[70%] lg:w-[50%]  bg-white bg-opacity-30 text-white border border-white p-4 rounded-3xl"
+      className="text-lg w-[90%] md:w-[70%] lg:w-[50%]  bg-white bg-opacity-30 text-white border border-white p-4 rounded-xl md:rounded-2xl lg:rounded-2xl overflow-x-hidden"
     >
       <p className="text-xl font-semibold mb-4 ">{member && member.domain}</p>
       <p className="text-lg">{member && member.about}</p>

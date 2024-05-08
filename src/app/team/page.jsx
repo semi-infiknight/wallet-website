@@ -7,10 +7,15 @@ import back from "../assets/back.svg";
 import Link from "next/link";
 import About from "../components/About";
 
+import vicky from "../assets/team/vicky.png";
+import abhishek from "../assets/team/abhishek.png";
+
 const page = () => {
   const [screenWidth, setScreenWidth] = useState(0);
   const [imgHover, setImgHover] = useState(false);
   const [selectedMember, setSelectedMember] = useState("");
+  const [hoverOne, setHoverOne] = useState(false);
+  const [hoverTwo, setHoverTwo] = useState(false);
 
   useEffect(() => {
     setScreenWidth(window.innerWidth);
@@ -54,7 +59,7 @@ const page = () => {
           getTranslateYValue();
         }
       }}
-      className="bg-gradient h-screen w-screen text-white flex flex-col gap-10 items-center justify-center"
+      className="bg-gradient min-h-screen w-screen overflow-x-hidden text-white flex flex-col gap-10 items-center justify-center"
     >
       <Link href={"/"}>
         <Image
@@ -63,25 +68,26 @@ const page = () => {
         />
       </Link>
 
-      <motion.div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4">
-        {team.map((member, index) => (
-          <div
-            key={index}
-            // onClick={(e) => {setSelectedMember(member.name)}}
-            onClick={(e) => {
-              selectedMember ? handleClick(e) : "";
-              setSelectedMember(member.name);
-            }}
-            className={` flex justify-center`}
-          >
-            <motion.div
-              layout
-              animate={{
-                translateY: getTranslateYValue(index, screenWidth),
+      <div className="flex flex-col xl:flex-row items-center justify-center gap-4">
+        <motion.div className="flex-grow xl:w-full w-fit grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4">
+          {team.map((member, index) => (
+            <div
+              key={index}
+              // onClick={(e) => {setSelectedMember(member.name)}}
+              onClick={(e) => {
+                selectedMember ? handleClick(e) : "";
+                setSelectedMember(member.name);
               }}
-              onHoverStart={() => setImgHover(true)}
-              onHoverEnd={() => setImgHover(false)}
-              className={`group relative shadow shadow-black bg-[#9d6cff]  w-[7em] md:w-[10em] rounded-full overflow-hidden
+              className="flex justify-center cursor-pointer"
+            >
+              <motion.div
+                layout
+                animate={{
+                  translateY: getTranslateYValue(index, screenWidth),
+                }}
+                onHoverStart={() => setImgHover(true)}
+                onHoverEnd={() => setImgHover(false)}
+                className={`group relative shadow shadow-black bg-[#9d6cff]  w-[7em] md:w-[10em] rounded-full overflow-hidden
               ${
                 selectedMember && selectedMember != member.name
                   ? "h-[7em] md:h-[10em] aspect-square"
@@ -90,42 +96,115 @@ const page = () => {
 
 
               `}
-            >
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{
-                  opacity:
-                    selectedMember && selectedMember != member.name ? 0 : 1,
-                }}
-                transition={{ duration: 0.3 }}
-                z
               >
-                <p className="text-center mt-6 md:mt-12 font-semibold text-lg">
-                  {member.name}
-                </p>
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{
+                    opacity:
+                      selectedMember && selectedMember != member.name ? 0 : 1,
+                  }}
+                  transition={{ duration: 0.6 }}
+                  z
+                >
+                  <p className="text-center mt-6 md:mt-12 font-semibold text-lg">
+                    {member.name}
+                  </p>
+                </motion.div>
+
+                <Image
+                  layout
+                  className={`${
+                    !selectedMember &&
+                    "md:group-hover:scale-125 group-hover:scale-110  md:group-hover:-translate-y-4 group-hover:-translate-y-1"
+                  } 
+                  object-cover  duration-500 transform  absolute bottom-0 rounded-b-full`}
+                  draggable={false}
+                  src={member.image}
+                  alt={member.name}
+                  width={192}
+                  height={192}
+                />
               </motion.div>
+            </div>
+          ))}
+        </motion.div>
+
+        <div className="flex justify-center xl:hidden overflow-x-hidden">
+          <AnimatePresence>
+            {selectedMember && <About name={selectedMember} />}
+          </AnimatePresence>
+        </div>
+
+        <div className=" flex  gap-4 md:mt-8 mb-4 lg:mb-4 mt-12 xl:flex-col flex-row justify-center">
+          <motion.div
+            onHoverStart={() => setHoverOne(true)}
+            onHoverEnd={() => setHoverOne(false)}
+          >
+            <a
+              href="https://twitter.com/vikas7491"
+              target="_blank"
+              className="relative cursor-pointer"
+            >
+              <AnimatePresence> 
+                {hoverOne && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.2 }}
+                    className="absolute w-fit px-4 py-2 bg-[#9d6cff] whitespace-nowrap -top-14 left-2 rounded-md"
+                  >
+                    UI UX Volunter
+                    <div className="absolute rotate-45 min-h-4 min-w-4 w-fit bg-[#9d6cff] rounded-sm"></div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
 
               <Image
-                layout
-                className={`${
-                  !selectedMember &&
-                  "md:group-hover:scale-125 group-hover:scale-110  md:group-hover:-translate-y-4 group-hover:-translate-y-1"
-                } 
-                  object-cover  duration-500 transform  absolute bottom-0 rounded-b-full`}
-                draggable={false}
-                src={member.image}
-                alt={member.name}
-                width={192}
-                height={192}
+                src={vicky}
+                className="h-20 w-20 rounded-full bg-[#9d6cff]   shadow shadow-black"
               />
-            </motion.div>
-          </div>
-        ))}
-      </motion.div>
+            </a>
+          </motion.div>
 
-      <AnimatePresence>
-        {selectedMember && <About name={selectedMember} />}
-      </AnimatePresence>
+          <motion.div
+            onHoverStart={() => setHoverTwo(true)}
+            onHoverEnd={() => setHoverTwo(false)}
+          >
+            <a
+              href="https://twitter.com/abhichaturvedi17"
+              target="_blank"
+              className="relative cursor-pointer"
+            >
+              <AnimatePresence> 
+                {hoverTwo && (
+                  <motion.div
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -10 }}
+                    transition={{ duration: 0.2 }}
+                    className="absolute w-fit px-4 py-2 bg-[#9d6cff] whitespace-nowrap -top-14 left-2 rounded-md"
+                  >
+                     Graphics Volunter
+                    <div className="absolute rotate-45 min-h-4 min-w-4 w-fit bg-[#9d6cff] rounded-sm"></div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+
+              <Image
+                src={abhishek}
+                className="h-20 w-20 rounded-full bg-[#9d6cff]   shadow shadow-black"
+              />
+            </a>
+          </motion.div>
+        </div>
+      </div>
+
+      <div className=" justify-center hidden xl:flex overflow-x-hidden">
+        <AnimatePresence>
+          {selectedMember && <About name={selectedMember} />}
+        </AnimatePresence>
+      </div>
     </motion.div>
   );
 };
