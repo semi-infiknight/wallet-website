@@ -59,7 +59,7 @@ const page = () => {
       <Link href={"/"}>
         <Image
           src={back}
-          className=" absolute top-4 left-4 lg:h-12 h-8 w-fit"
+          className=" absolute top-[10%] left-[5%] lg:h-12 h-8 w-fit opacity-40 "
         />
       </Link>
 

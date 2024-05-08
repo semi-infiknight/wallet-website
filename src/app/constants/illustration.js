@@ -1,17 +1,20 @@
-import multichain from "../assets/illustrations/multichain.png"
-import gasless from "../assets/illustrations/gassless.png"
-import dappConnection from "../assets/illustrations/dapp-connection.png"
-import smartWallet from "../assets/illustrations/smart-wallets.png"
-import stateOfArt from "../assets/illustrations/state-of-art.png"
+import multichain from "../assets/illustrations/multichain.png";
+import gasless from "../assets/illustrations/gassless.png";
+import dappConnection from "../assets/illustrations/dapp-connection.png";
+import smartWallet from "../assets/illustrations/smart-wallets.png";
+import stateOfArt from "../assets/illustrations/state-of-art.png";
 
 const illustrations = [
   {
     id: "multichain",
     image: multichain,
     name: "MultiChain",
-    about:
-      "Transcend blockchain boundaries and effortlessly manage your assets across multiple chains. Unlock the full potential of DecentralizedFinance (Defi) by swapping and bridging your assets across chains effortlessly.",
-    css: "lg:mb-[-5em]",
+    about: [
+      "Effortlessly manage your assets across multiple EVM chains with just a click!",
+      "Coming Soon: Unlock the full DeFi potential by swapping and bridging your assets across chains effortlessly.",
+      "WalletX also allows you to have multiple wallets in the same extension each with their own seed phrase and independent wallet! This allows you greater flexibility to export or import your wallet!",
+    ],
+    css: "",
     imgCss: "",
     imgTranslate: "image-translate-css",
   },
@@ -19,8 +22,12 @@ const illustrations = [
     id: "gasless",
     image: gasless,
     name: "Gasless",
-    about:
-      "Enjoy the freedom of transacting onchain gasless using our cutting edge ad driven solution",
+    about: [
+      "Enjoy the freedom of transacting onchain without paying any gas fee! WalletX allows you to simply watch a short ad and forget about gas fees forever!",
+      "Tired of transferring gas from other addresses? Feeling of getting doxed when using burner wallets? Worry no more!",
+      "WalletX also allows web3 developers to do gasless transactions on EVM testnets without watching ads! Now developers do not need to worry about finding faucets for their testing!",
+      "Don’t want to watch ads?  WalletX allows you to pay gas fee using any token of your choice!",
+    ],
     css: "lg:ml-[-4em] lg:mb-[5em]",
     imgCss: "",
     imgTranslate: "lg:left-[15vw]",
@@ -29,8 +36,11 @@ const illustrations = [
     id: "stateOfArt",
     image: stateOfArt,
     name: "State of Art",
-    about:
-      "WalletX uses passkeys to authenticate the user and to sign transactions ensuring that your wallet is non-custordial and your assets are completely in your control",
+    about: [
+      "WalletX uses passkeys to authenticate the user and to sign transactions! This means you can connect your fingerprint from your laptop or phone to approve transactions!",
+      "No need to remember the password to login into your extension! Your fingerprint can become your passkey!",
+      "WalletX is non-custodial and your assets are always completely in your control",
+    ],
     css: "lg:ml-[-6em] lg:mb-[-8em] ",
     imgCss: "lg:p-6",
     imgTranslate: "lg:left-[15vw]",
@@ -39,8 +49,10 @@ const illustrations = [
     id: "smartwallet",
     image: smartWallet,
     name: "Smart Wallet",
-    about:
-      "Your wallets are built on top of ERC4337 (Account Abstraction) enabling you to batch your transactions and pay for transactoins using the ERC20 token of your choice along with many other features.",
+    about: [
+      "WalletX allows you to batch your transactions! You can send multiple tokens to multiple users in one transaction! Imagine that!",
+      "Built on ERC-4337 Account Abstraction, WalletX has “Smart Wallet Addresses” which allows you to get greater security and more flexibility from your WalletX extension!",
+    ],
     css: "lg:ml-[-4em] lg:mb-[5em]",
     imgCss: "",
     imgTranslate: "lg:left-[20vw]",
@@ -49,8 +61,10 @@ const illustrations = [
     id: "dappConnection",
     image: dappConnection,
     name: "Dapp Connection",
-    about:
-      "WalletX being a browser extension wallet allows you to seamlessly connect  to your favourite dApps and explore the depths of the web3 ecosystem.",
+    about: [
+      "WalletX can seamlessly be connected to your favourite DApp to explore the web3 ecosystem!",
+      "We are working to get more and more DApps to support WalletX, but if you want a certain DApp to be supported then please send us a suggestion in our Discord! Join Discord button",
+    ],
     css: "lg:ml-[-3em] lg:mb-[-5em]",
     // imgCss: "max-h-[17em]",
     imgCss: "max-h-[9em] md:max-h-[11rem] lg:max-h-[15rem]",
@@ -58,4 +72,4 @@ const illustrations = [
   },
 ];
 
-  export default illustrations;
+export default illustrations;
