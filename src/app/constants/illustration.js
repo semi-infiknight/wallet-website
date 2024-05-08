@@ -6,9 +6,9 @@ import stateOfArt from "../assets/illustrations/state-of-art.png";
 
 const illustrations = [
   {
-    id: "multichain",
+    id: "multichainWallet",
     image: multichain,
-    name: "MultiChain",
+    name: "Multi-Chain Wallet",
     about: [
       "Effortlessly manage your assets across multiple EVM chains with just a click!",
       "Coming Soon: Unlock the full DeFi potential by swapping and bridging your assets across chains effortlessly.",
@@ -19,9 +19,9 @@ const illustrations = [
     imgTranslate: "image-translate-css",
   },
   {
-    id: "gasless",
+    id: "gaslessTransactions",
     image: gasless,
-    name: "Gasless",
+    name: "Gasless Transactions",
     about: [
       "Enjoy the freedom of transacting onchain without paying any gas fee! WalletX allows you to simply watch a short ad and forget about gas fees forever!",
       "Tired of transferring gas from other addresses? Feeling of getting doxed when using burner wallets? Worry no more!",
@@ -33,9 +33,9 @@ const illustrations = [
     imgTranslate: "lg:left-[15vw]",
   },
   {
-    id: "stateOfArt",
+    id: "fingerprintAuth",
     image: stateOfArt,
-    name: "State of Art",
+    name: "Fingerprint Authentication",
     about: [
       "WalletX uses passkeys to authenticate the user and to sign transactions! This means you can connect your fingerprint from your laptop or phone to approve transactions!",
       "No need to remember the password to login into your extension! Your fingerprint can become your passkey!",
@@ -46,9 +46,9 @@ const illustrations = [
     imgTranslate: "lg:left-[15vw]",
   },
   {
-    id: "smartwallet",
+    id: "batchTransactions",
     image: smartWallet,
-    name: "Smart Wallet",
+    name: "Batch Transactions",
     about: [
       "WalletX allows you to batch your transactions! You can send multiple tokens to multiple users in one transaction! Imagine that!",
       "Built on ERC-4337 Account Abstraction, WalletX has “Smart Wallet Addresses” which allows you to get greater security and more flexibility from your WalletX extension!",
@@ -58,9 +58,9 @@ const illustrations = [
     imgTranslate: "lg:left-[20vw]",
   },
   {
-    id: "dappConnection",
+    id: "dappIntegrations",
     image: dappConnection,
-    name: "Dapp Connection",
+    name: "DApp Integrations",
     about: [
       "WalletX can seamlessly be connected to your favourite DApp to explore the web3 ecosystem!",
       "We are working to get more and more DApps to support WalletX, but if you want a certain DApp to be supported then please send us a suggestion in our Discord! Join Discord button",
