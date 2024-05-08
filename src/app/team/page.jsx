@@ -172,7 +172,7 @@ const page = () => {
             onHoverEnd={() => setHoverTwo(false)}
           >
             <a
-              href="https://twitter.com/abhichaturvedi17"
+              href="https://twitter.com/abhichaturved17"
               target="_blank"
               className="relative cursor-pointer"
             >
