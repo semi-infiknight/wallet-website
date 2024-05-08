@@ -61,7 +61,7 @@ export default function Home() {
   };
 
   return (
-    <motion.div onClick={()=>{selectedFeature && setSelectedFeature(""); selectedFeature && playUnselect()}} className="h-screen w-screen overflow-y-hidden flex gap-4 flex-col p-4 justify-around relative items-center bg-gradient">
+    <motion.div onClick={()=>{selectedFeature && setSelectedFeature(""); selectedFeature && playUnselect()}} className="min-h-screen w-screen overflow-y-hidden flex gap-4 flex-col p-4 justify-around relative items-center bg-gradient">
       <motion.div
         className=""
         variants={selectedFeature ? slideInTopVariants : slideOutTopVariants}
