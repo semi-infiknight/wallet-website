@@ -1,10 +1,11 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
+import { Link } from "react-router-dom";
+
 import team from "../constants/team";
 import { AnimatePresence, motion } from "framer-motion";
 import back from "../assets/back.svg";
-import Link from "next/link";
 import About from "../components/About";
 
 import vicky from "../assets/team/vicky.png";
@@ -61,7 +62,7 @@ const page = () => {
       }}
       className="bg-gradient min-h-screen w-screen overflow-x-hidden text-white flex flex-col gap-10 items-center justify-center"
     >
-      <Link href={"/"}>
+      <Link to={"/"}>
         <Image
           src={back}
           className=" absolute top-[10%] left-[5%] lg:h-12 h-8 w-fit opacity-40 "
@@ -153,7 +154,7 @@ const page = () => {
                     exit={{ opacity: 0, y: -10 }}
                     transition={{ duration: 0.2 }}
                     className="absolute w-fit px-4 py-2 bg-[#9d6cff] whitespace-nowrap -top-14 left-2 rounded-md"
-                  >
+                    >
                     UI UX Volunteer
                     <div className="absolute rotate-45 min-h-4 min-w-4 w-fit bg-[#9d6cff] rounded-sm"></div>
                   </motion.div>

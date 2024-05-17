@@ -1,8 +1,8 @@
-import multichain from "../assets/illustrations/multichain.png";
-import gasless from "../assets/illustrations/gassless.png";
-import dappConnection from "../assets/illustrations/dapp-connection.png";
-import smartWallet from "../assets/illustrations/smart-wallets.png";
-import stateOfArt from "../assets/illustrations/state-of-art.png";
+import multichain from "../assets/illustrations3/multichai.png";
+import gasless from "../assets/illustrations3/gassless.png";
+import dappConnection from "../assets/illustrations3/dapp-connection.png";
+import smartWallet from "../assets/illustrations3/smart-wallets.png";
+import stateOfArt from "../assets/illustrations3/state-of-art.png";
 
 const illustrations = [
   {
