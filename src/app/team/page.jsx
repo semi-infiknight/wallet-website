@@ -74,7 +74,6 @@ const page = () => {
           {team.map((member, index) => (
             <div
               key={index}
-              // onClick={(e) => {setSelectedMember(member.name)}}
               onClick={(e) => {
                 selectedMember ? handleClick(e) : "";
                 setSelectedMember(member.name);
@@ -94,8 +93,6 @@ const page = () => {
                   ? "h-[7em] md:h-[10em] aspect-square"
                   : "h-[11em] md:h-[18em]"
               }
-
-
               `}
               >
                 <motion.div
