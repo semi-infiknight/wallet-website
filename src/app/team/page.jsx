@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import { Link } from "react-router-dom";
+import Link from "next/link";
 
 import team from "../constants/team";
 import { AnimatePresence, motion } from "framer-motion";
@@ -62,7 +62,7 @@ const page = () => {
       }}
       className="bg-gradient min-h-screen w-screen overflow-x-hidden text-white flex flex-col gap-10 items-center justify-center"
     >
-      <Link to={"/"}>
+      <Link href={"/"}>
         <Image
           src={back}
           className=" absolute top-[10%] left-[5%] lg:h-12 h-8 w-fit opacity-40 "
