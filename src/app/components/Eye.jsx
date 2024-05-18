@@ -1,51 +1,45 @@
 import { motion } from "framer-motion";
-import React, { useState, useRef } from "react";
+import React, { useEffect, useRef } from "react";
 
-const Eye = () => {
+const Eye = ({ passingRef, mousePosition, eyeCss }) => {
+  const eyeRef1 = useRef(null);
 
-    const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-    const eyeRef = useRef(null);
+  useEffect(() => {
+    passingRef.current = eyeRef1.current;
+  }, [passingRef]);
 
-    const handleMouseMove = (e) => {
-        if (eyeRef.current) {
-          const { left, top, width, height } = eyeRef.current.getBoundingClientRect();
-          const eyeRadius = 46; // half the width/height of the white circle
-    
-          const x = e.clientX - left;
-          const y = e.clientY - top;
-    
-          // Constrain the mouse position to the bounds of the eye div
-          const constrainedX = Math.min(Math.max(x, eyeRadius), width - eyeRadius);
-          const constrainedY = Math.min(Math.max(y, eyeRadius), height - eyeRadius);
-    
-          setMousePosition({ x: constrainedX, y: constrainedY });
-        }
-      };
-  
   return (
-    <div className="absolute flex gap-3 top-14 right-5 rotate-[-12deg]">
+    <div className={`absolute flex ${eyeCss}`}>
       <div
-        className=" flex justify-center items-center h-12 w-12 rounded-full bg-white "
-        ref={eyeRef}
+        ref={eyeRef1}
+        className="flex justify-center items-center h-10 w-10 rounded-full bg-white eye-black-shadow"
       >
         <motion.div
+          className="h-4 w-4 relative top-0 left-0 p-[2px] rounded-full bg-stone-700"
+          // EYEBALL SIZE X 2.5
+          // TO MOVE FROM RIGHT TO LEFT
           animate={{
-            x: mousePosition.x - 24, // 24 is half the width/height of the white circle to center it
-            y: mousePosition.y - 24,
+            x: mousePosition.x - 36, //INCREASE TO MOVE LEFT
+            y: mousePosition.y - 36, //INCREASE TO MOVE UP
           }}
-          transition={{ type: "spring", stiffness: 300, damping: 20 }}
-          className="h-4 w-4 rounded-full bg-stone-700"
-        ></motion.div>
+          transition={{ type: "spring", stiffness: 400, damping: 20 }}
+        >
+          <div className="h-1 w-1 bg-white rounded-full"></div>
+        </motion.div>
       </div>
-      <div className=" flex justify-center items-center h-12 w-12 rounded-full bg-white ">
+
+      <div
+        className="flex justify-center items-center h-10 w-10 rounded-full bg-white eye-black-shadow"
+      >
         <motion.div
+          className="h-4 w-4 rounded-full bg-stone-700 p-[2px]"
+
           animate={{
-            x: mousePosition.x - 24, // 24 is half the width/height of the white circle to center it
-            y: mousePosition.y - 24,
+            x: mousePosition.x - 36,
+            y: mousePosition.y - 36,
           }}
-          transition={{ type: "spring", stiffness: 300, damping: 20 }}
-          className="h-4 w-4 rounded-full bg-stone-700"
-        ></motion.div>
+          transition={{ type: "spring", stiffness: 400, damping: 20 }}
+        ><div className="h-1 w-1 bg-white rounded-full"></div></motion.div>
       </div>
     </div>
   );

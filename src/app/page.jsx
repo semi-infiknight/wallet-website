@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import { motion } from "framer-motion";
 import useSound from "use-sound";
 import Image from "next/image";
@@ -8,6 +8,7 @@ import illustrations from "./constants/illustration";
 import Sidebar from "./components/Sidebar";
 import TopDiv from "./components/TopDiv";
 import BottomDiv from "./components/BottomDiv";
+import Eye from "./components/Eye";
 
 import select from "./assets/sounds/selected.wav";
 import unselect from "./assets/sounds/unselected.wav";
@@ -18,6 +19,9 @@ export default function Home() {
 
   const [playSelect] = useSound(select, { volume: 0.25 });
   const [playUnselect] = useSound(unselect, { volume: 0.25 });
+
+  const eyeRef = useRef(null);
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
 
   const getFeatureDetails = (name) => {
     const feature = illustrations.find(
@@ -30,12 +34,34 @@ export default function Home() {
     setSelectedFeature("");
   };
 
+  const handleMouseMove = (e) => {
+    if (eyeRef.current) {
+      const { left, top, width, height } = eyeRef.current.getBoundingClientRect();
+      const eyeRadius =28; // half the width/height of the white circle INCREASE TO DECREASE THE RECT
+
+      const x = e.clientX - left;
+      const y = e.clientY - top;
+
+      // const x = e.clientX ;
+      // const y = e.clientY ;
+
+      // Constrain the mouse position to the bounds of the eye div
+      const constrainedX = Math.min(Math.max(x, eyeRadius), width - eyeRadius);
+      const constrainedY = Math.min(Math.max(y, eyeRadius), height - eyeRadius);
+
+      setMousePosition({ x: constrainedX, y: constrainedY });
+    }
+  };
+
   return (
     <motion.div
       onClick={() => {
-        selectedFeature && setSelectedFeature("");
-        selectedFeature && playUnselect();
+        if (selectedFeature) {
+          setSelectedFeature("");
+          playUnselect();
+        }
       }}
+      onMouseMove={handleMouseMove}
       className="min-h-screen w-screen overflow-y-hidden flex gap-4 flex-col p-4 justify-around relative items-center bg-gradient"
     >
       <TopDiv variants={selectedFeature} />
@@ -45,23 +71,18 @@ export default function Home() {
           <motion.div
             onClick={() => {
               setSelectedFeature(illustration.name);
-              selectedFeature == "" && playSelect();
+              if (selectedFeature === "") playSelect();
             }}
             key={index}
             className={`flex flex-col items-center w-1/2 xl:w-fit mb-2  cursor-pointer
-            ${selectedFeature == illustration.name && "absolute mt-[-2em]"}
-            ${selectedFeature == illustration.name && illustration.imgTranslate}
+            ${selectedFeature === illustration.name && "absolute mt-[-2em]"}
+            ${selectedFeature === illustration.name && illustration.imgTranslate}
             ${!selectedFeature && illustration.css}
-            ${
-              selectedFeature &&
-              selectedFeature != illustration.name &&
-              "hidden "
-            }
+            ${selectedFeature && selectedFeature !== illustration.name && "hidden"}
             `}
             animate={{
               scale:
-                hovered === illustration.name &&
-                selectedFeature !== illustration.name
+                hovered === illustration.name && selectedFeature !== illustration.name
                   ? 1.1
                   : 1,
 
@@ -76,8 +97,7 @@ export default function Home() {
                 translateY: {
                   duration: hovered !== illustration.name ? 2 : undefined,
                   repeat: hovered !== illustration.name ? Infinity : undefined,
-                  repeatType:
-                    hovered !== illustration.name ? "reverse" : undefined,
+                  repeatType: hovered !== illustration.name ? "reverse" : undefined,
                   ease: hovered !== illustration.name ? "easeInOut" : undefined,
                 },
               },
@@ -97,11 +117,11 @@ export default function Home() {
               }}
             >
               <motion.div
-                className="z-60"
+                className="z-60 relative"
                 animate={{
                   scale: selectedFeature === illustration.name ? 1.5 : 1,
                 }}
-                drag={!selectedFeature && true}
+                drag={!selectedFeature}
                 dragConstraints={{ top: 0, bottom: 0, right: 0, left: 0 }}
                 dragTransition={{ bounceStiffness: 600, bounceDamping: 20 }}
                 dragElastic={0.5}
@@ -115,6 +135,9 @@ export default function Home() {
                   style={{ userSelect: "none" }}
                   draggable="false"
                 />
+                {selectedFeature === illustration.name && (
+                  <Eye passingRef={eyeRef} mousePosition={mousePosition} eyeCss={illustration.eyeCss} />
+                )}
               </motion.div>
             </motion.div>
 

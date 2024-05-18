@@ -17,6 +17,7 @@ const illustrations = [
     css: "",
     imgCss: "",
     imgTranslate: "image-translate-css",
+    eyeCss: "top-[30%] left-[42%] rotate-[-12deg]",
   },
   {
     id: "gaslessTransactions",
@@ -31,6 +32,7 @@ const illustrations = [
     css: "lg:ml-[-4em] lg:mb-[5em]",
     imgCss: "",
     imgTranslate: "lg:left-[15vw]",
+    eyeCss: "top-[27%] left-[43%] gap-3 rotate-[16deg]",
   },
   {
     id: "fingerprintAuth",
@@ -44,6 +46,7 @@ const illustrations = [
     css: "lg:ml-[-6em] lg:mb-[-8em] ",
     imgCss: "lg:p-6",
     imgTranslate: "lg:left-[15vw]",
+    eyeCss: "top-[27%] left-[14%] gap-3 rotate-[-16deg]",
   },
   {
     id: "batchTransactions",
@@ -56,6 +59,7 @@ const illustrations = [
     css: "lg:ml-[-4em] lg:mb-[5em]",
     imgCss: "",
     imgTranslate: "lg:left-[20vw]",
+    eyeCss: "top-[36%] left-[24%] gap-3 rotate-[-14deg]",
   },
   {
     id: "dappIntegrations",
@@ -69,6 +73,7 @@ const illustrations = [
     // imgCss: "max-h-[17em]",
     imgCss: "max-h-[9em] md:max-h-[11rem] lg:max-h-[15rem]",
     imgTranslate: "lg:left-[20vw]",
+    eyeCss: "top-[36%] left-[30%] rotate-[10deg]",
   },
 ];
 

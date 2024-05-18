@@ -14,7 +14,7 @@ body * {
   font-family: "Lexend Deca", sans-serif;
   font-style: normal;
   font-weight: normal;
-} 
+}
 
 .bg-gradient {
   background: linear-gradient(
@@ -38,36 +38,41 @@ body * {
 }
 
 .shadow {
-  -webkit-box-shadow: 10px 12px 5px -5px rgba(0,0,0,0.5);
-  -moz-box-shadow: 10px 12px 5px -5px rgba(0,0,0,0.5);
-  box-shadow: 10px 12px 5px -5px rgba(0,0,0,0.5);
+  -webkit-box-shadow: 10px 12px 5px -5px rgba(0, 0, 0, 0.5);
+  -moz-box-shadow: 10px 12px 5px -5px rgba(0, 0, 0, 0.5);
+  box-shadow: 10px 12px 5px -5px rgba(0, 0, 0, 0.5);
 }
 
 ::-moz-selection {
   color: white;
-  background: #9d6cff
+  background: #9d6cff;
 }
-::selection { 
+::selection {
   color: white;
-  background: #9d6cff
+  background: #9d6cff;
 }
 
+.image-translate-css {
+  left: 20vw;
 
-.image-translate-css{
-left:20vw;
-
-@media (min-width:300px){
-  top: 20vh;
-}
-@media (min-width:1024px){
-  left: 2vw;
-  top: 30vh;
-}
-@media (min-width:1270px){
-  left:20vw
-}
+  @media (min-width: 300px) {
+    top: 20vh;
+  }
+  @media (min-width: 1024px) {
+    left: 2vw;
+    top: 30vh;
+  }
+  @media (min-width: 1270px) {
+    left: 20vw;
+  }
 }
 
 .text-shadow {
   text-shadow: 2px 2px 2px #000000;
+}
+
+.eye-black-shadow {
+  -webkit-box-shadow: 3px 3px 3px 0px rgba(0, 0, 0, 0.75);
+  -moz-box-shadow: 3px 3px 3px 0px rgba(0, 0, 0, 0.75);
+  box-shadow: 3px 3px 3px 0px rgba(0, 0, 0, 0.75);
 }
