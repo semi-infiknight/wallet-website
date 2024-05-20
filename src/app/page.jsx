@@ -128,7 +128,7 @@ export default function Home() {
                 whileDrag={{ cursor: "grabbing" }}
               >
                 <Image
-                  src={illustration.image}
+                  src={ selectedFeature ? illustration.image[1] : illustration.image[0]} 
                   className={`max-h-[10rem] lg:!max-h-[15rem] md:!max-h-[11rem] lg:p-0  w-fit object-scale-down ${illustration.imgCss}`}
                   alt={illustration.name}
                   key={index}

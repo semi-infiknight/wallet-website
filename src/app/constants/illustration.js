@@ -1,13 +1,19 @@
-import multichain from "../assets/illustrations4/multichai.png";
-import gasless from "../assets/illustrations4/gassless.png";
-import dappConnection from "../assets/illustrations4/dapp-connection.png";
-import smartWallet from "../assets/illustrations4/smart-wallets.png";
-import stateOfArt from "../assets/illustrations4/state-of-art.png";
+import multichain from "../assets/illustrations/multichain.png";
+import gasless from "../assets/illustrations/gassless.png";
+import dappConnection from "../assets/illustrations/dapp-connection.png";
+import smartWallet from "../assets/illustrations/smart-wallets.png";
+import stateOfArt from "../assets/illustrations/state-of-art.png";
+
+import multichainEmpty from "../assets/illustrationsEmpty/multichain-empty.png";
+import gaslessEmpty from "../assets/illustrationsEmpty/gassless-empty.png";
+import dappConnectionEmpty from "../assets/illustrationsEmpty/dapp-connection-empty.png";
+import smartWalletEmpty from "../assets/illustrationsEmpty/smart-wallets-empty.png";
+import stateOfArtEmpty from "../assets/illustrationsEmpty/state-of-art-empty.png";
 
 const illustrations = [
   {
     id: "multichainWallet",
-    image: multichain,
+    image: [multichain, multichainEmpty],
     name: "Multi-Chain Wallet",
     about: [
       "Effortlessly manage your assets across multiple EVM chains with just a click!",
@@ -21,7 +27,7 @@ const illustrations = [
   },
   {
     id: "gaslessTransactions",
-    image: gasless,
+    image: [gasless, gaslessEmpty],
     name: "Gasless Transactions",
     about: [
       "Enjoy the freedom of transacting onchain without paying any gas fee! WalletX allows you to simply watch a short ad and forget about gas fees forever!",
@@ -36,7 +42,7 @@ const illustrations = [
   },
   {
     id: "fingerprintAuth",
-    image: stateOfArt,
+    image: [stateOfArt, stateOfArtEmpty],
     name: "Fingerprint Authentication",
     about: [
       "WalletX uses passkeys to authenticate the user and to sign transactions! This means you can connect your fingerprint from your laptop or phone to approve transactions!",
@@ -50,7 +56,7 @@ const illustrations = [
   },
   {
     id: "batchTransactions",
-    image: smartWallet,
+    image: [smartWallet, smartWalletEmpty],
     name: "Batch Transactions",
     about: [
       "WalletX allows you to batch your transactions! You can send multiple tokens to multiple users in one transaction! Imagine that!",
@@ -63,7 +69,7 @@ const illustrations = [
   },
   {
     id: "dappIntegrations",
-    image: dappConnection,
+    image: [dappConnection, dappConnectionEmpty],
     name: "DApp Integrations",
     about: [
       "WalletX can seamlessly be connected to your favourite DApp to explore the web3 ecosystem!",

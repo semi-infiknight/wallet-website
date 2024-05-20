@@ -27,9 +27,9 @@ const TopDiv = ({variants}) => {
       <a
         href="https://t.me/getwalletx"
         target="_blank"
-        className="px-6 py-1 text-black font-bold w-fit rounded bg-white block mx-auto text-sm mt-4 hover:scale-105 duration-300"
+        className="px-6 py-2 text-black font-bold w-fit rounded bg-white block mx-auto text-sm mt-4 hover:scale-105 duration-300"
       >
-        Join Telegram to get the Download Link 
+        Join Telegram & Download WalletX
       </a>
     </motion.div>
   );
