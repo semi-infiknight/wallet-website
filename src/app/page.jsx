@@ -66,7 +66,7 @@ export default function Home() {
     >
       <TopDiv variants={selectedFeature} />
 
-      <motion.div className="flex h-min lg:flex-nowrap lg:p-0 p-4 md:p-0 flex-wrap items-center justify-center ">
+      <motion.div className="flex h-min lg:flex-nowrap lg:p-0 p-4 md:p-0 flex-wrap items-center justify-center z-20">
         {illustrations.map((illustration, index) => (
           <motion.div
             onClick={() => {
@@ -142,7 +142,7 @@ export default function Home() {
             </motion.div>
 
             {!selectedFeature && (
-              <p className="text-center text-white font-semibold pt-2 ">
+              <p className="text-center text-white font-semibold pt-2 z-0">
                 {illustration.name}
               </p>
             )}

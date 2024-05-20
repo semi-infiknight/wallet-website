@@ -2,6 +2,7 @@
 import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from 'next/navigation';
 
 import team from "../constants/team";
 import { AnimatePresence, motion } from "framer-motion";
@@ -11,12 +12,12 @@ import About from "../components/About";
 import vicky from "../assets/team/vicky.png";
 import abhishek from "../assets/team/abhishek.png";
 
-const page = () => {
+const Page = () => {
   const [screenWidth, setScreenWidth] = useState(0);
-  const [imgHover, setImgHover] = useState(false);
   const [selectedMember, setSelectedMember] = useState("");
   const [hoverOne, setHoverOne] = useState(false);
   const [hoverTwo, setHoverTwo] = useState(false);
+  const router = useRouter();
 
   useEffect(() => {
     setScreenWidth(window.innerWidth);
@@ -52,12 +53,16 @@ const page = () => {
     event.stopPropagation();
   }
 
+
   return (
     <motion.div
       onClick={() => {
         if (selectedMember) {
           setSelectedMember("");
           getTranslateYValue();
+        }
+         else {
+          router.push("/");
         }
       }}
       className="bg-gradient min-h-screen w-screen overflow-x-hidden text-white flex flex-col gap-10 items-center justify-center"
@@ -75,7 +80,7 @@ const page = () => {
             <div
               key={index}
               onClick={(e) => {
-                selectedMember ? handleClick(e) : "";
+                e.stopPropagation();
                 setSelectedMember(member.name);
               }}
               className="flex justify-center cursor-pointer"
@@ -85,8 +90,6 @@ const page = () => {
                 animate={{
                   translateY: getTranslateYValue(index, screenWidth),
                 }}
-                onHoverStart={() => setImgHover(true)}
-                onHoverEnd={() => setImgHover(false)}
                 className={`group relative shadow shadow-black bg-[#9d6cff]  w-[7em] md:w-[10em] rounded-full overflow-hidden
               ${
                 selectedMember && selectedMember != member.name
@@ -207,4 +210,4 @@ const page = () => {
   );
 };
 
-export default page;
+export default Page;

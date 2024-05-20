@@ -23,13 +23,13 @@ const TopDiv = ({variants}) => {
       animate="hidden"
       transition={{ duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
     >
-      <Image src={logo} className="h-12 w-fit" alt="WalletX" />
+      <Image src={logo} className="h-12 w-fit mx-auto" alt="WalletX" />
       <a
-        href="https://chromewebstore.google.com/detail/walletx-a-gasless-smart-w/mdjjoodeandllhefapdpnffjolechflh"
+        href="https://t.me/getwalletx"
         target="_blank"
-        className="px-6 py-1 text-white font-bold w-fit rounded btn-gradient block mx-auto text-sm mt-4"
+        className="px-6 py-1 text-black font-bold w-fit rounded bg-white block mx-auto text-sm mt-4 hover:scale-105 duration-300"
       >
-        Download Now
+        Join Telegram to get the Download Link 
       </a>
     </motion.div>
   );

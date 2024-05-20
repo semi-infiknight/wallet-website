@@ -1,8 +1,8 @@
-import multichain from "../assets/illustrations3/multichai.png";
-import gasless from "../assets/illustrations3/gassless.png";
-import dappConnection from "../assets/illustrations3/dapp-connection.png";
-import smartWallet from "../assets/illustrations3/smart-wallets.png";
-import stateOfArt from "../assets/illustrations3/state-of-art.png";
+import multichain from "../assets/illustrations4/multichai.png";
+import gasless from "../assets/illustrations4/gassless.png";
+import dappConnection from "../assets/illustrations4/dapp-connection.png";
+import smartWallet from "../assets/illustrations4/smart-wallets.png";
+import stateOfArt from "../assets/illustrations4/state-of-art.png";
 
 const illustrations = [
   {
@@ -14,7 +14,7 @@ const illustrations = [
       "Coming Soon: Unlock the full DeFi potential by swapping and bridging your assets across chains effortlessly.",
       "WalletX also allows you to have multiple wallets in the same extension each with their own seed phrase and independent wallet! This allows you greater flexibility to export or import your wallet!",
     ],
-    css: "",
+    css: "lg:mb-[-3em]",
     imgCss: "",
     imgTranslate: "image-translate-css",
     eyeCss: "top-[30%] left-[42%] rotate-[-12deg]",
@@ -29,7 +29,7 @@ const illustrations = [
       "WalletX also allows web3 developers to do gasless transactions on EVM testnets without watching ads! Now developers do not need to worry about finding faucets for their testing!",
       "Don’t want to watch ads?  WalletX allows you to pay gas fee using any token of your choice!",
     ],
-    css: "lg:ml-[-4em] lg:mb-[5em]",
+    css: " lg:mb-[5em]",
     imgCss: "",
     imgTranslate: "lg:left-[15vw]",
     eyeCss: "top-[27%] left-[43%] gap-3 rotate-[16deg]",
@@ -43,7 +43,7 @@ const illustrations = [
       "No need to remember the password to login into your extension! Your fingerprint can become your passkey!",
       "WalletX is non-custodial and your assets are always completely in your control",
     ],
-    css: "lg:ml-[-6em] lg:mb-[-8em] ",
+    css: "lg:ml-[-2em] lg:mb-[-8em] ",
     imgCss: "lg:p-6",
     imgTranslate: "lg:left-[15vw]",
     eyeCss: "top-[27%] left-[14%] gap-3 rotate-[-16deg]",
@@ -56,7 +56,7 @@ const illustrations = [
       "WalletX allows you to batch your transactions! You can send multiple tokens to multiple users in one transaction! Imagine that!",
       "Built on ERC-4337 Account Abstraction, WalletX has “Smart Wallet Addresses” which allows you to get greater security and more flexibility from your WalletX extension!",
     ],
-    css: "lg:ml-[-4em] lg:mb-[5em]",
+    css: "lg:ml-[-1em] lg:mb-[5em]",
     imgCss: "",
     imgTranslate: "lg:left-[20vw]",
     eyeCss: "top-[36%] left-[24%] gap-3 rotate-[-14deg]",
@@ -69,11 +69,11 @@ const illustrations = [
       "WalletX can seamlessly be connected to your favourite DApp to explore the web3 ecosystem!",
       "We are working to get more and more DApps to support WalletX, but if you want a certain DApp to be supported then please send us a suggestion in our Discord! Join Discord button",
     ],
-    css: "lg:ml-[-3em] lg:mb-[-5em]",
+    css: " lg:mb-[-6em]",
     // imgCss: "max-h-[17em]",
     imgCss: "max-h-[9em] md:max-h-[11rem] lg:max-h-[15rem]",
     imgTranslate: "lg:left-[20vw]",
-    eyeCss: "top-[36%] left-[30%] rotate-[10deg]",
+    eyeCss: "top-[36%] left-[30 %] rotate-[10deg]",
   },
 ];
 
