@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import React, { useEffect, useRef } from "react";
 
-const Eye = ({ passingRef, mousePosition, eyeCss }) => {
+const MovingEyes = ({ passingRef, mousePosition, eyeCss }) => {
   const eyeRef1 = useRef(null);
 
   useEffect(() => {
@@ -45,4 +45,4 @@ const Eye = ({ passingRef, mousePosition, eyeCss }) => {
   );
 };
 
-export default Eye;
+export default MovingEyes;

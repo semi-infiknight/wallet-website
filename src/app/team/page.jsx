@@ -4,13 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from 'next/navigation';
 
-import team from "../constants/team";
+import team from "../../constants/team";
 import { AnimatePresence, motion } from "framer-motion";
-import back from "../assets/back.svg";
-import About from "../components/About";
+import back from "../../assets/back.svg";
+import About from "../../components/About";
 
-import vicky from "../assets/team/vicky.png";
-import abhishek from "../assets/team/abhishek.png";
+import vicky from "../../assets/team/vicky.png";
+import abhishek from "../../assets/team/abhishek.png";
 
 const Page = () => {
   const [screenWidth, setScreenWidth] = useState(0);

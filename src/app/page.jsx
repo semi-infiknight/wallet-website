@@ -3,15 +3,16 @@ import React, { useState, useRef } from "react";
 import { motion } from "framer-motion";
 import useSound from "use-sound";
 import Image from "next/image";
-import illustrations from "./constants/illustration";
+import illustrations from "../constants/illustration";
 
-import Sidebar from "./components/Sidebar";
-import TopDiv from "./components/TopDiv";
-import BottomDiv from "./components/BottomDiv";
-import Eye from "./components/Eye";
+import Sidebar from "../components/Sidebar";
+import TopDiv from "../components/TopDiv";
+import BottomDiv from "../components/BottomDiv";
+import MovingEyes from "../components/MovingEyes";
 
-import select from "./assets/sounds/selected.wav";
-import unselect from "./assets/sounds/unselected.wav";
+import select from "../assets/sounds/selected.wav";
+import unselect from "../assets/sounds/unselected.wav";
+import StillEyes from "@/components/StillEyes";
 
 export default function Home() {
   const [selectedFeature, setSelectedFeature] = useState("");
@@ -36,8 +37,9 @@ export default function Home() {
 
   const handleMouseMove = (e) => {
     if (eyeRef.current) {
-      const { left, top, width, height } = eyeRef.current.getBoundingClientRect();
-      const eyeRadius =28; // half the width/height of the white circle INCREASE TO DECREASE THE RECT
+      const { left, top, width, height } =
+        eyeRef.current.getBoundingClientRect();
+      const eyeRadius = 28; // half the width/height of the white circle INCREASE TO DECREASE THE RECT
 
       const x = e.clientX - left;
       const y = e.clientY - top;
@@ -76,13 +78,20 @@ export default function Home() {
             key={index}
             className={`flex flex-col items-center w-1/2 xl:w-fit mb-2  cursor-pointer
             ${selectedFeature === illustration.name && "absolute mt-[-2em]"}
-            ${selectedFeature === illustration.name && illustration.imgTranslate}
+            ${
+              selectedFeature === illustration.name && illustration.imgTranslate
+            }
             ${!selectedFeature && illustration.css}
-            ${selectedFeature && selectedFeature !== illustration.name && "hidden"}
+            ${
+              selectedFeature &&
+              selectedFeature !== illustration.name &&
+              "hidden"
+            }
             `}
             animate={{
               scale:
-                hovered === illustration.name && selectedFeature !== illustration.name
+                hovered === illustration.name &&
+                selectedFeature !== illustration.name
                   ? 1.1
                   : 1,
 
@@ -97,7 +106,8 @@ export default function Home() {
                 translateY: {
                   duration: hovered !== illustration.name ? 2 : undefined,
                   repeat: hovered !== illustration.name ? Infinity : undefined,
-                  repeatType: hovered !== illustration.name ? "reverse" : undefined,
+                  repeatType:
+                    hovered !== illustration.name ? "reverse" : undefined,
                   ease: hovered !== illustration.name ? "easeInOut" : undefined,
                 },
               },
@@ -128,15 +138,22 @@ export default function Home() {
                 whileDrag={{ cursor: "grabbing" }}
               >
                 <Image
-                  src={ selectedFeature ? illustration.image[1] : illustration.image[0]} 
+                  src={illustration.image}
                   className={`max-h-[10rem] lg:!max-h-[15rem] md:!max-h-[11rem] lg:p-0  w-fit object-scale-down ${illustration.imgCss}`}
                   alt={illustration.name}
                   key={index}
                   style={{ userSelect: "none" }}
                   draggable="false"
                 />
-                {selectedFeature === illustration.name && (
-                  <Eye passingRef={eyeRef} mousePosition={mousePosition} eyeCss={illustration.eyeCss} />
+
+                {selectedFeature === illustration.name ? (
+                  <MovingEyes
+                    passingRef={eyeRef}
+                    mousePosition={mousePosition}
+                    eyeCss={illustration.eyeCss}
+                  />
+                ) : (
+                  <StillEyes eyeCss={illustration.eyeCss} eyeBall={illustration.eyeBall}/>
                 )}
               </motion.div>
             </motion.div>
