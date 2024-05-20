@@ -42,10 +42,18 @@ const BottonDiv = ({ selectedFeature }) => {
           <Image src={discord} className="h-8 w-fit" alt="discord" />
         </a>
       </div>
-      <div className="flex justify-center items-center gap-1 mt-4 mb-4  md:mb-0">
+      <div className="flex justify-center items-center gap-2 mt-4 mb-4  md:mb-0">
         <span className="h-1 w-1 rounded-full bg-white "></span>
         <Link href="/team" className="text-sm font-semibold text-white">
           TEAM
+        </Link>
+        <span className="h-1 w-1 rounded-full bg-white "></span>
+        <Link href="/about" className="text-sm font-semibold text-white">
+          ABOUT
+        </Link>
+        <span className="h-1 w-1 rounded-full bg-white "></span>
+        <Link href="/roadmap" className="text-sm font-semibold text-white">
+          ROADMAP
         </Link>
         <span className="h-1 w-1 rounded-full bg-white "></span>
       </div>

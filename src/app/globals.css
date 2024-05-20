@@ -44,11 +44,11 @@ body * {
 }
 
 ::-moz-selection {
-  color: white;
+  color: black;
   background: #9d6cff;
 }
 ::selection {
-  color: white;
+  color: black;
   background: #9d6cff;
 }
 
