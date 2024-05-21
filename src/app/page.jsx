@@ -72,6 +72,11 @@ export default function Home() {
         {illustrations.map((illustration, index) => (
           <motion.div
             onClick={() => {
+              setMousePosition({
+                x: 30.83831787109375,
+                y: 37.989845275878906,
+              });
+
               setSelectedFeature(illustration.name);
               if (selectedFeature === "") playSelect();
             }}
@@ -153,7 +158,10 @@ export default function Home() {
                     eyeCss={illustration.eyeCss}
                   />
                 ) : (
-                  <StillEyes eyeCss={illustration.eyeCss} eyeBall={illustration.eyeBall}/>
+                  <StillEyes
+                    eyeCss={illustration.eyeCss}
+                    eyeBall={illustration.eyeBall}
+                  />
                 )}
               </motion.div>
             </motion.div>
