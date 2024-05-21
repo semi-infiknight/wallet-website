@@ -1,7 +1,7 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import gasless from "../assets/illustrations/gassless.png";
+import gasless from "../assets/illustrations/gasless.png";
 import multichain from "../assets/illustrations/multichain.png";
 import dappConnection from "../assets/illustrations/dapp-connection.png";
 import smartWallet from "../assets/illustrations/smart-wallets.png";
@@ -73,7 +73,7 @@ const PeekIllustration = () => {
             initial={currentImage.entry }
             animate={currentImage.animate}
             exit={currentImage.entry}
-            transition={{ duration: 0.5 }}
+            transition={{type: "spring", stiffness: 300, duration: 0.5 }}
             className={currentImage.className}
           >
             <Image
