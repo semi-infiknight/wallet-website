@@ -6,11 +6,13 @@ import discord from "../../assets/socials/discord.svg";
 import telegram from "../../assets/socials/telegram.svg";
 import back from "../../assets/back.svg";
 import bgImg from "../../assets/wordcloud.png"
+import PeekIllustration from  "../../components/PeekIllustration"
 
 
 const page = () => {
   return (
     <div className="min-h-screen w-full bg-gradient text-white py-[10%] ">
+      <PeekIllustration />
       <Link className="z-50 relative" href={"/"}>
         <Image
           src={back}

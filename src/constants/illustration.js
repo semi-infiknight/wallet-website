@@ -29,7 +29,7 @@ const illustrations = [
     css: "lg:mb-[-3em]",
     imgCss: "",
     imgTranslate: "image-translate-css",
-    eyeCss: "top-[30%] left-[42%] rotate-[-12deg]",
+    eyeCss: "top-[30%] left-[42%] gap-2 rotate-[-12deg]",
     eyeBall: "!justify-end !p-1 !items-end",
   },
   {
