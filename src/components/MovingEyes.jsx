@@ -12,7 +12,7 @@ const MovingEyes = ({ passingRef, mousePosition, eyeCss }) => {
     <div className={`absolute flex ${eyeCss}`}>
       <div
         ref={eyeRef1}
-        className="flex justify-center items-center h-10 w-10 rounded-full bg-white eye-black-shadow"
+        className="flex justify-center items-center h-8 w-8 md:h-9 md:w-9 lg:h-10 lg:w-10  rounded-full bg-white eye-black-shadow"
       >
         <motion.div
           className="h-4 w-4 relative top-0 left-0 p-[2px] rounded-full bg-stone-700"
@@ -29,7 +29,7 @@ const MovingEyes = ({ passingRef, mousePosition, eyeCss }) => {
       </div>
 
       <div
-        className="flex justify-center items-center h-10 w-10 rounded-full bg-white eye-black-shadow"
+        className="flex justify-center items-center h-8 w-8 md:h-9 md:w-9 lg:h-10 lg:w-10  rounded-full bg-white eye-black-shadow"
       >
         <motion.div
           className="h-4 w-4 rounded-full bg-stone-700 p-[2px]"

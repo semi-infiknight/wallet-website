@@ -1,6 +1,6 @@
 "use client";
 import React, { useState, useRef } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import useSound from "use-sound";
 import Image from "next/image";
 import illustrations from "../constants/illustration";
@@ -9,6 +9,7 @@ import Sidebar from "../components/Sidebar";
 import TopDiv from "../components/TopDiv";
 import BottomDiv from "../components/BottomDiv";
 import MovingEyes from "../components/MovingEyes";
+import line from "../assets/line.svg";
 
 import select from "../assets/sounds/selected.wav";
 import unselect from "../assets/sounds/unselected.wav";
@@ -130,6 +131,7 @@ export default function Home() {
                 repeatType: selectedFeature ? "loop" : "none",
                 ease: selectedFeature ? "easeInOut" : "linear",
               }}
+              className="z-20"
             >
               <motion.div
                 className="z-60 relative"
@@ -166,11 +168,20 @@ export default function Home() {
               </motion.div>
             </motion.div>
 
-            {!selectedFeature && (
-              <p className="text-center text-white font-semibold pt-2 z-0">
+            <AnimatePresence>
+
+            {!selectedFeature && hovered == illustration.name && (
+              <motion.div className="absolute bottom-[-2em] text-center text-white font-thin pt-2 z-0" 
+              initial= {{translateY: -100, opacity: 0}}
+              animate = {{translateY: 0, opacity: 1}}
+              exit= {{translateY: -100, opacity: 0}}
+              transition={{duration: 0.4}}
+              
+              >
                 {illustration.name}
-              </p>
+              </motion.div>
             )}
+            </AnimatePresence>
           </motion.div>
         ))}
       </motion.div>

@@ -15,9 +15,9 @@ const RoadmapTask = ({ at }) => {
         opacity: isInView ? 1 : 0,
       }}
       transition={{ duration: 1 }}
-      className={at == "left" ? "flex" : "flex flex-row-reverse"}
+      className={at == "left" ? "flex " : "flex flex-row-reverse"}
     >
-      <div className=" p-3 md:p-4 border rounded-lg flex-grow">
+      <div className=" p-3 md:p-4 border rounded-lg flex-grow bg-white bg-opacity-40 backdrop:blur  ">
         <div className="flex text-base mb-2 text-stone-300">
           <p className="flex-grow">APRIL 2024</p>
           <p>Priority 1</p>

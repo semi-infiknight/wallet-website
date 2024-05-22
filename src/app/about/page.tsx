@@ -23,9 +23,33 @@ const page = () => {
       <Image src={bgImg} alt="" className="z-0 fixed top-0 left-0 h-screen w-full opacity-[0.05] object-cover"/>
       <div className="z-10 max-w-[90%] md:w-4/5 lg:w-[70%] xl:w-3/5 mx-auto text-justify flex flex-col gap-6 md:gap-10 text-base md:text-lg ">
         <div className="">
-          <p className="text-xl md:text-3xl font-semibold mb-4 md:mb-6">
+          <div className="flex justify-between items-center text-xl md:text-3xl font-semibold mb-4 md:mb-6">
             About WalletX
-          </p>
+
+            <div className="flex gap-4 md:gap-8  w-fit p-2">
+            <a href="https://discord.gg/Mc2XAUMvGb" target="_blank">
+              <Image
+                src={discord}
+                className="h-8 w-8 md:h-10 md:w-10 hover:scale-110 duration-200"
+                alt="discord"
+              />
+            </a>
+            <a href="https://twitter.com/getwalletx" target="_blank">
+              <Image
+                src={twitter}
+                className="h-8 w-8 md:h-10 md:w-10 hover:scale-110 duration-200"
+                alt="twitter"
+              />
+            </a>
+            <a href="https://t.me/getwalletx" target="_blank">
+              <Image
+                src={telegram}
+                className="h-8 w-8 md:h-10 md:w-10 hover:scale-110 duration-200"
+                alt="telegram"
+              />
+            </a>
+          </div>
+          </div>
           <p>
             WalletX is the future of smart wallet technology. It is designed to
             empower its users with state-of-the-art security, unparalleled
