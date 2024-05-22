@@ -29,7 +29,7 @@ const team = [
     image: sandeep,
     domain: "Full Stack Developer",
     twitter: "https://x.com/web3sandyyy",
-    linkedin: "https://www.linkedin.com/in/sandeep-prajapatii",
+    linkedin: "https://www.linkedin.com/in/web3sandyyy",
     about:
       "CS graduate and full stack developer. Passionate about web3 technology and experience working as a freelancer in web3. Have built many proof-of-concept projects including decentralised twitter and NFT renting platforms. Likes Hip-Hop music and gardening.",
   },

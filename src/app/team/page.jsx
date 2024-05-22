@@ -49,11 +49,6 @@ const Page = () => {
     }
   };
 
-  function handleClick(event) {
-    event.stopPropagation();
-  }
-
-
   return (
     <motion.div
       onClick={() => {
@@ -65,7 +60,7 @@ const Page = () => {
           router.push("/");
         }
       }}
-      className="bg-gradient min-h-screen w-screen overflow-x-hidden text-white flex flex-col gap-10 items-center justify-center"
+      className="bg-gradient min-h-screen w-screen overflow-x-hidden text-white flex flex-col gap-10 items-center justify-center overflow-scroll"
     >
       <Link href={"/"}>
         <Image
@@ -90,11 +85,11 @@ const Page = () => {
                 animate={{
                   translateY: getTranslateYValue(index, screenWidth),
                 }}
-                className={`group relative shadow shadow-black bg-[#9d6cff]  w-[7em] md:w-[10em] rounded-full overflow-hidden
+                className={`group relative shadow shadow-black bg-[#9d6cff]  w-[6em] sm:w-[7em]  md:w-[10em] rounded-full overflow-hidden
               ${
                 selectedMember && selectedMember != member.name
-                  ? "h-[7em] md:h-[10em] aspect-square"
-                  : "h-[11em] md:h-[18em]"
+                  ? "h-[6em] sm:h-[7em] md:h-[10em] aspect-square"
+                  : "h-[10em] sm:h-[11em] md:h-[18em]"
               }
               `}
               >
@@ -136,7 +131,7 @@ const Page = () => {
           </AnimatePresence>
         </div>
 
-        <div className=" flex  gap-4 md:mt-8 mb-4 lg:mb-4 mt-12 xl:flex-col flex-row justify-center">
+        <div className=" flex gap-4 mt-4 md:mt-8 mb-2 sm:mb-3 lg:mb-4  xl:flex-col flex-row justify-center">
           <motion.div
             onHoverStart={() => setHoverOne(true)}
             onHoverEnd={() => setHoverOne(false)}
