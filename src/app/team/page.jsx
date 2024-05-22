@@ -56,9 +56,6 @@ const Page = () => {
           setSelectedMember("");
           getTranslateYValue();
         }
-         else {
-          router.push("/");
-        }
       }}
       className="bg-gradient min-h-screen w-screen overflow-x-hidden text-white flex flex-col gap-10 items-center justify-center overflow-scroll"
     >
@@ -81,7 +78,7 @@ const Page = () => {
               className="flex justify-center cursor-pointer"
             >
               <motion.div
-                layout
+                // layout
                 animate={{
                   translateY: getTranslateYValue(index, screenWidth),
                 }}
