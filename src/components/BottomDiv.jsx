@@ -30,27 +30,27 @@ const BottonDiv = ({ selectedFeature }) => {
     >
       <Image src={line} className=" w-[40vw] opacity-50 mb-4" alt="state-of-art" />
       <div className="flex justify-center items-center gap-2 mb-4  md:mb-0">
-        <span className="h-1 w-1 rounded-full bg-white "></span>
-        <Link href="/about" className="text-sm font-semibold text-white opacity-70 hover:opacity-100">
+        <span className=" opacity-70 h-1 w-1 rounded-full bg-white "></span>
+        <Link href="/about" className=" text-sm font-semibold text-white opacity-70 hover:opacity-100">
           ABOUT
         </Link>
-        <span className="h-1 w-1 rounded-full bg-white "></span>
+        <span className="opacity-70 h-1 w-1 rounded-full bg-white "></span>
         <Link href="/roadmap" className="text-sm font-semibold text-white opacity-70 hover:opacity-100">
           ROADMAP
         </Link>
-        <span className="h-1 w-1 rounded-full bg-white "></span>
+        <span className="opacity-70 h-1 w-1 rounded-full bg-white "></span>
         <Link href="/whitepaper" className="text-sm font-semibold text-white opacity-70 hover:opacity-100">
           WHITEPAPER
         </Link>
-        <span className="h-1 w-1 rounded-full bg-white "></span>
+        <span className="opacity-70 h-1 w-1 rounded-full bg-white "></span>
         <Link href="/wax" className="text-sm font-semibold text-white opacity-70 hover:opacity-100">
-          WAX
+          WAX$
         </Link>
-        <span className="h-1 w-1 rounded-full bg-white "></span>
+        <span className="opacity-70 h-1 w-1 rounded-full bg-white "></span>
         <Link href="/team" className="text-sm font-semibold text-white opacity-70 hover:opacity-100">
           TEAM
         </Link>
-        <span className="h-1 w-1 rounded-full bg-white "></span>
+        <span className="opacity-70 h-1 w-1 rounded-full bg-white "></span>
       </div>
     </motion.div>
   );

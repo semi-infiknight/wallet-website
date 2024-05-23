@@ -151,6 +151,7 @@ export default function Home() {
                   key={index}
                   style={{ userSelect: "none" }}
                   draggable="false"
+                  whileTap={{ cursor: 'grabbing' }}
                 />
 
                 {selectedFeature === illustration.name ? (
