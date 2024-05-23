@@ -9,15 +9,20 @@ import Sidebar from "../components/Sidebar";
 import TopDiv from "../components/TopDiv";
 import BottomDiv from "../components/BottomDiv";
 import MovingEyes from "../components/MovingEyes";
-import line from "../assets/line.svg";
+import StillEyes from "../components/StillEyes";
 
 import select from "../assets/sounds/selected.wav";
 import unselect from "../assets/sounds/unselected.wav";
-import StillEyes from "@/components/StillEyes";
+
+import soundOn from "../assets/icons/soundOn.svg"
+import soundOff from "../assets/icons/soundOff.svg"
+
+import { useMute } from './MuteContext';
 
 export default function Home() {
   const [selectedFeature, setSelectedFeature] = useState("");
   const [hovered, setHovered] = useState("");
+  const { isMuted, toggleMute } = useMute();
 
   const [playSelect] = useSound(select, { volume: 0.25 });
   const [playUnselect] = useSound(unselect, { volume: 0.25 });
@@ -67,6 +72,13 @@ export default function Home() {
       onMouseMove={handleMouseMove}
       className="min-h-screen w-screen overflow-y-hidden flex gap-4 flex-col p-4 justify-around relative items-center bg-gradient"
     >
+        <Image
+          src={isMuted ? soundOff : soundOn }
+          alt="back"
+          className="absolute top-[2em] left-[2em] lg:h-12 h-8 w-fit opacity-40 "
+          onClick={() => {toggleMute(!isMuted)}}
+        />
+      
       <TopDiv variants={selectedFeature} />
 
       <motion.div className="flex h-min lg:flex-nowrap lg:p-0 p-4 md:p-0 flex-wrap items-center justify-center z-20">
@@ -79,7 +91,10 @@ export default function Home() {
               });
 
               setSelectedFeature(illustration.name);
-              if (selectedFeature === "") playSelect();
+              if (selectedFeature === "") {
+                !isMuted &&
+                playSelect();
+              }
             }}
             key={index}
             className={`flex flex-col items-center w-1/2 xl:w-fit mb-2  cursor-pointer
@@ -151,7 +166,7 @@ export default function Home() {
                   key={index}
                   style={{ userSelect: "none" }}
                   draggable="false"
-                  whileTap={{ cursor: 'grabbing' }}
+                  whileTap={{ cursor: "grabbing" }}
                 />
 
                 {selectedFeature === illustration.name ? (
@@ -170,18 +185,17 @@ export default function Home() {
             </motion.div>
 
             <AnimatePresence>
-
-            {!selectedFeature && hovered == illustration.name && (
-              <motion.div className="absolute bottom-[-2em] text-center text-white font-thin pt-2 z-0" 
-              initial= {{translateY: -100, opacity: 0}}
-              animate = {{translateY: 0, opacity: 1}}
-              exit= {{translateY: -100, opacity: 0}}
-              transition={{duration: 0.4}}
-              
-              >
-                {illustration.name}
-              </motion.div>
-            )}
+              {!selectedFeature && hovered == illustration.name && (
+                <motion.div
+                  className="absolute bottom-[-2em] text-center text-white font-thin pt-2 z-0"
+                  initial={{ translateY: -100, opacity: 0 }}
+                  animate={{ translateY: 0, opacity: 1 }}
+                  exit={{ translateY: -100, opacity: 0 }}
+                  transition={{ duration: 0.4 }}
+                >
+                  {illustration.name}
+                </motion.div>
+              )}
             </AnimatePresence>
           </motion.div>
         ))}

@@ -1,23 +1,30 @@
 "use client";
 import React, { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { useMute } from '../MuteContext';
+
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from 'next/navigation';
+import useSound from "use-sound";
 
 import team from "../../constants/team";
-import { AnimatePresence, motion } from "framer-motion";
-import back from "../../assets/back.svg";
 import About from "../../components/About";
+
+import back from "../../assets/icons/back.svg";
+import mainPage from "../../assets/sounds/mainPage.wav"
 
 import vicky from "../../assets/team/vicky.png";
 import abhishek from "../../assets/team/abhishek.png";
+
 
 const Page = () => {
   const [screenWidth, setScreenWidth] = useState(0);
   const [selectedMember, setSelectedMember] = useState("");
   const [hoverOne, setHoverOne] = useState(false);
   const [hoverTwo, setHoverTwo] = useState(false);
-  const router = useRouter();
+  const [playBack] = useSound(mainPage, { volume: 0.25 });
+  const { isMuted, toggleMute } = useMute();
+
 
   useEffect(() => {
     setScreenWidth(window.innerWidth);
@@ -57,11 +64,13 @@ const Page = () => {
           getTranslateYValue();
         }
       }}
-      className="bg-gradient min-h-screen w-screen overflow-x-hidden text-white flex flex-col gap-10 items-center justify-center overflow-scroll"
+      className="bg-gradient max-h-screen h-screen w-screen overflow-auto text-white flex flex-col gap-10 items-center justify-center"
     >
       <Link href={"/"}>
         <Image
           src={back}
+          alt="back"
+          onClick={()=>{!isMuted && playBack()}}
           className=" absolute top-[10%] left-[5%] lg:h-12 h-8 w-fit opacity-40 "
         />
       </Link>
@@ -78,7 +87,6 @@ const Page = () => {
               className="flex justify-center cursor-pointer"
             >
               <motion.div
-                // layout
                 animate={{
                   translateY: getTranslateYValue(index, screenWidth),
                 }}

@@ -1,15 +1,22 @@
+"use client"
 import Image from "next/image";
 import React from "react";
 import Link from "next/link";
+import useSound from "use-sound";
 import twitter from "../../assets/socials/twitter.svg";
 import discord from "../../assets/socials/discord.svg";
 import telegram from "../../assets/socials/telegram.svg";
-import back from "../../assets/back.svg";
-import bgImg from "../../assets/wordcloud.png"
-import PeekIllustration from  "../../components/PeekIllustration"
-
+import back from "../../assets/icons/back.svg";
+import bgImg from "../../assets/icons/wordcloud.png";
+import PeekIllustration from  "../../components/PeekIllustration";
+import mainPage from "../../assets/sounds/mainPage.wav"
+import { useMute } from '../MuteContext';
 
 const page = () => {
+  const [playBack] = useSound(mainPage, { volume: 0.25 });
+  const { isMuted, toggleMute } = useMute();
+
+
   return (
     <div className="min-h-screen w-full bg-gradient text-white py-[10%] ">
       <PeekIllustration />
@@ -18,6 +25,7 @@ const page = () => {
           src={back}
           alt="back"
           className=" lg:h-12 h-8 w-fit opacity-40 ml-[4%] md:ml-[6%] lg:ml-[8%] mb-2"
+          onClick={()=> { !isMuted && playBack()}}
         />
       </Link>
       <Image src={bgImg} alt="" className="z-0 fixed top-0 left-0 h-screen w-full opacity-[0.05] object-cover"/>

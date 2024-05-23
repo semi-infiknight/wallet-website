@@ -1,8 +1,8 @@
 import React from "react";
 import { motion } from "framer-motion";
-import logo from "../assets/walletx.png"
+import logo from "../assets/icons/walletx.png"
 import Image from "next/image";
-import topRight from  "../assets/top-right.svg"
+import topRight from  "../assets/icons/top-right.svg"
 
  const slideInTopVariants = {
     hidden: { y: -500, opacity: 0 },

@@ -1,12 +1,14 @@
 import React from "react";
-import close from "../assets/close.svg";
+import close from "../assets/icons/close.svg";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import useSound from "use-sound";
 import unselect from "../assets/sounds/unselected.wav";
+import { useMute } from '../app/MuteContext';
 
 const Sidebar = ({ name, about, closeBtn }) => {
   const [playUnselect] = useSound(unselect, { volume: 0.25 });
+  const { isMuted } = useMute();
 
   function handleClick(event) {
     event.stopPropagation();
@@ -24,7 +26,7 @@ const Sidebar = ({ name, about, closeBtn }) => {
         <Image
           onClick={() => {
             closeBtn();
-            playUnselect();
+            !isMuted && playUnselect();
           }}
           src={close}
           className="lg:h-12 h-[1.875em]  w-fit lg:mx-10 mx-4 cursor-pointer"
