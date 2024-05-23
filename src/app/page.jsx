@@ -156,7 +156,7 @@ export default function Home() {
                 drag={!selectedFeature}
                 dragConstraints={{ top: 0, bottom: 0, right: 0, left: 0 }}
                 dragTransition={{ bounceStiffness: 600, bounceDamping: 20 }}
-                dragElastic={0.5}
+                dragElastic={0.2}
                 whileDrag={{ cursor: "grabbing" }}
               >
                 <Image

@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import gasless from "../assets/illustrations/gasless.png";
 import multichain from "../assets/illustrations/multichain.png";
@@ -47,8 +47,9 @@ const images = [
 ];
 
 const PeekIllustration = () => {
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [currentImageIndex, setCurrentImageIndex] = useState(() => Math.floor(Math.random() * 5));
   const [showImage, setShowImage] = useState(true);
+  const constraintsRef = useRef(null);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -60,8 +61,8 @@ const PeekIllustration = () => {
           newIndex = Math.floor(Math.random() * images.length);
         } while (newIndex === currentImageIndex);
         setCurrentImageIndex(newIndex);
-      }, 5000); // 5-second gap
-    }, 10000); // 15 seconds total interval
+      }, 500); // 0.5-second gap for animation exit
+    }, 10000); // 10 seconds total interval
 
     return () => clearInterval(interval);
   }, [currentImageIndex]);
@@ -69,8 +70,8 @@ const PeekIllustration = () => {
   const currentImage = images[currentImageIndex];
 
   return (
-    <div className="h-screen w-full fixed top-0 left-0">
-      <div className="relative h-full w-full">
+    <div ref={constraintsRef} className="h-screen w-full fixed top-0 left-0 z-50 overflow-hidden">
+      <div className="relative h-full w-full z-50">
         <AnimatePresence>
           {showImage && (
             <motion.div
@@ -81,11 +82,21 @@ const PeekIllustration = () => {
               transition={{ type: "spring", stiffness: 300, duration: 0.5 }}
               className={currentImage.className}
             >
-              <Image
-                src={currentImage.src}
-                className="z-80"
-                alt="Illustration"
-              />
+              <motion.div
+
+                drag
+                dragConstraints={{ top: 0, bottom: 0, right: 0, left: 0 }}
+                dragTransition={{bounceStiffness: 500, bounceDamping: 50, }}
+                dragElastic={1}
+                whileDrag={{ cursor: "grabbing" }}
+              >
+                <Image
+                  src={currentImage.src}
+                  className="z-80"
+                  alt="Illustration"
+                  draggable="false"
+                />
+              </motion.div>
             </motion.div>
           )}
         </AnimatePresence>

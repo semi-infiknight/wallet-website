@@ -28,7 +28,7 @@ const page = () => {
           onClick={()=> { !isMuted && playBack()}}
         />
       </Link>
-      <Image src={bgImg} alt="" className="z-0 fixed top-0 left-0 h-screen w-full opacity-[0.05] object-cover"/>
+      <Image src={bgImg} alt="" className="z-0 fixed top-0 left-0 h-screen w-full opacity-[0.10] object-cover"/>
       <div className="z-10 max-w-[90%] md:w-4/5 lg:w-[70%] xl:w-3/5 mx-auto text-justify flex flex-col gap-6 md:gap-10 text-base md:text-lg ">
         <div className="">
           <div className="flex justify-between items-center text-xl md:text-3xl font-semibold mb-4 md:mb-6">
