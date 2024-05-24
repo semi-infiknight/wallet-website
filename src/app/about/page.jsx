@@ -24,14 +24,20 @@ const page = () => {
           src={back}
           alt="back"
           className=" lg:h-12 h-8 w-fit opacity-40 ml-[4%] md:ml-[6%] lg:ml-[8%] mb-2"
-          onClick={()=> { !isMuted && playBack()}}
+          onClick={() => {
+            !isMuted && playBack();
+          }}
         />
       </Link>
-      <Image src={bgImg} alt="" className="z-0 fixed top-0 left-0 h-screen w-full opacity-[0.10] object-cover"/>
+      <Image
+        src={bgImg}
+        alt=""
+        className="z-0 fixed top-0 left-0 h-screen w-full opacity-[0.10] object-cover"
+      />
       <div className="z-10 max-w-[90%] md:w-4/5 lg:w-[70%] xl:w-3/5 mx-auto text-justify flex flex-col gap-6 md:gap-10 text-base md:text-lg ">
         <div className="">
           <div className="flex justify-between items-center text-xl md:text-3xl font-semibold mb-4 md:mb-6">
-            About WalletX
+            <h1> About WalletX</h1>
 
             <div className="flex relative z-50 gap-4 md:gap-8  w-fit p-2">
             <a href="https://discord.gg/Mc2XAUMvGb" target="_blank">
@@ -198,7 +204,7 @@ const page = () => {
             Experience the future of smart wallet technology with WalletX. Join
             our community today and redefine your Web3 experience!
           </p>
-          <div className="flex gap-8 mt-4 mx-auto w-fit">
+          <div className="flex relative z-50 gap-8 mt-4 mx-auto w-fit">
             <a href="https://discord.gg/Mc2XAUMvGb" target="_blank">
               <Image
                 src={discord}
