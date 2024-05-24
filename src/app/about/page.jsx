@@ -14,8 +14,7 @@ import { useMute } from '../MuteContext';
 
 const page = () => {
   const [playBack] = useSound(mainPage, { volume: 0.25 });
-  const { isMuted, toggleMute } = useMute();
-
+  const { isMuted } = useMute();
 
   return (
     <div className="min-h-screen w-full bg-gradient text-white py-[10%] ">

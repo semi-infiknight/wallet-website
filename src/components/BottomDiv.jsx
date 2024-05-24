@@ -29,10 +29,7 @@ const BottonDiv = ({ selectedFeature }) => {
   };
 
   const links = [
-    { href: "/about", label: "ABOUT", sound:  playSelect },
-    { href: "/roadmap", label: "ROADMAP" },
-    { href: "/whitepaper", label: "WHITEPAPER" },
-    { href: "/wax", label: "$WAX"},
+    { href: "/about", label: "ABOUT", sound:  playSelect }, 
     { href: "/team", label: "TEAM", sound: playKnivesOut },
   ];
 

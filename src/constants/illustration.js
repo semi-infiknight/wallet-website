@@ -1,20 +1,8 @@
-import multichain from "../assets/illustrationsEmpty2/multichain.png";
-import gasless from "../assets/illustrationsEmpty2/gassless.png";
-import dappConnection from "../assets/illustrationsEmpty2/dapp-connection.png";
-import smartWallet from "../assets/illustrationsEmpty2/smart-wallets.png";
-import stateOfArt from "../assets/illustrationsEmpty2/state-of-art.png";
-
-// import multichain from "../assets/illustrations/multichain.png";
-// import gasless from "../assets/illustrations/gassless.png";
-// import dappConnection from "../assets/illustrations/dapp-connection.png";
-// import smartWallet from "../assets/illustrations/smart-wallets.png";
-// import stateOfArt from "../assets/illustrations/state-of-art.png";
-
-// import multichainEmpty from "../assets/illustrationsEmpty/multichain-empty.png";
-// import gaslessEmpty from "../assets/illustrationsEmpty/gassless-empty.png";
-// import dappConnectionEmpty from "../assets/illustrationsEmpty/dapp-connection-empty.png";
-// import smartWalletEmpty from "../assets/illustrationsEmpty/smart-wallets-empty.png";
-// import stateOfArtEmpty from "../assets/illustrationsEmpty/state-of-art-empty.png";
+import multichain from "../assets/illustrationsEmpty/multichain.png";
+import gasless from "../assets/illustrationsEmpty/gassless.png";
+import dappConnection from "../assets/illustrationsEmpty/dapp-connection.png";
+import smartWallet from "../assets/illustrationsEmpty/smart-wallets.png";
+import stateOfArt from "../assets/illustrationsEmpty/state-of-art.png";
 
 const illustrations = [
   {

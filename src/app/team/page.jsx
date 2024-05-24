@@ -23,7 +23,7 @@ const Page = () => {
   const [hoverOne, setHoverOne] = useState(false);
   const [hoverTwo, setHoverTwo] = useState(false);
   const [playBack] = useSound(mainPage, { volume: 0.25 });
-  const { isMuted, toggleMute } = useMute();
+  const { isMuted } = useMute();
 
 
   useEffect(() => {

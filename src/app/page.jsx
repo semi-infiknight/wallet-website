@@ -45,15 +45,11 @@ export default function Home() {
     if (eyeRef.current) {
       const { left, top, width, height } =
         eyeRef.current.getBoundingClientRect();
-      const eyeRadius = 28; // half the width/height of the white circle INCREASE TO DECREASE THE RECT
+      const eyeRadius = 28; // half the width/height of the white circle, increase the number to decrease the hidden area
 
       const x = e.clientX - left;
       const y = e.clientY - top;
 
-      // const x = e.clientX ;
-      // const y = e.clientY ;
-
-      // Constrain the mouse position to the bounds of the eye div
       const constrainedX = Math.min(Math.max(x, eyeRadius), width - eyeRadius);
       const constrainedY = Math.min(Math.max(y, eyeRadius), height - eyeRadius);
 
@@ -66,6 +62,7 @@ export default function Home() {
       onClick={() => {
         if (selectedFeature) {
           setSelectedFeature("");
+          !isMuted &&
           playUnselect();
         }
       }}
@@ -187,7 +184,7 @@ export default function Home() {
             <AnimatePresence>
               {!selectedFeature && hovered == illustration.name && (
                 <motion.div
-                  className="absolute bottom-[-2em] text-center text-white font-thin pt-2 z-0"
+                  className="absolute bottom-[-2em] text-center text-white font-thin pt-2 z-80"
                   initial={{ translateY: -100, opacity: 0 }}
                   animate={{ translateY: 0, opacity: 1 }}
                   exit={{ translateY: -100, opacity: 0 }}

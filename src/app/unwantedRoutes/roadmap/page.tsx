@@ -1,8 +1,7 @@
 "use client"
 import React from "react";
-import RoadmapTask from "../../components/RoadmapTask";
-import { motion, useScroll, useSpring } from "framer-motion"
-
+import RoadmapTask from "../../../components/RoadmapTask";
+import { motion } from "framer-motion"
 
 const page = () => {
 
