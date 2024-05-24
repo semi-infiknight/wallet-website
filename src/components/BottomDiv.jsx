@@ -31,6 +31,7 @@ const BottonDiv = ({ selectedFeature }) => {
   const links = [
     { href: "/about", label: "ABOUT", sound:  playSelect }, 
     { href: "/team", label: "TEAM", sound: playKnivesOut },
+    { href: "https://user.getwalletx.com/", label: "USER DASHBOARD", target: "_blank" },
   ];
 
   return (
@@ -74,8 +75,9 @@ const BottonDiv = ({ selectedFeature }) => {
             <span className=" opacity-70 h-1 w-1 rounded-full bg-white "></span>
             <Link
               href={link.href}
+              target={link.target && link.target}
               onClick={() => link.sound && !isMuted && link.sound()}
-              className="text-sm font-semibold text-white opacity-70 hover:opacity-100"
+              className="text-sm font-semibold text-white opacity-70 hover:opacity-100 hover:scale-105 duration-100"
             >
               {link.label}
             </Link>
