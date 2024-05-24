@@ -34,7 +34,7 @@ const Sidebar = ({ name, about, closeBtn }) => {
         />
         <div className="flex flex-col lg:gap-[5%] gap-4 w-full">
           <p className="lg:text-5xl text-xl md:text-3xl font-bold">{name}</p>
-          <ul className="flex flex-col gap-4 md:gap-6 list-disc pl-6 max-h-inherit overflow-y-auto styled-scroll">
+          <ul className="flex flex-col gap-4 md:gap-6 list-disc pl-6 max-h-inherit overflow-y-auto styled_scroll">
             {about.map((point, index) => (
               <li key={index} className="text-xl md:text-2xl">
                 {point}
