@@ -33,7 +33,7 @@ const page = () => {
           <div className="flex justify-between items-center text-xl md:text-3xl font-semibold mb-4 md:mb-6">
             About WalletX
 
-            <div className="flex gap-4 md:gap-8  w-fit p-2">
+            <div className="flex relative z-50 gap-4 md:gap-8  w-fit p-2">
             <a href="https://discord.gg/Mc2XAUMvGb" target="_blank">
               <Image
                 src={discord}
