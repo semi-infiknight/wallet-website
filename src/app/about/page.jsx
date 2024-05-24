@@ -39,29 +39,29 @@ const page = () => {
           <div className="flex justify-between items-center text-xl md:text-3xl font-semibold mb-4 md:mb-6">
             <h1> About WalletX</h1>
 
-            <div className="flex gap-4 md:gap-8  w-fit p-2">
-              <a href="https://discord.gg/Mc2XAUMvGb" target="_blank">
-                <Image
-                  src={discord}
-                  className="h-8 w-8 md:h-10 md:w-10 hover:scale-110 duration-200"
-                  alt="discord"
-                />
-              </a>
-              <a href="https://twitter.com/getwalletx" target="_blank">
-                <Image
-                  src={twitter}
-                  className="h-8 w-8 md:h-10 md:w-10 hover:scale-110 duration-200"
-                  alt="twitter"
-                />
-              </a>
-              <a href="https://t.me/getwalletx" target="_blank">
-                <Image
-                  src={telegram}
-                  className="h-8 w-8 md:h-10 md:w-10 hover:scale-110 duration-200"
-                  alt="telegram"
-                />
-              </a>
-            </div>
+            <div className="flex relative z-50 gap-4 md:gap-8  w-fit p-2">
+            <a href="https://discord.gg/Mc2XAUMvGb" target="_blank">
+              <Image
+                src={discord}
+                className="h-8 w-8 md:h-10 md:w-10 hover:scale-110 duration-200"
+                alt="discord"
+              />
+            </a>
+            <a href="https://twitter.com/getwalletx" target="_blank">
+              <Image
+                src={twitter}
+                className="h-8 w-8 md:h-10 md:w-10 hover:scale-110 duration-200"
+                alt="twitter"
+              />
+            </a>
+            <a href="https://t.me/getwalletx" target="_blank">
+              <Image
+                src={telegram}
+                className="h-8 w-8 md:h-10 md:w-10 hover:scale-110 duration-200"
+                alt="telegram"
+              />
+            </a>
+          </div>
           </div>
           <p>
             WalletX is the future of smart wallet technology. It is designed to
@@ -204,7 +204,7 @@ const page = () => {
             Experience the future of smart wallet technology with WalletX. Join
             our community today and redefine your Web3 experience!
           </p>
-          <div className="flex gap-8 mt-4 mx-auto w-fit">
+          <div className="flex relative z-50 gap-8 mt-4 mx-auto w-fit">
             <a href="https://discord.gg/Mc2XAUMvGb" target="_blank">
               <Image
                 src={discord}
