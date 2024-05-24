@@ -72,7 +72,7 @@ export default function Home() {
         <Image
           src={isMuted ? soundOff : soundOn }
           alt="back"
-          className="absolute top-[2em] left-[2em] lg:h-12 h-8 w-fit opacity-40 "
+          className="absolute top-[2em] left-[2em] lg:h-12 h-8 w-fit opacity-40 cursor-pointer"
           onClick={() => {toggleMute(!isMuted)}}
         />
       
