@@ -36,8 +36,8 @@ const page = () => {
       />
       <div className="z-10 max-w-[90%] md:w-4/5 lg:w-[70%] xl:w-3/5 mx-auto text-justify flex flex-col gap-6 md:gap-10 text-base md:text-lg ">
         <div className="">
-          <div className="flex justify-between items-center text-xl md:text-3xl font-semibold mb-4 md:mb-6">
-            <h1> About WalletX</h1>
+          <div className="flex justify-between items-center  mb-4 md:mb-6">
+            <p className="text-xl md:text-3xl font-semibold"> About WalletX</p>
 
             <div className="flex relative z-50 gap-4 md:gap-8  w-fit p-2">
             <a href="https://discord.gg/Mc2XAUMvGb" target="_blank">
