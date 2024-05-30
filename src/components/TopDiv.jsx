@@ -30,7 +30,7 @@ const TopDiv = ({variants}) => {
         target="_blank"
         className="px-6 py-2 text-white flex justify-center items-center gap-2 font-thin w-fit rounded-2xl bg-white bg-opacity-10 mx-auto  hover:scale-105 duration-300"
       >
-        Join Telegram & Download WalletX
+        Join Telegram to Download WalletX
         <Image src={topRight} className="h-5 w-fit mx-auto" alt="WalletX" />
       </a>
     </motion.div>
