@@ -85,7 +85,7 @@ body * {
   ::-webkit-scrollbar-track {
     /* border: 1px solid white; */
     background-color: black;
-    border-radius: 10px;
+    /* border-radius: 10px; */
     padding: 4px;
   }
 
@@ -118,3 +118,20 @@ body * {
       border-radius: 10px;
     }
   }
+
+  .custom-width {
+    width: calc(100% - 25vh);
+  }
+
+
+.last-circ-shadow{
+  box-shadow: -5px 6px 32px 6px rgba(255,255,255,0.75);
+-webkit-box-shadow: -5px 6px 32px 6px rgba(255,255,255,0.75);
+-moz-box-shadow: -5px 6px 32px 6px rgba(255,255,255,0.75);
+}
+
+.dial-shadow{
+  box-shadow: -1px -1px 4px 0px rgba(255,255,255,0.75) inset;
+-webkit-box-shadow: -1px -1px 4px 0px rgba(255,255,255,0.75) inset;
+-moz-box-shadow: -1px -1px 4px 0px rgba(255,255,255,0.75) inset;
+}

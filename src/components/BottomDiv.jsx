@@ -31,6 +31,7 @@ const BottonDiv = ({ selectedFeature }) => {
   const links = [
     { href: "/about", label: "ABOUT", sound:  playSelect }, 
     { href: "/team", label: "TEAM", sound: playKnivesOut },
+    { href: "/roadmap", label: "ROADMAP"  },
     { href: "https://user.getwalletx.com/", label: "USER DASHBOARD", target: "_blank" },
   ];
 
