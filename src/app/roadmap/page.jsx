@@ -23,7 +23,7 @@ const Page = () => {
   const refs = roadmapData.map(() => useRef(null));
   const isInView = refs.map((ref) => useInView(ref));
 
-  const [playdial] = useSound(dialSound, { volume: 0.75 });
+  // const [playdial] = useSound(dialSound, { volume: 0.75 });
   const { isMuted } = useMute();
 
   const [rotationTimeout, setRotationTimeout] = useState(null);
@@ -33,7 +33,7 @@ const Page = () => {
   useEffect(() => {
     const handleRotation = () => {
       if (!isMuted) {
-        playdial();
+        // playdial();
       }
       clearTimeout(rotationTimeout);
       const timeout = setTimeout(() => {}, 500);
@@ -48,7 +48,7 @@ const Page = () => {
     });
 
     return unsubscribe;
-  }, [dial, isMuted, playdial, rotationTimeout]);
+  }, [dial, isMuted, rotationTimeout]);
 
   const lines = [
     89, 80, 70, 60, 50, 40, 30, 20, 10, 0, -10, -20, -30, -40, -50, -60, -70,
@@ -107,26 +107,25 @@ const Page = () => {
 
       {/* Circle */}
       <div className="fixed top-1/2 right-0 translate-x-1/2 -translate-y-1/2 ">
-
-      <div className="absolute left-[-28vh] hidden lg:flex top-1/2 -translate-y-1/2 text-xl md:text-2xl font-semibold z-50 justify-center gap-4">
-                  <AnimatePresence initial={false} mode="wait">
-                    {roadmapData.map(
-                      (work, index) =>
-                        isInView[index] && (
-                          <motion.span
-                            key={index}
-                            initial={{ scale: 0.9, translateY: 10, opacity: 0 }}
-                            animate={{ scale: 1, translateY: 0, opacity: 1 }}
-                            exit={{ scale: 0.9, translateY: -10, opacity: 0 }}
-                            transition={{ duration: 0.2, delay: 0.2 }}
-                            className="whitespace-nowrap"
-                          >
-                            {work.date}
-                          </motion.span>
-                        )
-                    )}
-                  </AnimatePresence>
-                </div>
+        <div className="absolute left-[-28vh] hidden lg:flex top-1/2 -translate-y-1/2 text-xl md:text-2xl font-semibold z-50 justify-center gap-4">
+          <AnimatePresence initial={false} mode="wait">
+            {roadmapData.map(
+              (work, index) =>
+                isInView[index] && (
+                  <motion.span
+                    key={index}
+                    initial={{ scale: 0.9, translateY: 10, opacity: 0 }}
+                    animate={{ scale: 1, translateY: 0, opacity: 1 }}
+                    exit={{ scale: 0.9, translateY: -10, opacity: 0 }}
+                    transition={{ duration: 0.2, delay: 0.2 }}
+                    className="whitespace-nowrap"
+                  >
+                    {work.date}
+                  </motion.span>
+                )
+            )}
+          </AnimatePresence>
+        </div>
 
         <div className="h-[18vh] w-[18vh] md:h-[28vh] md:w-[28vh] lg:h-[32vh] lg:w-[32vh] xl:h-[38vh] xl:w-[38vh] flex justify-center items-center rounded-full knob-surround  relative">
           <div className="h-[12vh] w-[12vh] md:h-[16vh] md:w-[16vh] lg:h-[18vh] lg:w-[18vh] xl:h-[20vh] xl:w-[20vh] rounded-full bg-[#181818] flex items-center pl-2 relative">
