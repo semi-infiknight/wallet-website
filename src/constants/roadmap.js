@@ -1,94 +1,94 @@
 const roadmapData = [
     {
-        name: "10+ Compatible EVMs and L2s",
-        desc: "Integration of over ten Ethereum Virtual Machines and Layer 2 solutions to enhance interoperability and scalability.",
-        expectedDate: "April 2024",
-        complete: true
+        title: "User Dashboard",
+        description: "Launch of the comprehensive user dashboard for managing tasks, tracking rewards, and engaging with advertisements.",
+        date: "May 2024",
     },
     {
-        name: "User Dashboard",
-        desc: "A comprehensive user interface to manage wallets, view transactions, and interact with dApps.",
-        expectedDate: "May 2024",
-        complete: true
+        title: "Revamped Website",
+        description: "Introduction of the new and improved WalletX website with enhanced navigation and features.",
+        date: "May 2024",
     },
     {
-        name: "Revamped Website",
-        desc: "A modernized and optimized website to improve user experience and accessibility.",
-        expectedDate: "May 2024",
-        complete: true
+        title: "10+ Compatible EVMs and L2s",
+        description: "Expansion to support over 10 additional EVM chains and Layer 2 solutions.",
+        date: "June 2024",
     },
     {
-        name: "DApp Interactions support to top 10 DApps",
-        desc: "Enabling seamless interactions with the top ten decentralized applications.",
-        expectedDate: "May 2024",
-        complete: true
+        title: "DApp Interactions Support to Top 10 DApps",
+        description: "Enabling seamless interactions with the top 10 decentralized applications in Web3.",
+        date: "June 2024",
     },
     {
-        name: "Advertiser Dashboard",
-        desc: "A specialized dashboard for advertisers to manage campaigns and track performance.",
-        expectedDate: "June 2024",
-        complete: false
+        title: "Advertiser Dashboard",
+        description: "Launch of the dashboard for advertisers to create campaigns and sponsor gas for targeted on-chain users.",
+        date: "June 2024",
     },
     {
-        name: "WalletX Soul NFTs Deployment",
-        desc: "Launching unique non-fungible tokens tied to user identities on WalletX.",
-        expectedDate: "June 2024",
-        complete: false
+        title: "WalletX Soul NFTs Deployment",
+        description: "Introduction of unique, transient Soul NFTs that become SoulBound after 24 hours.",
+        date: "June 2024",
     },
     {
-        name: "$WAX Smart Contract Deployment",
-        desc: "Deployment of smart contracts for the $WAX token on the blockchain.",
-        expectedDate: "July 2024",
-        complete: false
+        title: "WalletX Web",
+        description: "Full feature access and user dashboard login using MetaMask or other wallets via the web interface.",
+        date: "June 2024",
     },
     {
-        name: "WalletX Web (like Ambire)",
-        desc: "Web version of WalletX offering a user-friendly interface similar to Ambire.",
-        expectedDate: "July 2024",
-        complete: false
+        title: "$WAX Smart Contract Deployment",
+        description: "Deployment of the $WAX smart contract with a fixed supply of 500 million tokens, ensuring transparency and security.",
+        date: "July 2024",
     },
     {
-        name: "Swaps & Bridges",
-        desc: "Functionality to facilitate token swaps and cross-chain bridges.",
-        expectedDate: "August 2024",
-        complete: false
+        title: "Pre-Seed Investment Round",
+        description: "Commencement of the pre-seed fundraising round.",
+        date: "July 2024",
     },
     {
-        name: "Non-Custodial On/Off Ramp",
-        desc: "A solution for users to easily convert fiat to crypto and vice versa without custody risks.",
-        expectedDate: "August 2024",
-        complete: false
+        title: "Social Recovery",
+        description: "Implementation of optional email-based wallet recovery for misplaced seed phrases.",
+        date: "July 2024",
     },
     {
-        name: "Social Recovery",
-        desc: "A feature allowing users to recover their wallets using trusted social contacts.",
-        expectedDate: "",
-        complete: false
+        title: "Swaps & Bridges",
+        description: "Facilitating asset swaps and cross-chain bridges for seamless transfers.",
+        date: "August 2024",
     },
     {
-        name: "Portfolio Manager",
-        desc: "Tool to help users manage and track their crypto portfolio.",
-        expectedDate: "October 2024",
-        complete: false
+        title: "Non-Custodial On/Off Ramp",
+        description: "WalletX team will try to develop a non-custodial, P2P on/off ramp solution for the users.",
+        date: "September 2024",
     },
     {
-        name: "On-Chain Alerts (Nudge)",
-        desc: "Alerts to keep users informed of important on-chain activities and updates.",
-        expectedDate: "October 2024",
-        complete: false
+        title: "EXP to WAX Fair Distribution",
+        description: "Fair distribution of 50% $WAX tokens to WalletX users based on their EXP points. All users who hold their EXPs on their dashboard will be able to convert them to 250 million WAX tokens. This will ensure fairly distributed WAX to all the early users.",
+        date: "October 2024",
     },
     {
-        name: "Gasless SDK for Devs",
-        desc: "A software development kit for developers to create applications without gas fees for users.",
-        expectedDate: "December 2024",
-        complete: false
+        title: "Portfolio Manager",
+        description: "Comprehensive solution for managing assets across all chains.",
+        date: "October 2024",
     },
     {
-        name: "Bitcoin Support",
-        desc: "Adding support for Bitcoin transactions and wallet management.",
-        expectedDate: "2025",
-        complete: false
-    }
+        title: "On-Chain Alerts System: Nudge",
+        description: "On-chain Notification System implementation for important on-chain activities for WalletX users.",
+        date: "October 2024",
+    },
+    {
+        title: "Establish Community DAO",
+        description: "Formation of a Community DAO for ecosystem governance and project voting. The Community DAO will hold 30% of the total supply of WAX tokens. Everyone who holds WAX will be able to vote for WIP (WalletX Improvement Proposals). Developers will be able to build ecosystem projects and claim their grants from Community DAO.",
+        date: "November 2024",
+    },
+    {
+        title: "WalletX Gasless SDK",
+        description: "Release of the SDK for developers to integrate gasless transactions. True power of WalletX will be visible for web3 developers now.",
+        date: "December 2024",
+    },
+    {
+        title: "Bitcoin Support",
+        description: "Exploring and integrating support for the Bitcoin blockchain. Bitcoin is the reason we all are here. WalletX will build support for Bitcoin blockchain and other non-EVM chains later.",
+        date: "Q1 2025",
+    },
 ];
 
 export default roadmapData;
