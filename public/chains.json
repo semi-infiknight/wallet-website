@@ -158,7 +158,7 @@
       "rpc": "https://rpc.ankr.com/base/248c5470b02742b543b7e8732daf515872c25f82c352598b4a154199f39a99b0",
       "wssRpc": "",
       "nativeAsset": "ETH",
-      "chainUri": "https://s2.coinmarketcap.com/static/img/coins/64x64/27716.png",
+      "chainUri": "https://tokenlogo.xyz/assets/chain/base.svg",
       "coinUri": "https://s2.coinmarketcap.com/static/img/coins/64x64/1027.png",
       "bundlerUrl": "https://bundler.biconomy.io/api/v2/8453/we89s.HI7fopYh-dekl-45ic-af80-6877fewdew89",
       "paymasterUrl": "https://paymaster.biconomy.io/api/v1/8453/RXvOGab7b.a58a5b8d-2382-4498-bfcd-f5f688241f4f",
