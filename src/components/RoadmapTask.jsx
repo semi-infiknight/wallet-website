@@ -24,10 +24,6 @@ const RoadmapTask = ({ at }) => {
         </div>
         <p>10+ Compatible EVMs and L2s</p>
         <p className="text-sm text-slate-300  rounded-lg">
-          fsfasdfasdfasdf asdf asd f asdf asd f sdf asd fa sdf asd fasd f asdf
-          asd fasd fa sdfasd fa sdf asdf asd f asdf asdf asd fas df asd fasd f
-          asdf sad fadfa sdf sad fasd f asdfasd fsa df adf asd fas dfasf asd f
-          sdf asdf asdf asd fa sdf asfasdf asdf asdfa
         </p>
       </div>
 
