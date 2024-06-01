@@ -171,7 +171,6 @@ body * {
 .scrollSnapContainer {
   scroll-snap-type: y mandatory;
   scroll-behavior: smooth; /* Add smooth scrolling */
-  transition: transform 2s ease-out; 
 }
 
 .scrollSnapChild {

@@ -5,7 +5,6 @@ import {
   motion,
   useElementScroll,
   useInView,
-  useScroll,
   useTransform,
 } from "framer-motion";
 import { useMute } from "../MuteContext";
@@ -19,7 +18,7 @@ const Page = () => {
   const targetDivRef = useRef(null);
   const { scrollYProgress } = useElementScroll(targetDivRef);
 
-  const dial = useTransform(scrollYProgress, [0, 1], [86, -87]);
+  const dial = useTransform(scrollYProgress, [0, 1], [90, -90]);
 
   const refs = roadmapData.map(() => useRef(null));
   const isInView = refs.map((ref) => useInView(ref));
@@ -57,7 +56,7 @@ const Page = () => {
   ];
 
   return (
-    <div className="min-h-screen w-full bg-black text-white relative overflow-x-hidden ">
+    <div className="min-h-screen w-full bg-black text-white">
       <div className="fixed left-1/2 -translate-x-1/2 top-[10%] text-2xl md:text-3xl font-semibold z-50">
         WalletX Roadmap
         <div className="text-xl mt-2 md:text-2xl font-semibold z-50 flex justify-center gap-4">
@@ -109,14 +108,12 @@ const Page = () => {
         <div className="h-[18vh] w-[18vh] md:h-[26vh] md:w-[26vh] lg:h-[30vh] lg:w-[30vh] xl:h-[35vh] xl:w-[35vh] flex justify-center items-center rounded-full knob-surround  relative">
           <div className="h-[12vh] w-[12vh] md:h-[16vh] md:w-[16vh] lg:h-[18vh] lg:w-[18vh] xl:h-[20vh] xl:w-[20vh] rounded-full bg-[#181818] flex items-center pl-2 relative">
             {/*blue dial */}
-            <span className="w-[9vh] md:w-[13vh] lg:w-[15vh] xl:w-[calc(17vh-0px)] right-0 absolute -translate-x-[50%] ">
+            <span className="w-[8vh] md:w-[12vh] lg:w-[14vh] xl:w-[calc(16vh-0px)] right-3 absolute -translate-x-[50%] ">
               <motion.span
                 style={{ rotate: dial, transformOrigin: "right" }}
                 className="w-full flex justify-start"
               >
-                <div className=" rounded-full">
-                  <div className="min-h-4 min-w-4 md:min-h-5 md:min-w-5 dot rounded-full "></div>
-                </div>
+                  <div className="min-h-1 min-w-1 md:min-h-3 md:min-w-3 lg:min-h-4 lg:min-w-4 dot rounded-full "></div>
               </motion.span>
             </span>
 
