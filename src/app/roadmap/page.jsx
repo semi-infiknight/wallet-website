@@ -57,31 +57,33 @@ const Page = () => {
 
   return (
     <div className="min-h-screen w-full bg-black text-white">
-      <div className="fixed left-1/2 -translate-x-1/2 top-[10%] text-2xl md:text-3xl font-semibold z-50">
+      <div className="fixed ml-[10%] top-[10%] text-2xl md:text-3xl font-semibold z-50">
         WalletX Roadmap
-        <div className="text-xl mt-2 md:text-2xl font-semibold z-50 flex justify-center gap-4">
-          <AnimatePresence initial={false} mode="wait">
-            {roadmapData.map(
-              (work, index) =>
-                isInView[index] && (
-                  <motion.span
-                    key={index}
-                    initial={{ scale: 0.9, translateY: 10, opacity: 0 }}
-                    animate={{ scale: 1, translateY: 0, opacity: 1 }}
-                    exit={{ scale: 0.9, translateY: -10, opacity: 0 }}
-                    transition={{ duration: 0.3, delay: 0.2 }}
-                  >
-                    {work.date}
-                  </motion.span>
-                )
-            )}
-          </AnimatePresence>
-        </div>
+      </div>
+
+      <div className="fixed ml-[10%] bottom-[10%] md:text-2xl font-semibold z-50 lg:hidden flex justify-center gap-4">
+        <AnimatePresence initial={false} mode="wait">
+          {roadmapData.map(
+            (work, index) =>
+              isInView[index] && (
+                <motion.span
+                  key={index}
+                  initial={{ scale: 0.9, translateY: 10, opacity: 0 }}
+                  animate={{ scale: 1, translateY: 0, opacity: 1 }}
+                  exit={{ scale: 0.9, translateY: -10, opacity: 0 }}
+                  transition={{ duration: 0.2, delay: 0.2 }}
+                  className="whitespace-nowrap"
+                >
+                  {work.date}
+                </motion.span>
+              )
+          )}
+        </AnimatePresence>
       </div>
 
       <div
         ref={targetDivRef}
-        className="flex flex-col items-center scrollSnapContainer h-screen overflow-y-auto"
+        className="flex flex-col items-center scrollSnapContainer h-screen overflow-y-auto relative"
       >
         {roadmapData.map((work, index) => (
           <motion.div
@@ -89,7 +91,7 @@ const Page = () => {
             className="min-h-screen w-full flex justify-start px-[10%] items-center scrollSnapChild"
           >
             <motion.div
-              className="w-[calc(100%-18vh)] lg:w-[calc(100%-21vh)] xl:w-[calc(100%-25vh)]"
+              className="w-[calc(100%-9vh)] md:w-[calc(100%-14vh)] lg:w-[calc(100%-16vh)] xl:w-[calc(100%-28vh)]"
               ref={refs[index]}
             >
               <p className="text-2xl md:text-3xl lg:text-4xl font-semibold">
@@ -104,8 +106,29 @@ const Page = () => {
       </div>
 
       {/* Circle */}
-      <div className="fixed top-1/2 right-0 translate-x-1/2 -translate-y-1/2">
-        <div className="h-[18vh] w-[18vh] md:h-[26vh] md:w-[26vh] lg:h-[30vh] lg:w-[30vh] xl:h-[35vh] xl:w-[35vh] flex justify-center items-center rounded-full knob-surround  relative">
+      <div className="fixed top-1/2 right-0 translate-x-1/2 -translate-y-1/2 ">
+
+      <div className="absolute left-[-28vh] hidden lg:flex top-1/2 -translate-y-1/2 text-xl md:text-2xl font-semibold z-50 justify-center gap-4">
+                  <AnimatePresence initial={false} mode="wait">
+                    {roadmapData.map(
+                      (work, index) =>
+                        isInView[index] && (
+                          <motion.span
+                            key={index}
+                            initial={{ scale: 0.9, translateY: 10, opacity: 0 }}
+                            animate={{ scale: 1, translateY: 0, opacity: 1 }}
+                            exit={{ scale: 0.9, translateY: -10, opacity: 0 }}
+                            transition={{ duration: 0.2, delay: 0.2 }}
+                            className="whitespace-nowrap"
+                          >
+                            {work.date}
+                          </motion.span>
+                        )
+                    )}
+                  </AnimatePresence>
+                </div>
+
+        <div className="h-[18vh] w-[18vh] md:h-[28vh] md:w-[28vh] lg:h-[32vh] lg:w-[32vh] xl:h-[38vh] xl:w-[38vh] flex justify-center items-center rounded-full knob-surround  relative">
           <div className="h-[12vh] w-[12vh] md:h-[16vh] md:w-[16vh] lg:h-[18vh] lg:w-[18vh] xl:h-[20vh] xl:w-[20vh] rounded-full bg-[#181818] flex items-center pl-2 relative">
             {/*blue dial */}
             <span className="w-[8vh] md:w-[12vh] lg:w-[14vh] xl:w-[calc(16vh-0px)] right-3 absolute -translate-x-[50%] ">
@@ -113,7 +136,7 @@ const Page = () => {
                 style={{ rotate: dial, transformOrigin: "right" }}
                 className="w-full flex justify-start"
               >
-                  <div className="min-h-1 min-w-1 md:min-h-3 md:min-w-3 lg:min-h-4 lg:min-w-4 dot rounded-full "></div>
+                <div className="min-h-1 min-w-1 md:min-h-3 md:min-w-3 lg:min-h-4 lg:min-w-4 dot rounded-full "></div>
               </motion.span>
             </span>
 
@@ -121,7 +144,7 @@ const Page = () => {
             {lines.map((angle, index) => (
               <motion.div
                 key={index}
-                className="w-[calc(11vh-3px)] md:w-[calc(15vh+4px)] lg:w-[calc(18vh-3px)] xl:w-[calc(21vh-3px)] flex h-fit right-1/2 absolute"
+                className="w-[calc(11vh-3px)] md:w-[calc(17vh+4px)] lg:w-[calc(20vh-3px)] xl:w-[calc(23vh-3px)] flex h-fit right-1/2 absolute"
                 style={{ rotate: `${angle}deg`, transformOrigin: "right" }}
               >
                 <div className="w-3 md:w-5 lg:w-6 h-fit border-2 border-[#434343]"></div>
