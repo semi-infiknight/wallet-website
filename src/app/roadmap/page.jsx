@@ -3,6 +3,7 @@ import React, { useRef, useEffect, useState } from "react";
 import {
   AnimatePresence,
   motion,
+  useElementScroll,
   useInView,
   useScroll,
   useTransform,
@@ -15,9 +16,8 @@ import dialSound from "../../assets/sounds/dial3.wav";
 import roadmapData from "../../constants/roadmap";
 
 const Page = () => {
-  const { scrollYProgress } = useScroll();
-  const showFirst = useTransform(scrollYProgress, [0, 0.5], ["0deg", "90deg"]);
-  const showSecond = useTransform(scrollYProgress, [0.5, 1], ["0deg", "90deg"]);
+  const targetDivRef = useRef(null);
+  const { scrollYProgress } = useElementScroll(targetDivRef);
 
   const dial = useTransform(scrollYProgress, [0, 1], [86, -87]);
 
@@ -61,7 +61,6 @@ const Page = () => {
       <div className="fixed left-1/2 -translate-x-1/2 top-[10%] text-2xl md:text-3xl font-semibold z-50">
         WalletX Roadmap
         <div className="text-xl mt-2 md:text-2xl font-semibold z-50 flex justify-center gap-4">
-          {/* <div className="fixed right-[5%] top-[10%] text-3xl font-semibold z-50 flex gap-4"> */}
           <AnimatePresence initial={false} mode="wait">
             {roadmapData.map(
               (work, index) =>
@@ -81,16 +80,14 @@ const Page = () => {
         </div>
       </div>
 
-      <div className="flex flex-col items-center">
+      <div
+        ref={targetDivRef}
+        className="flex flex-col items-center scrollSnapContainer h-screen overflow-y-auto"
+      >
         {roadmapData.map((work, index) => (
           <motion.div
             key={index}
-            className="h-screen w-full flex justify-start px-[10%] items-center"
-            style={{
-              rotate:
-                index === 0 ? showFirst : index === 1 ? showSecond : "0deg",
-              transformOrigin: "right",
-            }}
+            className="min-h-screen w-full flex justify-start px-[10%] items-center scrollSnapChild"
           >
             <motion.div
               className="w-[calc(100%-18vh)] lg:w-[calc(100%-21vh)] xl:w-[calc(100%-25vh)]"
@@ -108,12 +105,10 @@ const Page = () => {
       </div>
 
       {/* Circle */}
-
       <div className="fixed top-1/2 right-0 translate-x-1/2 -translate-y-1/2">
-        {/* <div className="fixed top-0 right-1/2 translate-x-1/2  -translate-y-1/2  rotate-[270deg]"> */}
         <div className="h-[18vh] w-[18vh] md:h-[26vh] md:w-[26vh] lg:h-[30vh] lg:w-[30vh] xl:h-[35vh] xl:w-[35vh] flex justify-center items-center rounded-full knob-surround  relative">
           <div className="h-[12vh] w-[12vh] md:h-[16vh] md:w-[16vh] lg:h-[18vh] lg:w-[18vh] xl:h-[20vh] xl:w-[20vh] rounded-full bg-[#181818] flex items-center pl-2 relative">
-            {/*red dial */}
+            {/*blue dial */}
             <span className="w-[9vh] md:w-[13vh] lg:w-[15vh] xl:w-[calc(17vh-0px)] right-0 absolute -translate-x-[50%] ">
               <motion.span
                 style={{ rotate: dial, transformOrigin: "right" }}
@@ -126,7 +121,6 @@ const Page = () => {
             </span>
 
             {/* lines */}
-
             {lines.map((angle, index) => (
               <motion.div
                 key={index}

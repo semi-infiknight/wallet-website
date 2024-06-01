@@ -53,7 +53,6 @@ body * {
 }
 
 .image-translate-css {
-
   @media (min-width: 300px) {
     top: 20vh;
   }
@@ -76,71 +75,63 @@ body * {
   box-shadow: 3px 3px 3px 0px rgba(0, 0, 0, 0.75);
 }
 
-  ::-webkit-scrollbar {
-    width: 10px;
-    background-color: transparent;
-    border-radius: 10px;
-  }
+* {
+  scroll-behavior: smooth;
+}
 
-  ::-webkit-scrollbar-track {
-    /* border: 1px solid white; */
-    background-color: black;
-    /* border-radius: 10px; */
-    padding: 4px;
-  }
+::-webkit-scrollbar {
+  width: 10px;
+  background-color: transparent;
+  border-radius: 10px;
+}
 
-  ::-webkit-scrollbar-thumb {
-    background: linear-gradient(
+::-webkit-scrollbar-track {
+  /* border: 1px solid white; */
+  background-color: black;
+  /* border-radius: 10px; */
+  padding: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(
     93.55deg,
     #eb42f9 0%,
     #2e49d4 48.58%,
     #2059ee 100.17%
   );
+  border-radius: 10px;
+}
+
+.styled_scroll {
+  &::-webkit-scrollbar {
+    width: 10px;
+    background-color: transparent;
     border-radius: 10px;
   }
 
-  .styled_scroll{
-    &::-webkit-scrollbar {
-      width: 10px;
-      background-color: transparent;
-      border-radius: 10px;
-    }
-  
-    &::-webkit-scrollbar-track {
-      border: 1px solid white;
-      background-color: transparent;
-      border-radius: 10px;
-      padding: 4px;
-    }
-  
-    &::-webkit-scrollbar-thumb {
-      background: white;
-      border-radius: 10px;
-    }
+  &::-webkit-scrollbar-track {
+    border: 1px solid white;
+    background-color: transparent;
+    border-radius: 10px;
+    padding: 4px;
   }
 
-.last-circ-shadow{
-  box-shadow: -5px 6px 32px 6px rgba(255,255,255,0.75);
--webkit-box-shadow: -5px 6px 32px 6px rgba(255,255,255,0.75);
--moz-box-shadow: -5px 6px 32px 6px rgba(255,255,255,0.75);
+  &::-webkit-scrollbar-thumb {
+    background: white;
+    border-radius: 10px;
+  }
 }
 
-/* .dial-shadow{
-  box-shadow: -1px -1px 4px 0px rgba(255,255,255,0.75) inset;
--webkit-box-shadow: -1px -1px 4px 0px rgba(255,255,255,0.75) inset;
--moz-box-shadow: -1px -1px 4px 0px rgba(255,255,255,0.75) inset;
-} */
-
-.red-dot-inset{
-  box-shadow: 1px 1px 2px 2px rgba(239,68,68,0.75) inset;
--webkit-box-shadow: 1px 1px 2px 2px rgba(239,68,68,0.75) inset;
--moz-box-shadow: 1px 1px 2px 2px rgba(239,68,68,0.75) inset;
+.red-dot-inset {
+  box-shadow: 1px 1px 2px 2px rgba(239, 68, 68, 0.75) inset;
+  -webkit-box-shadow: 1px 1px 2px 2px rgba(239, 68, 68, 0.75) inset;
+  -moz-box-shadow: 1px 1px 2px 2px rgba(239, 68, 68, 0.75) inset;
 }
 
-.red-dot-outer{
-  box-shadow: 1px 1px 2px 2px rgba(153,27,27,0.75);
-  -webkit-box-shadow: 1px 1px 2px 2px rgba(153,27,27,0.75);
-  -moz-box-shadow: 1px 1px 2px 2px rgba(153,27,27,0.75);
+.red-dot-outer {
+  box-shadow: 1px 1px 2px 2px rgba(153, 27, 27, 0.75);
+  -webkit-box-shadow: 1px 1px 2px 2px rgba(153, 27, 27, 0.75);
+  -moz-box-shadow: 1px 1px 2px 2px rgba(153, 27, 27, 0.75);
 }
 
 /* youtube kbow */
@@ -148,14 +139,26 @@ body * {
   background-color: grey;
   border: solid 0.25em #0e0e0e;
   background: #181818;
-  background: -webkit-gradient(linear, left bottom, left top, color-stop(0, #1d1d1d), color-stop(1, #131313));
+  background: -webkit-gradient(
+    linear,
+    left bottom,
+    left top,
+    color-stop(0, #1d1d1d),
+    color-stop(1, #131313)
+  );
   background: -ms-linear-gradient(bottom, #1d1d1d, #131313);
   background: -moz-linear-gradient(center bottom, #1d1d1d 0%, #131313 100%);
   background: -o-linear-gradient(#131313, #1d1d1d);
   filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#131313', endColorstr='#1d1d1d', GradientType=0);
-  -webkit-box-shadow: 0 0.2em 0.1em 0.05em rgba(255, 255, 255, 0.1) inset, 0 -0.2em 0.1em 0.05em rgba(0, 0, 0, 0.5) inset, 0 0.5em 0.65em 0 rgba(0, 0, 0, 0.3);
-  -moz-box-shadow: 0 0.2em 0.1em 0.05em rgba(255, 255, 255, 0.1) inset, 0 -0.2em 0.1em 0.05em rgba(0, 0, 0, 0.5) inset, 0 0.5em 0.65em 0 rgba(0, 0, 0, 0.3);
-  box-shadow: 0 0.2em 0.1em 0.05em rgba(255, 255, 255, 0.1) inset, 0 -0.2em 0.1em 0.05em rgba(0, 0, 0, 0.5) inset, 0 0.5em 0.65em 0 rgba(0, 0, 0, 0.3);
+  -webkit-box-shadow: 0 0.2em 0.1em 0.05em rgba(255, 255, 255, 0.1) inset,
+    0 -0.2em 0.1em 0.05em rgba(0, 0, 0, 0.5) inset,
+    0 0.5em 0.65em 0 rgba(0, 0, 0, 0.3);
+  -moz-box-shadow: 0 0.2em 0.1em 0.05em rgba(255, 255, 255, 0.1) inset,
+    0 -0.2em 0.1em 0.05em rgba(0, 0, 0, 0.5) inset,
+    0 0.5em 0.65em 0 rgba(0, 0, 0, 0.3);
+  box-shadow: 0 0.2em 0.1em 0.05em rgba(255, 255, 255, 0.1) inset,
+    0 -0.2em 0.1em 0.05em rgba(0, 0, 0, 0.5) inset,
+    0 0.5em 0.65em 0 rgba(0, 0, 0, 0.3);
 }
 
 .dot {
@@ -163,4 +166,14 @@ body * {
   -webkit-box-shadow: 0 0 0.6em 0.2em #79c3f4;
   -moz-box-shadow: 0 0 0.6em 0.2em #79c3f4;
   box-shadow: 0 0 0.6em 0.2em #79c3f4;
+}
+
+.scrollSnapContainer {
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth; /* Add smooth scrolling */
+  transition: transform 2s ease-out; 
+}
+
+.scrollSnapChild {
+  scroll-snap-align: center;
 }
