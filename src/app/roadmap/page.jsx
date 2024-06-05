@@ -11,6 +11,7 @@ import { useMute } from "../MuteContext";
 import Image from "next/image";
 import useSound from "use-sound";
 import logo from "../../assets/walletx-white.png";
+import logofull from "../../assets/logo.png";
 import dialSound from "../../assets/sounds/dial3.wav";
 import roadmapData from "../../constants/roadmap";
 
@@ -23,7 +24,7 @@ const Page = () => {
   const refs = roadmapData.map(() => useRef(null));
   const isInView = refs.map((ref) => useInView(ref));
 
-  // const [playdial] = useSound(dialSound, { volume: 0.75 });
+  const [playdial] = useSound(dialSound, { volume: 0.05 });
   const { isMuted } = useMute();
 
   const [rotationTimeout, setRotationTimeout] = useState(null);
@@ -51,14 +52,27 @@ const Page = () => {
   }, [dial, isMuted, rotationTimeout]);
 
   const lines = [
-    89, 80, 70, 60, 50, 40, 30, 20, 10, 0, -10, -20, -30, -40, -50, -60, -70,
-    -80, -89,
+    90, 80, 70, 60, 50, 40, 30, 20, 10, 0, -10, -20, -30, -40, -50, -60, -70,
+    -80, -90,
   ];
 
   return (
-    <div className="min-h-screen w-full bg-black text-white">
-      <div className="fixed ml-[10%] top-[10%] text-2xl md:text-3xl font-semibold z-50">
-        WalletX Roadmap
+    <div className="min-h-screen w-full bg-black text-white bg-black">
+      <div className="fixed left-1/2 md:left-0 -translate-x-1/2 md:ml-[10%] md:-translate-x-[0] md:top-[10%] top-[2%]">
+        <Image src={logofull} alt="WalletX" className="h-[2rem] md:h-[2.25rem] w-fit"/>
+        
+      </div>
+
+      <div className="fixed left-1/2 -translate-x-1/2 top-[10%] text-2xl md:text-5xl font-semibold z-50">ROADMAP
+      <div className="w-full mt-3">
+        <div className="w-[30%] mx-auto flex justify-between">
+
+        <div className="h-2 w-2 rounded-full bg-white"></div>
+        <div className="h-2 w-2 rounded-full bg-white"></div>
+        <div className="h-2 w-2 rounded-full bg-white"></div>
+        </div>
+        
+        </div>
       </div>
 
       <div className="fixed ml-[10%] bottom-[10%] md:text-2xl font-semibold z-50 lg:hidden flex justify-center gap-4">
@@ -91,7 +105,7 @@ const Page = () => {
             className="min-h-screen w-full flex justify-start px-[10%] items-center scrollSnapChild"
           >
             <motion.div
-              className="w-[calc(100%-9vh)] md:w-[calc(100%-14vh)] lg:w-[calc(100%-16vh)] xl:w-[calc(100%-28vh)]"
+              className="w-[calc(100%-9vh)] md:w-[calc(100%-14vh)] lg:w-[60%] xl:w-[50%]"
               ref={refs[index]}
             >
               <p className="text-2xl md:text-3xl lg:text-4xl font-semibold">
@@ -106,8 +120,8 @@ const Page = () => {
       </div>
 
       {/* Circle */}
-      <div className="fixed top-1/2 right-0 translate-x-1/2 -translate-y-1/2 ">
-        <div className="absolute left-[-28vh] hidden lg:flex top-1/2 -translate-y-1/2 text-xl md:text-2xl font-semibold z-50 justify-center gap-4">
+      <div className="fixed top-1/2 right-0 translate-x-[35%] -translate-y-1/2 ">
+        <div className="absolute left-[-30vh] hidden lg:flex top-1/2 -translate-y-1/2 text-xl md:text-2xl font-semibold z-50 justify-center gap-4">
           <AnimatePresence initial={false} mode="wait">
             {roadmapData.map(
               (work, index) =>
@@ -128,7 +142,7 @@ const Page = () => {
         </div>
 
         <div className="h-[18vh] w-[18vh] md:h-[28vh] md:w-[28vh] lg:h-[32vh] lg:w-[32vh] xl:h-[38vh] xl:w-[38vh] flex justify-center items-center rounded-full knob-surround  relative">
-          <div className="h-[12vh] w-[12vh] md:h-[16vh] md:w-[16vh] lg:h-[18vh] lg:w-[18vh] xl:h-[20vh] xl:w-[20vh] rounded-full bg-[#181818] flex items-center pl-2 relative">
+          <div className="h-[12vh] w-[12vh] md:h-[16vh] md:w-[16vh] lg:h-[18vh] lg:w-[18vh] xl:h-[20vh] xl:w-[20vh] rounded-full bg-[#181818] flex justify-center items-center relative">
             {/*blue dial */}
             <span className="w-[8vh] md:w-[12vh] lg:w-[14vh] xl:w-[calc(16vh-0px)] right-3 absolute -translate-x-[50%] ">
               <motion.span
@@ -154,7 +168,7 @@ const Page = () => {
             <Image
               src={logo}
               alt="WalletX"
-              className="h-12 w-12 md:h-16 md:w-16 lg:h-20 lg:w-20 object-scale-down"
+              className="h-12 w-12 md:h-16 md:w-16 lg:h-20 lg:w-20 ml-[-1em] object-scale-down"
             />
           </div>
         </div>
