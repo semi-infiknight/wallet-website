@@ -15,7 +15,7 @@ import mainPage from "../../assets/sounds/mainPage.wav";
 
 import vicky from "../../assets/team/vicky.png";
 import abhishek from "../../assets/team/abhishek.png";
-import linkedIn from "../../assets/socials/linkedIn.svg";
+import linkedIn from "../../assets/socials/linkedin.svg";
 import twitter from "../../assets/socials/twitter.svg";
 
 const Page = () => {
