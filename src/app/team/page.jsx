@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { useMute } from '../MuteContext';
+import { useMute } from "../MuteContext";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -11,11 +11,12 @@ import team from "../../constants/team";
 import About from "../../components/About";
 
 import back from "../../assets/icons/back.svg";
-import mainPage from "../../assets/sounds/mainPage.wav"
+import mainPage from "../../assets/sounds/mainPage.wav";
 
 import vicky from "../../assets/team/vicky.png";
 import abhishek from "../../assets/team/abhishek.png";
-
+import linkedIn from "../../assets/socials/linkedIn.svg";
+import twitter from "../../assets/socials/twitter.svg";
 
 const Page = () => {
   const [screenWidth, setScreenWidth] = useState(0);
@@ -24,7 +25,6 @@ const Page = () => {
   const [hoverTwo, setHoverTwo] = useState(false);
   const [playBack] = useSound(mainPage, { volume: 0.25 });
   const { isMuted } = useMute();
-
 
   useEffect(() => {
     setScreenWidth(window.innerWidth);
@@ -70,7 +70,9 @@ const Page = () => {
         <Image
           src={back}
           alt="back"
-          onClick={()=>{!isMuted && playBack()}}
+          onClick={() => {
+            !isMuted && playBack();
+          }}
           className=" absolute top-[10%] left-[5%] lg:h-12 h-8 w-fit opacity-40 "
         />
       </Link>
@@ -141,12 +143,8 @@ const Page = () => {
             onHoverStart={() => setHoverOne(true)}
             onHoverEnd={() => setHoverOne(false)}
           >
-            <a
-              href="https://twitter.com/vikas7491"
-              target="_blank"
-              className="relative cursor-pointer"
-            >
-              <AnimatePresence> 
+            <div className="relative cursor-pointer">
+              <AnimatePresence>
                 {hoverOne && (
                   <motion.div
                     initial={{ opacity: 0, y: -10 }}
@@ -154,8 +152,8 @@ const Page = () => {
                     exit={{ opacity: 0, y: -10 }}
                     transition={{ duration: 0.2 }}
                     className="absolute w-fit px-4 py-2 bg-[#9d6cff] whitespace-nowrap -top-14 left-2 rounded-md"
-                    >
-                    UI UX Volunteer
+                  >
+                    UI UX Designer
                     <div className="absolute rotate-45 min-h-4 min-w-4 w-fit bg-[#9d6cff] rounded-sm"></div>
                   </motion.div>
                 )}
@@ -165,19 +163,41 @@ const Page = () => {
                 src={vicky}
                 className="h-20 w-20 rounded-full bg-[#9d6cff]   shadow shadow-black"
               />
-            </a>
+
+              {hoverOne && (
+                <AnimatePresence>
+                  <motion.div
+                    initial={{ opacity: 0, scale: 1 }}
+                    animate={{ opacity: 1, scale: 1.05 }}
+                    exit={{ opacity: 0, scale: 1 }}
+                    transition={{ duration: 0.2 }}
+                    className="border border-white flex items-center justify-evenly  bg-[#9d6cff] absolute top-0 left-0 h-20 w-20 rounded-full "
+                  >
+                    <a href="https://x.com/vikas7491" target="_blank">
+                      <Image src={twitter} alt="twitter" className="h-8 w-8" />
+                    </a>
+                    <a
+                      href="https://www.linkedin.com/in/vikas7491/"
+                      target="_blank"
+                    >
+                      <Image
+                        src={linkedIn}
+                        alt="linkedIn"
+                        className="h-8 w-8"
+                      />
+                    </a>
+                  </motion.div>
+                </AnimatePresence>
+              )}
+            </div>
           </motion.div>
 
           <motion.div
             onHoverStart={() => setHoverTwo(true)}
             onHoverEnd={() => setHoverTwo(false)}
           >
-            <a
-              href="https://twitter.com/abhichaturved17"
-              target="_blank"
-              className="relative cursor-pointer"
-            >
-              <AnimatePresence> 
+            <div className="relative cursor-pointer">
+              <AnimatePresence>
                 {hoverTwo && (
                   <motion.div
                     initial={{ opacity: 0, y: -10 }}
@@ -186,7 +206,7 @@ const Page = () => {
                     transition={{ duration: 0.2 }}
                     className="absolute w-fit px-4 py-2 bg-[#9d6cff] whitespace-nowrap -top-14 left-2 rounded-md"
                   >
-                     Graphics Volunteer
+                    Graphics Designer
                     <div className="absolute rotate-45 min-h-4 min-w-4 w-fit bg-[#9d6cff] rounded-sm"></div>
                   </motion.div>
                 )}
@@ -196,7 +216,33 @@ const Page = () => {
                 src={abhishek}
                 className="h-20 w-20 rounded-full bg-[#9d6cff]   shadow shadow-black"
               />
-            </a>
+
+              {hoverTwo && (
+                <AnimatePresence>
+                  <motion.div
+                    initial={{ opacity: 0, scale: 1 }}
+                    animate={{ opacity: 1, scale: 1.05 }}
+                    exit={{ opacity: 0, scale: 1 }}
+                    transition={{ duration: 0.2 }}
+                    className="border border-white flex items-center justify-evenly  bg-[#9d6cff] absolute top-0 left-0 h-20 w-20 rounded-full "
+                  >
+                    <a href="https://x.com/abhichaturved17" target="_blank">
+                      <Image src={twitter} alt="twitter" className="h-8 w-8" />
+                    </a>
+                    <a
+                      href="https://www.linkedin.com/in/abhishek-chaturvedi-764a1924b/"
+                      target="_blank"
+                    >
+                      <Image
+                        src={linkedIn}
+                        alt="linkedIn"
+                        className="h-8 w-8"
+                      />
+                    </a>
+                  </motion.div>
+                </AnimatePresence>
+              )}
+            </div>
           </motion.div>
         </div>
       </div>
