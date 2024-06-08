@@ -176,3 +176,25 @@ body * {
 .scrollSnapChild {
   scroll-snap-align: center;
 }
+
+.fade-effect {
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0));
+}
+.fade-effect-reverse {
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 1));
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none !important;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none !important;  
+  scrollbar-width: none !important;
+}
+
+.roadmap-shadow{
+  -webkit-box-shadow: 0px 0px 21px 10x rgba(255,255,255,0.15);
+-moz-box-shadow: 0px 0px 21px 10px rgba(255,255,255,0.15);
+box-shadow: 0px 0px 21px 10px rgba(255,255,255,0.15);
+}

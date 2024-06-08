@@ -6,6 +6,8 @@ import logo from "../../assets/walletx-white.png";
 import logofull from "../../assets/logo.png";
 import roadmapData from "../../constants/roadmap";
 import telegram from "../../assets/socials/telegram-black.svg";
+import back from "../../assets/icons/back.svg";
+import Link from "next/link";
 
 const Page = () => {
   const targetDivRef = useRef(null);
@@ -31,7 +33,7 @@ const Page = () => {
   const [currentSubIndex, setCurrentSubIndex] = useState(0);
   const [isSubpointVisible, setIsSubpointVisible] = useState(false);
 
-  const   currentMessage = telegramMsg[currentIndex];
+  const currentMessage = telegramMsg[currentIndex];
   const hasSubpoints =
     currentMessage.subpoint && currentMessage.subpoint.length > 0;
 
@@ -61,15 +63,15 @@ const Page = () => {
   }, [currentIndex, currentSubIndex, isSubpointVisible, hasSubpoints]);
 
   return (
-    <div className="h-screen w-full bg-black text-white">
-      <div className="flex fixed w-full bg-black justify-center items-center p-4 md:p-6 z-10">
-        <div className="absolute md:left-4 left-6">
+    <div className="h-screen w-full bg-black text-white flex flex-col justify-between ">
+      <div className="flex w-full bg-black justify-between  items-center p-4 md:p-6 z-10">
+        <Link href="/">
           <Image
-            src={logofull}
-            alt="WalletX"
-            className="h-[1.5rem] md:h-[2rem] lg:h-[3em] w-fit"
+            src={back}
+            alt="back"
+            className="h-[1.5rem] md:h-[2rem] lg:h-[3em] w-fit opacity-60"
           />
-        </div>
+        </Link>
         <div className="text-xl md:text-2xl lg:text-4xl">
           ROADMAP
           <div className="w-full">
@@ -80,54 +82,79 @@ const Page = () => {
             </div>
           </div>
         </div>
+        <div className="">
+          <Image
+            src={logofull}
+            alt="WalletX"
+            className="h-[1.5rem] md:h-[2rem] lg:h-[3em] w-fit md:block hidden"
+          />
+        </div>
       </div>
 
       <div
         ref={targetDivRef}
-        className="pt-[10%] flex flex-col h-full overflow-y-auto relative"
+        className=" flex flex-col roadmap-shadow overflow-y-auto  relative  my-10 h-fit w-[70%] ml-[10%] rounded-3xl shadow-xl  hide-scrollbar border"
       >
+        <div className=" sticky top-0 left-0 w-full min-h-[10%] bg-red-500 fade-effect"></div>
         {roadmapData.map((work, index) => (
           <motion.div
             key={index}
-            className="flex px-[10%] py-8 justify-start items-center w-[calc(100%-12vh)] md:w-[calc(100%-22vh)] lg:w-[calc(100%-28vh)] xl:w-[calc(100%-31)]"
+            className="flex px-[5%] py-8 justify-start items-center"
           >
             <div className="w-full">
               <div className="flex justify-between w-full text-xl md:text-2xl lg:text-3xl font-semibold">
                 {work.title}
-                <span className="text-base font-thin">{work.date}</span>
+                <span className="text-base text-right font-thin">
+                  {work.date}
+                </span>
               </div>
             </div>
           </motion.div>
         ))}
-
-        <motion.div className="mt-[6%] mb-[4%] text-center ">
-          <motion.p key={currentIndex}  initial={{opacity: 0, translateY: 10}}
-           animate={{opacity: 1, translateX: 0}} 
-           exit={{opacity: 0, translateY: -10}} 
-            transition={{duration: 0.5}}
-           className="text-xl md:text-2xl mb-6 whitespace-nowrap">
-            {currentMessage.point}
-
-            {isSubpointVisible && hasSubpoints && (
-              <motion.span className="" key={currentMessage.subpoint[currentSubIndex]}  initial={{opacity: currentSubIndex == 0 ? 1 : 0, translateY: currentSubIndex == 0 ? 0 : 10}}
-              animate={{opacity: 1, translateX: 0}} 
-              exit={{opacity: 0, translateY: -10}} 
-               transition={{duration: 0.5}}>
-                {currentMessage.subpoint[currentSubIndex]}
-              </motion.span>
-            )}
-          </motion.p>
-
-          <a href="https://t.me/getwalletx" target="_blank" className=" text-xl  flex justify-center items-center gap-2 bg-white text-black w-fit mx-auto rounded-xl p-2 px-4">
-          Join Our Telegram 
-          <Image
-                src={telegram}
-                className="h-6 w-6 md:h-8 md:w-8 hover:scale-110 duration-200"
-                alt="telegram"
-              />
-          </a>
-        </motion.div>
+        <div className="sticky bottom-0 left-0 w-full min-h-[10%] bg-red-500 fade-effect-reverse"></div>
       </div>
+
+      <motion.div className="mb-[2%] text-center">
+        <motion.p
+          key={currentIndex}
+          initial={{ opacity: 0, translateY: 10 }}
+          animate={{ opacity: 1, translateX: 0 }}
+          exit={{ opacity: 0, translateY: -10 }}
+          transition={{ duration: 0.5 }}
+          className="text-lg md:text-xl mb-6 whitespace-nowrap"
+        >
+          {currentMessage.point}
+
+          {isSubpointVisible && hasSubpoints && (
+            <motion.span
+              className=""
+              key={currentMessage.subpoint[currentSubIndex]}
+              initial={{
+                opacity: currentSubIndex == 0 ? 1 : 0,
+                translateY: currentSubIndex == 0 ? 0 : 10,
+              }}
+              animate={{ opacity: 1, translateX: 0 }}
+              exit={{ opacity: 0, translateY: -10 }}
+              transition={{ duration: 0.5 }}
+            >
+              {currentMessage.subpoint[currentSubIndex]}
+            </motion.span>
+          )}
+        </motion.p>
+
+        <a
+          href="https://t.me/getwalletx"
+          target="_blank"
+          className=" text-lg md:text-lg  flex justify-center items-center gap-2 bg-white text-black w-fit mx-auto rounded-xl p-2 px-4"
+        >
+          Join Our Telegram
+          <Image
+            src={telegram}
+            className="h-6 w-6 md:h-8 md:w-8 hover:scale-110 duration-200"
+            alt="telegram"
+          />
+        </a>
+      </motion.div>
 
       {/* DIAL */}
       <div className="fixed top-1/2 right-0 translate-x-[35%] -translate-y-1/2">
