@@ -1,0 +1,2 @@
+const GAS_CHECKER_API = process.env.NEXT_PUBLIC_GAS_CHECKER_API_URL;
+export { GAS_CHECKER_API } ;
