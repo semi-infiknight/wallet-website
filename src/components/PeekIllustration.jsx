@@ -70,8 +70,8 @@ const PeekIllustration = () => {
   const currentImage = images[currentImageIndex];
 
   return (
-    <div ref={constraintsRef} className="h-screen w-full fixed top-0 left-0 z-50 overflow-hidden">
-      <div className="relative h-full w-full z-50">
+    <div ref={constraintsRef} className="absolute top-0 left-0  flex justify-center items-center text-white h-full w-full">
+      <div className="h-full w-full relative overflow-hidden">
         <AnimatePresence>
           {showImage && (
             <motion.div
