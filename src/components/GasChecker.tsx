@@ -27,9 +27,7 @@ const GasChecker = () => {
     e.preventDefault();
     setShowLoader(true);
     try {
-      const result = await externalAxiosGet(
-        `${GAS_CHECKER_API}?address=${address}`
-      );
+      const result = await externalAxiosGet(`/api/GasChecker/${address}`);
 
       if (result?.data) {
         setGasData(result.data);
@@ -76,22 +74,34 @@ const GasChecker = () => {
         <button
           type="submit"
           disabled={disableBtn}
-          className={`bg-zinc-900   p-2 px-4 w-fit rounded-lg ${disableBtn ? "text-slate-500 mb-6" : "text-white"}`}
-          >
+          className={`bg-zinc-900   p-2 px-4 w-fit rounded-lg ${
+            disableBtn ? "text-slate-500 mb-6" : "text-white"
+          }`}
+        >
           Calculate loss
         </button>
-          {address.length > 0 && !ethers.utils.isAddress(address) && (
-                <motion.p initial={{opacity: 0}} animate={{opacity: 1}} exit={{opacity: 0}} transition={{duration: 0.3}} className="mt-2 md:mt-4 font-normal absolute bottom-[-2em]">
-                  Invalid address. Please enter a valid address.
-                </motion.p>
-              )}
-              {
-                showApiError &&  (
-                  <motion.p initial={{opacity: 0}} animate={{opacity: 1}} exit={{opacity: 0}} transition={{duration: 0.3}} className="mt-2 md:mt-4 font-normal absolute bottom-[-2em]">
-                    Couldn't fetch Gasfees. Please try again later.
-                  </motion.p>
-                )
-              }
+        {address.length > 0 && !ethers.utils.isAddress(address) && (
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            className="mt-2 md:mt-4 font-normal absolute bottom-[-2em]"
+          >
+            Invalid address. Please enter a valid address.
+          </motion.p>
+        )}
+        {showApiError && (
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            className="mt-2 md:mt-4 font-normal absolute bottom-[-2em]"
+          >
+            Couldn't fetch Gasfees. Please try again later.
+          </motion.p>
+        )}
 
         {showLoader && <Loader />}
       </form>
@@ -101,10 +111,14 @@ const GasChecker = () => {
         !Object.keys(gasData).includes("key") ? (
           <div>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              {Object.keys(gasData).map((data: string) => {
+              {Object.keys(gasData).map((data: string, idx: number) => {
                 if (gasData[data].transactions_count !== null) {
                   return (
-                    <GasBox keyProp={data} gasDetails={gasData[`${data}`]} />
+                    <GasBox
+                      key={idx}
+                      keyProp={data}
+                      gasDetails={gasData[`${data}`]}
+                    />
                   );
                 }
                 return null;
