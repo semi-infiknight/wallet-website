@@ -255,3 +255,7 @@ box-shadow: 0px 0px 21px 10px rgba(255,255,255,0.15);
 .fancy-button:active {
   --border-width: 5px;
 }
+
+.lineHeight {
+  line-height: 2 !important;
+}
