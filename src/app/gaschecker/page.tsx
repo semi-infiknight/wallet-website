@@ -98,12 +98,12 @@ const page = () => {
                 : "w-full text-xl md:text-2xl lg:text-3xl xl:text-4xl font-semibold tracking-wider text-center md:text-left !leading-[1.5] md:!leading-[2]"
             }
           >
-            Find out how much
+            Find out how much $$ you have spent as
             <span className="bg-gradient-to-r from-[#a961f0] to-[#6644e1] bg-clip-text text-transparent font-bold">
               {" "}
               Gas fees{" "}
             </span>
-            you have spent on gas fees on individual network.
+            on individual networks
           </p>
 
           <div
