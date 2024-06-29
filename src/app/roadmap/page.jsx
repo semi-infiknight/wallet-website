@@ -3,7 +3,7 @@ import React, { useRef, useState, useEffect } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
 import logo from "../../assets/walletx-white.png";
-import logofull from "../../assets/logo.png";
+import logofull from "../../assets/logo.png"; 
 import roadmapData from "../../constants/roadmap";
 import telegram from "../../assets/socials/telegram-black.svg";
 import back from "../../assets/icons/back.svg";
