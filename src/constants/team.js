@@ -5,7 +5,6 @@ import shakti from "../assets/team/shakti.png";
 import suraj from "../assets/team/suraj.png";
 import vicky from "../assets/team/vicky.png";
 import abhishek from "../assets/team/abhishek.png";
-import { abort } from "process";
 
 const team = [
   {
@@ -67,7 +66,7 @@ const team = [
     image: abhishek,
     domain: "Graphic Designer",
     twitter: "https://twitter.com/abhichaturved17",
-    linkedin: "https://www.linkedin.com/in/abhichaturvedi17/",
+    linkedin: "https://www.linkedin.com/in/abhishek-chaturvedi-764a1924b/",
     about:
       "Graphic designer and video editor with 6 months of experience. Passionate about Web2, Bitcoin, and Web3 innovations. Have over three years of experience as a content creator in the Web3 space. Enjoy playing sports and games in my free time.",
   },
