@@ -17,7 +17,7 @@ const jsonLdData = {
   "@type": "Organization",
   url: "https://getwalletx.com/",
   name: "WalletX | Gasless Smart Wallet",
-  image: "https://getwalletx.com/walletx-wordcloud.png",
+  image: "https://getwalletx.com/og-image.jpeg",
 
   email: "hello@walletx.com",
   contactPoint: {
