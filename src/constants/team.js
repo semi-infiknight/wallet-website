@@ -26,6 +26,15 @@ const team = [
   //     "Decentralization maximalist with 6+ years of experience building and architecting web3 products. Currently building to onboard the next billion in web3. Previously winner of multiple hackathons and bounties including ETHGlobal and ETHOnline2023. Loves to write tech articles, read and listen to rock music.",
   // },
   {
+    name: "Rohit",
+    image: rohit,
+    domain: "Non-Tech Operations",
+    twitter: "https://twitter.com/cryptorohittt",
+    linkedin: "https://linkedin.com/in/cryptorohittt",
+    about:
+    "Previously Strategic Consultant for Fortune-300 organisation. Engineer, MBA and Certified Blockchain & Crypto Expert with 7+ years of experience as Web3 Marketing Professional and Consulting. Lead various marketing functions for India’s biggest CEX in 2020 and currently responsible for India Market for a major global CEX. Have 15+ recommendations on Linkedin and likes to post opinions on Twitter. Lead guitarist in previous life.",
+  },
+  {
     name: "Sandeep",
     image: sandeep,
     domain: "Full Stack Developer",
@@ -33,15 +42,6 @@ const team = [
     linkedin: "https://www.linkedin.com/in/web3sandyyy",
     about:
       "CS graduate and full stack developer. Passionate about web3 technology and experience working as a freelancer in web3. Have built many proof-of-concept projects including decentralised twitter and NFT renting platforms. Likes Hip-Hop music and gardening.",
-  },
-  {
-    name: "Rohit",
-    image: rohit,
-    domain: "Non-Tech Operations",
-    twitter: "https://twitter.com/cryptorohittt",
-    linkedin: "https://linkedin.com/in/cryptorohittt",
-    about:
-      "Previously Strategic Consultant for Fortune-300 organisation. Engineer, MBA and Certified Blockchain & Crypto Expert with 7+ years of experience as Web3 Marketing Professional and Consulting. Lead various marketing functions for India’s biggest CEX in 2020 and currently responsible for India Market for a major global CEX. Have 15+ recommendations on Linkedin and likes to post opinions on Twitter. Lead guitarist in previous life.",
   },
   {
     name: "Shakti",
