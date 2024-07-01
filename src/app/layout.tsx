@@ -17,7 +17,7 @@ const jsonLdData = {
   "@type": "Organization",
   url: "https://getwalletx.com/",
   name: "WalletX | Gasless Smart Wallet",
-  image: "https://getwalletx.com/walletx-wordcloud.png",
+  image: "https://getwalletx.com/og-image.jpeg",
 
   email: "hello@walletx.com",
   contactPoint: {
@@ -48,11 +48,11 @@ export default function RootLayout({
         <meta property="og:site_name" content="WalletX" />
         <meta
           property="og:image"
-          content="https://getwalletx.com/walletx-wordcloud.png"
+          content="https://getwalletx.com/og-image.jpeg"
         />
         <meta
           name="twitter:card"
-          content="https://getwalletx.com/walletx-wordcloud.png"
+          content="https://getwalletx.com/og-image.jpeg"
         />
         <meta name="twitter:title" content="WalletX | Gasless Smart Wallet" />
         <meta
@@ -61,7 +61,7 @@ export default function RootLayout({
         />
         <meta
           name="twitter:image"
-          content="https://getwalletx.com/walletx-wordcloud.png"
+          content="https://getwalletx.com/og-image.jpeg"
         />
         <script
           type="application/ld+json"
@@ -70,11 +70,11 @@ export default function RootLayout({
       </head>
 
       <body className={inter.className}>
-        
-        <MuteProvider>{children}
-        <GoogleAnalytics gaId="G-6VTDYDJYQS" />
-        <GoogleTagManager gtmId="GTM-PCBFDWTD" />
-      </MuteProvider>
+        <MuteProvider>
+          {children}
+          <GoogleAnalytics gaId="G-6VTDYDJYQS" />
+          <GoogleTagManager gtmId="GTM-PCBFDWTD" />
+        </MuteProvider>
       </body>
     </html>
   );
