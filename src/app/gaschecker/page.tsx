@@ -1,6 +1,7 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { use, useEffect, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ethers } from "ethers";
 import { motion } from "framer-motion";
 import { GasDataType, GasDataTypeDefault } from "../../utils/Types";
@@ -20,6 +21,7 @@ const page = () => {
   const [showLoader, setShowLoader] = useState(false);
   const [showApiError, setApiError] = useState(false);
   const [hideUi, setHideUi] = useState(false);
+  const [noTransactionsFound, setNoTransactionsFound] = useState(false);
   const [gasData, setGasData] = useState<{ [key: string]: GasDataType }>({
     key: GasDataTypeDefault,
   });
@@ -41,6 +43,7 @@ const page = () => {
     e.preventDefault();
     console.log("getGas");
     setShowLoader(true);
+    setNoTransactionsFound(false);
     try {
       const result = await externalAxiosGet(`/api/GasChecker/${address}`);
 
@@ -73,16 +76,42 @@ const page = () => {
     }
   }, [address]);
 
+  const checkNoTransactions = () => {
+    if (JSON.stringify(Object.keys(gasData)) === JSON.stringify(["key"])) {
+      return;
+    }
+    console.log("checking no transactions");
+    let noTransactionsCount = 0;
+    Object.keys(gasData).map((data) => {
+      if (gasData[data].transactions_count === null) {
+        noTransactionsCount++;
+        console.log(noTransactionsCount);
+      }
+    });
+
+    if (noTransactionsCount === Object.keys(gasData).length) {
+      console.log("no transactions found");
+      setNoTransactionsFound(true);
+    }
+  };
+
+  useEffect(() => {
+    checkNoTransactions();
+  }, [gasData]);
 
   return (
     <div className="bg-black md:overflow-hidden w-full text-white md:h-screen min-h-screen flex flex-col">
       <div className="relative text-center text-xl md:text-2xl lg:text-3xl py-6 md:py-8 font-semibold">
-        <Image
-          src={logofull}
-          alt="WalletX"
-          className="absolute left-[4%] md:left-[10%] h-6 md:h-8 w-fit object-scale-down"
-        />
-        Gas checker
+        <Link href={"/"}>
+          <Image
+            src={logofull}
+            alt="WalletX"
+            className="absolute left-[4%] md:left-[10%] h-6 md:h-8 w-fit object-scale-down"
+          />
+        </Link>
+        <p className="cursor-pointer" onClick={() => window.location.reload()}>
+          Gas checker
+        </p>
       </div>
 
       <div className=" w-full flex flex-grow overflow-y-auto">
@@ -170,41 +199,54 @@ const page = () => {
             </div>
           </div>
 
-          <div className=" mx-auto text-white mt-6 lg:mt-8 xl:mt-12 overflow-y-auto hide-scrollbar md:hidden">
-            {Object.keys(gasData).length &&
-            !Object.keys(gasData).includes("key") ? (
-              <div>
-                <div className="flex justify-center gap-4 flex-wrap ">
-                  {Object.keys(gasData).map((data: string, idx: number) => {
-                    if (gasData[data].transactions_count !== null) {
-                      return (
-                        <GasBox
-                          key={idx}
-                          keyProp={data}
-                          gasDetails={gasData[`${data}`]}
-                        />
-                      );
-                    }
-                    return null;
-                  })}
-                </div>
-              </div>
-            ) : (
-              <></>
-            )}
+          <div className={!hideUi ? "hidden" : "w-full mt-6"}>
+            <p className="text-xl md:text-2xl lg:text-3xl font-semibold w-fit mx-auto">
+              Total gas fees spent: ${totalGasFees}
+            </p>
+          </div>
 
-            <div className={!hideUi ? "hidden" : "w-full mt-6"}>
-              <p className="text-xl md:text-2xl lg:text-3xl font-semibold w-fit mx-auto">
-                Total gas fees spent: ${totalGasFees}
-              </p>
-            </div>
+          <div className=" mx-auto text-white mt-6 lg:mt-8 xl:mt-12 overflow-y-auto hide-scrollbar md:hidden">
+            {hideUi &&
+              (!noTransactionsFound ? (
+                <div>
+                  <div className="flex justify-center gap-4 flex-wrap ">
+                    {Object.keys(gasData).map((data: string, idx: number) => {
+                      if (gasData[data].transactions_count !== null) {
+                        return (
+                          <GasBox
+                            key={idx}
+                            keyProp={data}
+                            gasDetails={gasData[`${data}`]}
+                          />
+                        );
+                      }
+                      return null;
+                    })}
+                  </div>
+                </div>
+              ) : (
+                <>
+                  <div className="h-full flex justify-center items-center pt-[70%]">
+                    <p className="text-2xl font-semibold">
+                      No Transaction found!
+                    </p>
+                  </div>
+                </>
+              ))}
           </div>
 
           <div className={hideUi ? "hidden" : ""}>
             <p className="text-lg md:text-xl font-bold">
               Choose WalletX for Gasless Transactions
             </p>
-            <button className="px-4 py-2 rounded-md mt-4 bg-gradient-to-r from-[#a961f0] to-[#6644e1]">
+            <button
+              className="px-4 py-2 rounded-md mt-4 bg-gradient-to-r from-[#a961f0] to-[#6644e1]"
+              onClick={() =>
+                window.open(
+                  "https://chromewebstore.google.com/detail/walletx-a-gasless-smart-w/mdjjoodeandllhefapdpnffjolechflh"
+                )
+              }
+            >
               Download Now!
             </button>
           </div>
@@ -296,27 +338,33 @@ const page = () => {
               hideUi && "mt-8  xl:mt-12"
             } mx-auto w-[80%] text-white overflow-y-auto hide-scrollbar`}
           >
-            {Object.keys(gasData).length &&
-            !Object.keys(gasData).includes("key") ? (
-              <div>
-                <div className="flex justify-center gap-4 flex-wrap ">
-                  {Object.keys(gasData).map((data: string, idx: number) => {
-                    if (gasData[data].transactions_count !== null) {
-                      return (
-                        <GasBox
-                          key={idx}
-                          keyProp={data}
-                          gasDetails={gasData[`${data}`]}
-                        />
-                      );
-                    }
-                    return null;
-                  })}
+            {hideUi &&
+              (!noTransactionsFound ? (
+                <div>
+                  <div className="flex justify-center gap-4 flex-wrap ">
+                    {Object.keys(gasData).map((data: string, idx: number) => {
+                      if (gasData[data].transactions_count !== null) {
+                        return (
+                          <GasBox
+                            key={idx}
+                            keyProp={data}
+                            gasDetails={gasData[`${data}`]}
+                          />
+                        );
+                      }
+                      return null;
+                    })}
+                  </div>
                 </div>
-              </div>
-            ) : (
-              <></>
-            )}
+              ) : (
+                <>
+                  <div className="h-full flex justify-center pt-[10%]">
+                    <p className="text-2xl font-semibold">
+                      No Transaction found!
+                    </p>
+                  </div>
+                </>
+              ))}
           </div>
         </div>
       </div>
@@ -324,19 +372,23 @@ const page = () => {
       <div className="flex justify-center items-center gap-2 p-4">
         Connect with us:
         <div className="flex items-center gap-2">
-          <a href="https://x.com/getwalletx" target="_blank" rel="noreferrer">
+          <Link
+            href="https://x.com/getwalletx"
+            target="_blank"
+            rel="noreferrer"
+          >
             <Image src={twitter} alt="twitter" className="h-5 w-5" />
-          </a>
-          <a
-            href="https://discord.gg/MXPupehcDU"
+          </Link>
+          <Link
+            href="https://discord.gg/hHt2H3rwv8"
             target="_blank"
             rel="noreferrer"
           >
             <Image src={discord} alt="discord" className="h-6 w-6" />
-          </a>
-          <a href="https://t.me/getwalletx" target="_blank" rel="noreferrer">
+          </Link>
+          <Link href="https://t.me/getwalletx" target="_blank" rel="noreferrer">
             <Image src={telegram} alt="telegram" className="h-5 w-5" />
-          </a>
+          </Link>
         </div>
       </div>
     </div>
