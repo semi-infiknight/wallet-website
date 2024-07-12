@@ -17,13 +17,13 @@ const page = () => {
   const { isMuted } = useMute();
 
   return (
-    <div className="min-h-screen w-full bg-gradient text-white py-[10%] ">
+    <div className="min-h-screen relative w-full bg-gradient  text-white  py-[10%] md:py-[6%] hide-scrollbar">
       <PeekIllustration />
-      <Link className="z-50 relative" href={"/"}>
+      <Link className="z-50 absolute top-4 left-4" href={"/"}>
         <Image
           src={back}
           alt="back"
-          className=" lg:h-12 h-8 w-fit opacity-40 ml-[4%] md:ml-[6%] lg:ml-[8%] mb-2"
+          className=" lg:h-12 h-8 w-fit opacity-40"
           onClick={() => {
             !isMuted && playBack();
           }}
@@ -32,32 +32,32 @@ const page = () => {
       <Image
         src={bgImg}
         alt=""
-        className="z-0 fixed top-0 left-0 h-screen w-full opacity-[0.10] object-cover"
+        className="z-0 fixed top-0 left-0 h-screen w-full opacity-[0.10] object-cover blur-sm"
       />
-      <div className="z-10 max-w-[90%] md:w-4/5 lg:w-[70%] xl:w-3/5 mx-auto text-justify flex flex-col gap-6 md:gap-10 text-base md:text-lg ">
+      <div className="z-10 max-w-[90%] md:w-4/5 lg:w-[70%] xl:w-3/5 mx-auto text-justify flex flex-col gap-6 md:gap-20 text-base md:text-lg hide-scrollbar">
         <div className="">
-          <div className="flex justify-between items-center  mb-4 md:mb-6">
-            <p className="text-xl md:text-3xl font-semibold"> About WalletX</p>
+          <div className="flex justify-between items-center  mb-3 md:mb-8">
+            <p className="text-2xl md:text-5xl font-semibold"> About WalletX</p>
 
-            <div className="flex relative z-50 gap-4 md:gap-8  w-fit p-2">
+            <div className="flex relative z-50 gap-3 md:gap-6  w-fit p-2">
             <a href="https://discord.gg/Mc2XAUMvGb" target="_blank">
               <Image
                 src={discord}
-                className="h-8 w-8 md:h-10 md:w-10 hover:scale-110 duration-200"
+                className="h-7 w-7 md:h-10 md:w-10 hover:scale-110 duration-200"
                 alt="discord"
               />
             </a>
             <a href="https://twitter.com/getwalletx" target="_blank">
               <Image
                 src={twitter}
-                className="h-8 w-8 md:h-10 md:w-10 hover:scale-110 duration-200"
+                className="h-6 w-6 md:h-9 md:w-9 hover:scale-110 duration-200"
                 alt="twitter"
               />
             </a>
             <a href="https://t.me/getwalletx" target="_blank">
               <Image
                 src={telegram}
-                className="h-8 w-8 md:h-10 md:w-10 hover:scale-110 duration-200"
+                className="h-7 w-7 md:h-10 md:w-10 hover:scale-110 duration-200"
                 alt="telegram"
               />
             </a>
@@ -73,7 +73,7 @@ const page = () => {
           </p>
         </div>
         <div>
-          <p className="text-xl md:text-3xl font-semibold mb-4 md:mb-6">
+          <p className="text-xl md:text-3xl font-semibold mb-3 md:mb-4">
             Problem Statement:
           </p>
           <p>
@@ -85,7 +85,7 @@ const page = () => {
           </p>
         </div>
         <div>
-          <p className="text-xl md:text-3xl font-semibold mb-4 md:mb-5">
+          <p className="text-xl md:text-3xl font-semibold mb-3 md:mb-4">
             Solution:
           </p>
           <p>
@@ -101,11 +101,11 @@ const page = () => {
         </div>
 
         <div>
-          <p className="text-xl md:text-3xl font-semibold mb-4 md:mb-6">
+          <p className="text-xl md:text-3xl  mb-3 md:mb-4">
             Cutting-edge Features:
           </p>
           <div>
-            <ul className="list-disc  flex flex-col gap-2 md:gap-3">
+            <ul className="list-disc  flex flex-col gap-1 md:gap-2">
               <li>
                 <span className="font-semibold">Gasless Transactions: </span>
                 Execute transactions across major EVM networks without paying
@@ -148,11 +148,11 @@ const page = () => {
         </div>
 
         <div>
-          <p className="text-xl md:text-3xl font-semibold mb-4 md:mb-6">
+          <p className="text-xl md:text-3xl font-semibold mb-3 md:mb-4">
             WAX Tokenomics:
           </p>
           <div>
-            <ol className="list-decimal flex flex-col gap-2 md:gap-3">
+            <ol className="list-decimal flex flex-col gap-1 md:gap-2">
               <li>
                 <span className="font-semibold">Fixed Total Supply: </span>
                 500 million $WAX
@@ -162,7 +162,7 @@ const page = () => {
                   Tokenomics Supply (on smart contract):{" "}
                 </span>
 
-                <ol className="list-disc ml-[6%] md:ml-[8%] flex flex-col gap-2 mt-4">
+                <ol className="list-disc ml-[6%] md:ml-[8%] flex flex-col gap-2 mt-3">
                   <li>
                     June 2024: Pre-seed round for Investors & KOL (5% of Total
                     Supply)

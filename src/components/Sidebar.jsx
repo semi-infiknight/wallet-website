@@ -4,7 +4,9 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import useSound from "use-sound";
 import unselect from "../assets/sounds/unselected.wav";
-import { useMute } from '../app/MuteContext';
+import { useMute } from "../app/MuteContext";
+import Link from "next/link";
+import arrow from "../assets/icons/outward-arrow.svg"
 
 const Sidebar = ({ name, about, closeBtn }) => {
   const [playUnselect] = useSound(unselect, { volume: 0.25 });
@@ -34,13 +36,25 @@ const Sidebar = ({ name, about, closeBtn }) => {
         />
         <div className="flex flex-col lg:gap-[5%] gap-4 w-full">
           <p className="lg:text-5xl text-xl md:text-3xl font-bold">{name}</p>
-          <ul className="flex flex-col gap-4 md:gap-6 list-disc pl-6 max-h-inherit overflow-y-auto styled_scroll">
+          <ul className="flex flex-col gap-4 md:gap-6 list-disc pl-6 max-h-inherit overflow-y-auto hide-scroll">
             {about.map((point, index) => (
               <li key={index} className="text-xl md:text-2xl">
                 {point}
               </li>
             ))}
           </ul>
+
+            {name === "Gasless Transactions" && (
+              <div className="hover:scale-105 duration-300 w-fit flex justify-center items-center gap-2 mt-4 ml-5  btn-gradient border-2 border-white shadow-sm shadow-black p-1 px-2 md:p-2 md:px-4 rounded-md" >
+                <Link
+                  href="/gaschecker"
+                  className=" w-fit text-sm md:text-base text-white  whitespace-nowrap "
+                >
+                  Check your gas fees 
+                </Link>
+                <Image className="h-6 w-6 relative" src={arrow} />
+              </div>
+            )}
         </div>
       </div>
     </motion.div>

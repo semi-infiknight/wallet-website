@@ -22,7 +22,7 @@ const MovingEyes = ({ passingRef, mousePosition, eyeCss }) => {
             x: mousePosition.x - 36, //INCREASE TO MOVE LEFT
             y: mousePosition.y - 36, //INCREASE TO MOVE UP
           }}
-          transition={{ type: "spring", stiffness: 600, damping: 20 }}
+          transition={{ type: "spring", stiffness: 100, damping: 10 }}
         >
           <div className="h-1 w-1 bg-white rounded-full"></div>
         </motion.div>
@@ -38,7 +38,7 @@ const MovingEyes = ({ passingRef, mousePosition, eyeCss }) => {
             x: mousePosition.x - 36,
             y: mousePosition.y - 36,
           }}
-          transition={{ type: "spring", stiffness: 400, damping: 20 }}
+          transition={{ type: "spring", stiffness: 100, damping: 10 }}
         ><div className="h-1 w-1 bg-white rounded-full"></div></motion.div>
       </div>
     </div>
