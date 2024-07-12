@@ -64,8 +64,8 @@ const Page = () => {
 
   return (
     <div className="h-screen w-full bg-black text-white flex flex-col justify-between ">
-      <div className="flex w-full bg-black justify-between  items-center p-4 md:p-6 z-10">
-        <Link href="/">
+      <div className="flex w-full bg-black justify-center  items-center p-4 md:p-6 z-10">
+        <Link className="absolute left-4" href="/">
           <Image
             src={back}
             alt="back"
@@ -74,19 +74,12 @@ const Page = () => {
         </Link>
         <div className="text-xl md:text-2xl lg:text-4xl">
           ROADMAP
-          <div className="w-full">
-            <div className="w-[30%] mx-auto flex justify-between mt-2">
-              <div className="h-1 w-1 rounded-full bg-white"></div>
-              <div className="h-1 w-1 rounded-full bg-white"></div>
-              <div className="h-1 w-1 rounded-full bg-white"></div>
-            </div>
-          </div>
         </div>
-        <div className="">
+        <div className="absolute right-4">
           <Image
             src={logofull}
             alt="WalletX"
-            className="h-[1.5rem] md:h-[2rem] lg:h-[3em] w-fit md:block hidden"
+            className="p-1 h-[1.5rem] md:h-[2rem] lg:h-[3em] w-fit md:block hidden"
           />
         </div>
       </div>
@@ -102,7 +95,7 @@ const Page = () => {
             className="flex px-[5%] py-8 justify-start items-center"
           >
             <div className="w-full">
-              <div className="flex justify-between w-full text-xl md:text-2xl lg:text-3xl font-semibold">
+              <div className="flex justify-between w-full text-lg md:text-xl lg:text-2xl ">
                 {work.title}
                 <span className="text-base text-right font-thin">
                   {work.date}

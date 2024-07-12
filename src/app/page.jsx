@@ -81,6 +81,7 @@ export default function Home() {
       <motion.div className="flex h-min lg:flex-nowrap lg:p-0 p-4 md:p-0 flex-wrap items-center justify-center z-20">
         {illustrations.map((illustration, index) => (
           <motion.div
+          layout
             onClick={() => {
               setMousePosition({
                 x: 30.83831787109375,
@@ -158,7 +159,7 @@ export default function Home() {
               >
                 <Image
                   src={illustration.image}
-                  className={`max-h-[10rem] lg:!max-h-[15rem] md:!max-h-[11rem] lg:p-0  w-fit object-scale-down ${illustration.imgCss}`}
+                  className={`max-h-[9rem] lg:!max-h-[15rem] md:!max-h-[11rem] lg:p-0  w-fit object-scale-down ${illustration.imgCss}`}
                   alt={illustration.name}
                   key={index}
                   style={{ userSelect: "none" }}
@@ -168,7 +169,7 @@ export default function Home() {
 
                 {selectedFeature === illustration.name ? (
                   <MovingEyes
-                    passingRef={eyeRef}
+                    passingRef={eyeRef}   
                     mousePosition={mousePosition}
                     eyeCss={illustration.eyeCss}
                   />
