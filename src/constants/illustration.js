@@ -26,7 +26,6 @@ const illustrations = [
     name: "Gasless Transactions",
     about: [
       "Enjoy the freedom of transacting onchain without paying any gas fee! WalletX allows you to simply watch a short ad and forget about gas fees forever!",
-      "Tired of transferring gas from other addresses? Feeling of getting doxed when using burner wallets? Worry no more!",
       "WalletX also allows web3 developers to do gasless transactions on EVM testnets without watching ads! Now developers do not need to worry about finding faucets for their testing!",
       "Don’t want to watch ads?  WalletX allows you to pay gas fee using any token of your choice!",
     ],
