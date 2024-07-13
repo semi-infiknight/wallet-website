@@ -12,7 +12,7 @@ const images = [
   {
     src: gasless,
     className:
-      "absolute h-16 w-16 md:h-[8em] md:w-[8em] lg:h-[10em] lg:w-[10em] rotate-[40deg] lg:ml-[-4em] lg:mr-[-3em] ml-[-1.4em]",
+      "absolute h-16 w-16 md:h-[8em] md:w-[8em] lg:h-[10em] lg:w-[10em] rotate-[40deg] mt-[4em] md:mt-[6 em] lg:ml-[-4em] ml-[-1.4em]",
     entry: { translateX: -150 },
     animate: { translateX: 0 },
   },
@@ -47,7 +47,9 @@ const images = [
 ];
 
 const PeekIllustration = () => {
-  const [currentImageIndex, setCurrentImageIndex] = useState(() => Math.floor(Math.random() * 5));
+  const [currentImageIndex, setCurrentImageIndex] = useState(() =>
+    Math.floor(Math.random() * 5)
+  );
   const [showImage, setShowImage] = useState(true);
   const constraintsRef = useRef(null);
 
@@ -70,8 +72,11 @@ const PeekIllustration = () => {
   const currentImage = images[currentImageIndex];
 
   return (
-    <div ref={constraintsRef} className="h-screen w-full fixed top-0 left-0 z-50 overflow-hidden">
-      <div className="relative h-full w-full z-50">
+    <div
+      ref={constraintsRef}
+      className="fixed top-0 left-0  flex justify-center items-center text-white h-screen w-full z-20"
+    >
+      <div className="h-full w-full overflow-hidden">
         <AnimatePresence>
           {showImage && (
             <motion.div
@@ -83,11 +88,12 @@ const PeekIllustration = () => {
               className={currentImage.className}
             >
               <motion.div
-
                 drag
-                dragConstraints={{ top: 0, bottom: 0, right: 0, left: 0 }}
-                dragTransition={{bounceStiffness: 500, bounceDamping: 50, }}
+                dragConstraints={constraintsRef}
+                dragTransition={{ bounceStiffness: 500, bounceDamping: 50 }}
                 dragElastic={1}
+                dragOriginX={0}
+                dragOriginY={0}
                 whileDrag={{ cursor: "grabbing" }}
               >
                 <Image

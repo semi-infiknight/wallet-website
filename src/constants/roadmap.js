@@ -42,7 +42,7 @@ const roadmapData = [
     {
         title: "Pre-Seed Investment Round",
         description: "Commencement of the pre-seed fundraising round.",
-        date: "July 2024",
+        date: "Q3 2024",
     },
     {
         title: "Social Recovery",
