@@ -4,16 +4,14 @@
 
 @font-face {
   font-family: "Montserrat";
-  src: url("../assets/fonts/montserrat.regular.ttf");
+  src: url("../assets/fonts/Montserrat-VariableFont_wght.ttf");
   font-display: "swap";
-  font-weight: 500;
 }
 
 body,
 body * {
   font-family: "Montserrat", sans-serif;
   font-style: normal;
-  font-weight: normal;
 }
 
 .bg-gradient {
@@ -80,13 +78,14 @@ body * {
 }
 
 .custom-scrollbar {
-  scrollbar-width: thin; 
+  scrollbar-width: thin;
   scrollbar-color: linear-gradient(
-    93.55deg,
-    #eb42f9 0%,
-    #2e49d4 48.58%,
-    #2059ee 100.17%
-  ) black;
+      93.55deg,
+      #eb42f9 0%,
+      #2e49d4 48.58%,
+      #2059ee 100.17%
+    )
+    black;
 }
 
 .custom-scrollbar::-webkit-scrollbar {
@@ -199,14 +198,14 @@ body * {
 }
 
 .hide-scrollbar {
-  -ms-overflow-style: none !important;  
+  -ms-overflow-style: none !important;
   scrollbar-width: none !important;
 }
 
-.roadmap-shadow{
-  -webkit-box-shadow: 0px 0px 21px 10x rgba(255,255,255,0.15);
--moz-box-shadow: 0px 0px 21px 10px rgba(255,255,255,0.15);
-box-shadow: 0px 0px 21px 10px rgba(255,255,255,0.15);
+.roadmap-shadow {
+  -webkit-box-shadow: 0px 0px 21px 10x rgba(255, 255, 255, 0.15);
+  -moz-box-shadow: 0px 0px 21px 10px rgba(255, 255, 255, 0.15);
+  box-shadow: 0px 0px 21px 10px rgba(255, 255, 255, 0.15);
 }
 
 .fancy-button {
@@ -216,7 +215,7 @@ box-shadow: 0px 0px 21px 10px rgba(255,255,255,0.15);
   position: relative;
   border: 0;
   background-color: #212121;
-  font-family: 'Roboto', Arial, 'Segoe UI', sans-serif;
+  font-family: "Roboto", Arial, "Segoe UI", sans-serif;
   font-size: 18px;
   font-weight: 500;
   color: #fff;
@@ -226,7 +225,7 @@ box-shadow: 0px 0px 21px 10px rgba(255,255,255,0.15);
 .fancy-button::after {
   --m-i: linear-gradient(#000, #000);
   --m-o: content-box, padding-box;
-  content: '';
+  content: "";
   position: absolute;
   left: 0;
   top: 0;
@@ -234,7 +233,15 @@ box-shadow: 0px 0px 21px 10px rgba(255,255,255,0.15);
   height: 100%;
   padding: var(--border-width);
   border-radius: var(--border-radius);
-  background-image: conic-gradient(#488cfb, #29dbbc, #ddf505, #ff9f0e, #e440bb, #655adc, #488cfb);
+  background-image: conic-gradient(
+    #488cfb,
+    #29dbbc,
+    #ddf505,
+    #ff9f0e,
+    #e440bb,
+    #655adc,
+    #488cfb
+  );
   -webkit-mask-image: var(--m-i), var(--m-i);
   mask-image: var(--m-i), var(--m-i);
   -webkit-mask-origin: var(--m-o);
@@ -285,7 +292,7 @@ box-shadow: 0px 0px 21px 10px rgba(255,255,255,0.15);
 }
 
 .button-border::before {
-  content: '';
+  content: "";
   position: absolute;
   top: -4px;
   left: -4px;
