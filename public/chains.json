@@ -96,7 +96,7 @@
       "accentColor": "#7342DC"
     },
     {
-      "name": "Binance Smart Chain",
+      "name": "BNB Smart Chain",
       "chainId": 56,
       "rpc": "https://rpc.ankr.com/bsc/248c5470b02742b543b7e8732daf515872c25f82c352598b4a154199f39a99b0",
       "wssRpc": "",
