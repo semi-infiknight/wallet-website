@@ -110,7 +110,7 @@ const page = () => {
           />
         </Link>
         <p className="cursor-pointer" onClick={() => window.location.reload()}>
-          Gas checker
+          Gas Checker
         </p>
       </div>
 
@@ -118,7 +118,7 @@ const page = () => {
         <div
           className={`${
             hideUi ? "  md:hidden" : " justify-around"
-          } flex h-full md:w-1/2 w-full flex-col md:justify-between  p-4 md:p-8 md:pt-16`}
+          } flex h-full md:w-1/2 w-full flex-col md:justify-between  p-4 md:p-8 md:pt-12`}
         >
           <p
             className={
@@ -199,13 +199,20 @@ const page = () => {
             </div>
           </div>
 
-          <div className={!hideUi ? "hidden" : "w-full mt-6"}>
+          <div className={!hideUi ? "hidden" : "w-full mt-8"}>
             <p className="text-xl md:text-2xl lg:text-3xl font-semibold w-fit mx-auto">
               Total gas fees spent: ${totalGasFees}
             </p>
+            <p className="flex flex-col items-center gap-2 mt-4">
+              Want to save the gas fee for future transactions?
+                <a href="https://chromewebstore.google.com/detail/walletx-a-gasless-smart-w/mdjjoodeandllhefapdpnffjolechflh" target="_blank" className="w-fit px-3 py-1 rounded-md bg-gradient-to-r from-[#a961f0] to-[#6644e1]">
+                  Download Walletx
+                </a>{" "} 
+
+              </p>
           </div>
 
-          <div className=" mx-auto text-white mt-6 lg:mt-8 xl:mt-12 overflow-y-auto hide-scrollbar md:hidden">
+          <div className=" mx-auto text-white mt-8 lg:mt-8 xl:mt-12 overflow-y-auto hide-scrollbar md:hidden">
             {hideUi &&
               (!noTransactionsFound ? (
                 <div>
@@ -255,18 +262,25 @@ const page = () => {
         <div
           className={`${
             hideUi ? "w-full pb-0" : "w-1/2"
-          } p-8 pt-16 hidden md:flex flex-col`}
+          } p-8 pt-10 hidden md:flex flex-col`}
         >
           <div className="flex w-full">
-            <div className={!hideUi ? "hidden " : " flex w-1/2"}>
+            <div className={!hideUi ? "hidden " : " flex flex-col w-1/2"}>
               <p className="text-xl md:text-2xl lg:text-3xl font-semibold w-fit">
                 Total gas fees spent: ${totalGasFees}
+              </p>
+              <p className="flex flex-col justify-center gap-2 mt-4">
+              Want to save the gas fee for future transactions?
+                <a href="https://chromewebstore.google.com/detail/walletx-a-gasless-smart-w/mdjjoodeandllhefapdpnffjolechflh" target="_blank" className="w-fit px-3 py-1 rounded-md bg-gradient-to-r from-[#a961f0] to-[#6644e1]">
+                  Download Walletx
+                </a>{" "} 
+
               </p>
             </div>
 
             <form
               className={`${
-                hideUi ? "w-1/2  " : "w-full mt-4"
+                hideUi ? "w-1/2  " : "w-full mt-2"
               } flex flex-col items-center gap-4 relative`}
               onSubmit={getGas}
             >
