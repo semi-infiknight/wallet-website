@@ -32,6 +32,7 @@ const BottonDiv = ({ selectedFeature }) => {
     { href: "/about", label: "ABOUT", sound:  playSelect }, 
     { href: "/team", label: "TEAM", sound: playKnivesOut },
     { href: "/roadmap", label: "ROADMAP"  },
+    { href: "/gaschecker", label: "GAS CHECKER"},
     { href: "https://user.getwalletx.com/", label: "USER DASHBOARD", target: "_blank" },
   ];
 
@@ -70,7 +71,7 @@ const BottonDiv = ({ selectedFeature }) => {
               />
             </a>
           </div>
-      <div className="flex justify-center items-center gap-2 mb-4 md:mb-0">
+      <div className="flex flex-wrap justify-center items-center gap-2 mb-4 md:mb-0">
         {links.map((link, index) => (
           <React.Fragment key={index}>
             <span className=" opacity-70 h-1 w-1 rounded-full bg-white "></span>
