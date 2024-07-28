@@ -80,7 +80,7 @@
       "name": "Polygon ZKEVM",
       "chainId": 1101,
       "rpc": "https://rpc.ankr.com/polygon_zkevm/248c5470b02742b543b7e8732daf515872c25f82c352598b4a154199f39a99b0",
-      "wssRpc": "",
+      "wssRpc": "wss://rpc.ankr.com/polygon_zkevm/ws/248c5470b02742b543b7e8732daf515872c25f82c352598b4a154199f39a99b0",
       "nativeAsset": "ETH",
       "chainUri": "https://s2.coinmarketcap.com/static/img/coins/64x64/3890.png",
       "coinUri": "https://s2.coinmarketcap.com/static/img/coins/64x64/1027.png",
@@ -90,10 +90,10 @@
       "isMainnet": true,
       "isL2": true,
       "isERC20GasPaymentSupported": true,
-      "isEnabled": false,
+      "isEnabled": true,
       "isGaslessEnabled": true,
       "explorerUrl": "https://zkevm.polygonscan.com",
-      "accentColor": "#7342DC"
+      "accentColor": "#833BDD"
     },
     {
       "name": "BNB Smart Chain",
@@ -213,8 +213,8 @@
       "name": "Mantle",
       "chainId": 5000,
       "rpc": "https://rpc.ankr.com/mantle/248c5470b02742b543b7e8732daf515872c25f82c352598b4a154199f39a99b0",
-      "wssRpc": "",
-      "nativeAsset": "ETH",
+      "wssRpc": "wss://rpc.ankr.com/mantle/ws/248c5470b02742b543b7e8732daf515872c25f82c352598b4a154199f39a99b0",
+      "nativeAsset": "MNT",
       "chainUri": "https://s2.coinmarketcap.com/static/img/coins/64x64/27075.png",
       "coinUri": "https://s2.coinmarketcap.com/static/img/coins/64x64/1027.png",
       "bundlerUrl": "https://bundler.biconomy.io/api/v2/5000/we89s.HI7fopYh-dekl-45ic-af80-6877fewdew89",
@@ -223,10 +223,10 @@
       "isMainnet": true,
       "isL2": true,
       "isERC20GasPaymentSupported": false,
-      "isEnabled": false,
+      "isEnabled": true,
       "isGaslessEnabled": true,
       "explorerUrl": "https://mantlescan.info",
-      "accentColor": "#000000"
+      "accentColor": "#828384"
     },
     {
       "name": "Optimism BNB",
@@ -250,8 +250,8 @@
     {
       "name": "Blast",
       "chainId": 81457,
-      "rpc": "https://blast-mainnet.infura.io/v3/956551d130204ce8b7fb6b2a1919ac22",
-      "wssRpc": "wss://blast-mainnet.infura.io/ws/v3/956551d130204ce8b7fb6b2a1919ac22",
+      "rpc": "https://rpc.ankr.com/blast/248c5470b02742b543b7e8732daf515872c25f82c352598b4a154199f39a99b0",
+      "wssRpc": "wss://rpc.ankr.com/blast/ws/248c5470b02742b543b7e8732daf515872c25f82c352598b4a154199f39a99b0",
       "nativeAsset": "ETH",
       "chainUri": "https://cms-cdn.avascan.com/cms2/blast.dead36673539.png",
       "coinUri": "https://s2.coinmarketcap.com/static/img/coins/64x64/1027.png",
@@ -261,16 +261,16 @@
       "isMainnet": true,
       "isL2": true,
       "isERC20GasPaymentSupported": true,
-      "isEnabled": false,
+      "isEnabled": true,
       "isGaslessEnabled": true,
       "explorerUrl": "https://blastscan.io/",
-      "accentColor": "#FAFD2DCC"
+      "accentColor": "#FDFE01"
     },
     {
       "name": "Scroll",
       "chainId": 534352,
       "rpc": "https://rpc.ankr.com/scroll/248c5470b02742b543b7e8732daf515872c25f82c352598b4a154199f39a99b0",
-      "wssRpc": "",
+      "wssRpc": "wss://rpc.ankr.com/scroll/ws/248c5470b02742b543b7e8732daf515872c25f82c352598b4a154199f39a99b0",
       "nativeAsset": "ETH",
       "chainUri": "https://s2.coinmarketcap.com/static/img/coins/64x64/26998.png",
       "coinUri": "https://s2.coinmarketcap.com/static/img/coins/64x64/1027.png",
@@ -280,10 +280,10 @@
       "isMainnet": true,
       "isL2": true,
       "isERC20GasPaymentSupported": true,
-      "isEnabled": false,
+      "isEnabled": true,
       "isGaslessEnabled": true,
       "explorerUrl": "https://scrollscan.com",
-      "accentColor": "#FEF0DD"
+      "accentColor": "#FFEEDA"
     },
 
     {
@@ -550,7 +550,7 @@
       "isEnabled": false,
       "isGaslessEnabled": false,
       "explorerUrl": "https://sepolia.scrollscan.dev/",
-      "accentColor": "#FEF0DD"
+      "accentColor": "#FFEEDA"
     }
   ]
 }
