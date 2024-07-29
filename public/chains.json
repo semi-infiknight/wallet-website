@@ -17,7 +17,8 @@
       "isEnabled": true,
       "isGaslessEnabled": true,
       "explorerUrl": "https://etherscan.io",
-      "accentColor": "#828384"
+      "accentColor": "#828384",
+      "isOnlyEoa": false
     },
     {
       "name": "Polygon",
@@ -36,7 +37,8 @@
       "isEnabled": true,
       "isGaslessEnabled": true,
       "explorerUrl": "https://polygonscan.com",
-      "accentColor": "#7342DC"
+      "accentColor": "#7342DC",
+      "isOnlyEoa": false
     },
     {
       "name": "Arbitrum One",
@@ -55,7 +57,8 @@
       "isEnabled": true,
       "isGaslessEnabled": true,
       "explorerUrl": "https://arbiscan.io",
-      "accentColor": "#25A0EF"
+      "accentColor": "#25A0EF",
+      "isOnlyEoa": false
     },
     {
       "name": "Polygon ZKEVM",
@@ -74,7 +77,8 @@
       "isEnabled": true,
       "isGaslessEnabled": true,
       "explorerUrl": "https://zkevm.polygonscan.com",
-      "accentColor": "#833BDD"
+      "accentColor": "#833BDD",
+      "isOnlyEoa": false
     },
     {
       "name": "BNB Smart Chain",
@@ -93,7 +97,8 @@
       "isEnabled": true,
       "isGaslessEnabled": true,
       "explorerUrl": "https://bscscan.com",
-      "accentColor": "#F3BA2F"
+      "accentColor": "#F3BA2F",
+      "isOnlyEoa": false
     },
     {
       "name": "Optimism",
@@ -112,7 +117,8 @@
       "isEnabled": true,
       "isGaslessEnabled": true,
       "explorerUrl": "https://optimistic.etherscan.io",
-      "accentColor": "#FE0521"
+      "accentColor": "#FE0521",
+      "isOnlyEoa": false
     },
     {
       "name": "Avalanche",
@@ -131,7 +137,8 @@
       "isEnabled": true,
       "isGaslessEnabled": true,
       "explorerUrl": "https://snowtrace.io",
-      "accentColor": "#E84141"
+      "accentColor": "#E84141",
+      "isOnlyEoa": false
     },
     {
       "name": "Base",
@@ -150,7 +157,8 @@
       "isEnabled": true,
       "isGaslessEnabled": true,
       "explorerUrl": "https://basescan.org",
-      "accentColor": "#0A54FF"
+      "accentColor": "#0A54FF",
+      "isOnlyEoa": false
     },
     {
       "name": "Linea",
@@ -169,7 +177,8 @@
       "isEnabled": true,
       "isGaslessEnabled": true,
       "explorerUrl": "https://lineascan.build",
-      "accentColor": "#000000"
+      "accentColor": "#000000",
+      "isOnlyEoa": false
     },
     {
       "name": "Mantle",
@@ -188,7 +197,8 @@
       "isEnabled": true,
       "isGaslessEnabled": true,
       "explorerUrl": "https://mantlescan.info",
-      "accentColor": "#828384"
+      "accentColor": "#828384",
+      "isOnlyEoa": false
     },
     {
       "name": "Blast",
@@ -207,7 +217,8 @@
       "isEnabled": true,
       "isGaslessEnabled": true,
       "explorerUrl": "https://blastscan.io/",
-      "accentColor": "#FDFE01"
+      "accentColor": "#FDFE01",
+      "isOnlyEoa": false
     },
     {
       "name": "Scroll",
@@ -226,7 +237,8 @@
       "isEnabled": true,
       "isGaslessEnabled": true,
       "explorerUrl": "https://scrollscan.com",
-      "accentColor": "#FFEEDA"
+      "accentColor": "#FFEEDA",
+      "isOnlyEoa": false
     },
 
     {
@@ -246,7 +258,8 @@
       "isEnabled": true,
       "isGaslessEnabled": true,
       "explorerUrl": "https://sepolia.etherscan.io",
-      "accentColor": "#828384"
+      "accentColor": "#828384",
+      "isOnlyEoa": false
     },
     {
       "name": "Polygon Amoy",
@@ -265,7 +278,8 @@
       "isEnabled": true,
       "isGaslessEnabled": true,
       "explorerUrl": "https://www.oklink.com/amoy",
-      "accentColor": "#7342DC"
+      "accentColor": "#7342DC",
+      "isOnlyEoa": false
     },
     {
       "name": "BSC Testnet",
@@ -284,7 +298,8 @@
       "isEnabled": true,
       "isGaslessEnabled": false,
       "explorerUrl": "https://testnet.bscscan.com",
-      "accentColor": "#f3ba2f"
+      "accentColor": "#f3ba2f",
+      "isOnlyEoa": false
     },
     {
       "name": "Optimism Sepolia",
@@ -303,7 +318,8 @@
       "isEnabled": true,
       "isGaslessEnabled": true,
       "explorerUrl": "https://sepolia-optimism.etherscan.io/",
-      "accentColor": "#FE0521"
+      "accentColor": "#FE0521",
+      "isOnlyEoa": false
     },
     {
       "name": "Avalanche Fuji",
@@ -322,7 +338,8 @@
       "isEnabled": true,
       "isGaslessEnabled": true,
       "explorerUrl": "https://testnet.avascan.info/blockchain/c",
-      "accentColor": "#E84141"
+      "accentColor": "#E84141",
+      "isOnlyEoa": false
     },
     {
       "name": "Arbitrum Sepolia",
@@ -341,7 +358,8 @@
       "isEnabled": true,
       "isGaslessEnabled": true,
       "explorerUrl": "https://sepolia.arbiscan.io/",
-      "accentColor": "#25A0EF"
+      "accentColor": "#25A0EF",
+      "isOnlyEoa": false
     },
     {
       "name": "Base Sepolia",
@@ -360,7 +378,8 @@
       "isEnabled": true,
       "isGaslessEnabled": true,
       "explorerUrl": "https://sepolia.basescan.org/",
-      "accentColor": "#0A54FF"
+      "accentColor": "#0A54FF",
+      "isOnlyEoa": false
     },
     {
       "name": "Blast Sepolia",
@@ -379,7 +398,8 @@
       "isEnabled": true,
       "isGaslessEnabled": true,
       "explorerUrl": "https://testnet.blastscan.io",
-      "accentColor": "#FAFD2DCC"
+      "accentColor": "#FAFD2DCC",
+      "isOnlyEoa": false
     }
   ]
 }
