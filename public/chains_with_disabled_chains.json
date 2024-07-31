@@ -285,6 +285,26 @@
       "explorerUrl": "https://scrollscan.com",
       "accentColor": "#FFEEDA"
     },
+    {
+      "name": "Viction",
+      "chainId": 88,
+      "rpc": "https://rpc.viction.xyz",
+      "wssRpc": "",
+      "nativeAsset": "VIC",
+      "chainUri": "https://assets.coingecko.com/coins/images/3416/standard/viction.jpeg",
+      "coinUri": "https://assets.coingecko.com/coins/images/3416/standard/viction.jpeg",
+      "bundlerUrl": "",
+      "paymasterUrl": "",
+      "paymasterApiKey": "",
+      "isMainnet": false,
+      "isL2": false,
+      "isERC20GasPaymentSupported": false,
+      "isEnabled": false,
+      "isGaslessEnabled": true,
+      "explorerUrl": "https:/vicscan.xyz",
+      "accentColor": "#F9F6D7",
+      "isOnlyEoa": true
+    },
 
     {
       "name": "Ethereum Sepolia",
@@ -551,6 +571,26 @@
       "isGaslessEnabled": false,
       "explorerUrl": "https://sepolia.scrollscan.dev/",
       "accentColor": "#FFEEDA"
+    },
+    {
+      "name": "Viction Testnet",
+      "chainId": 89,
+      "rpc": "https://rpc-testnet.viction.xyz",
+      "wssRpc": "",
+      "nativeAsset": "VIC",
+      "chainUri": "https://assets.coingecko.com/coins/images/3416/standard/viction.jpeg",
+      "coinUri": "https://assets.coingecko.com/coins/images/3416/standard/viction.jpeg",
+      "bundlerUrl": "",
+      "paymasterUrl": "",
+      "paymasterApiKey": "",
+      "isMainnet": false,
+      "isL2": false,
+      "isERC20GasPaymentSupported": false,
+      "isEnabled": false,
+      "isGaslessEnabled": true,
+      "explorerUrl": "https://testnet.vicscan.xyz",
+      "accentColor": "#F9F6D7",
+      "isOnlyEoa": true
     }
   ]
 }
