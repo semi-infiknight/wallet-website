@@ -302,7 +302,7 @@
       "isEnabled": false,
       "isGaslessEnabled": false,
       "explorerUrl": "https:/vicscan.xyz",
-      "accentColor": "#F9F6D7CC",
+      "accentColor": "#CBC7AA",
       "isOnlyEoa": true
     },
 
@@ -589,7 +589,7 @@
       "isEnabled": false,
       "isGaslessEnabled": false,
       "explorerUrl": "https://testnet.vicscan.xyz",
-      "accentColor": "#F9F6D7CC",
+      "accentColor": "#CBC7AA",
       "isOnlyEoa": true
     }
   ]
