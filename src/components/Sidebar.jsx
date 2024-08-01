@@ -7,6 +7,7 @@ import unselect from "../assets/sounds/unselected.wav";
 import { useMute } from "../app/MuteContext";
 import Link from "next/link";
 import arrow from "../assets/icons/outward-arrow.svg"
+import discord from "../assets/socials/discord.svg"
 
 const Sidebar = ({ name, about, closeBtn }) => {
   const [playUnselect] = useSound(unselect, { volume: 0.25 });
@@ -53,6 +54,17 @@ const Sidebar = ({ name, about, closeBtn }) => {
                   Check your gas fees 
                 </Link>
                 <Image className="h-6 w-6 relative" src={arrow} />
+              </div>
+            )}
+            {name === "DApp Integrations" && (
+              <div className="hover:scale-105 duration-300 w-fit flex justify-center items-center gap-2 mt-4 ml-5  btn-gradient border-2 border-white shadow-sm shadow-black p-1 px-2 md:p-2 md:px-4 rounded-md" >
+                <a
+                  href="/gaschecker"
+                  className=" w-fit text-sm md:text-base text-white  whitespace-nowrap "
+                >
+                  Join Discord 
+                </a>
+                <Image className="h-6 w-6 relative scale-105" src={discord} />
               </div>
             )}
         </div>
