@@ -70,7 +70,7 @@ const illustrations = [
     name: "DApp Integrations",
     about: [
       "WalletX can seamlessly be connected to your favourite DApp to explore the web3 ecosystem!",
-      "We are working to get more and more DApps to support WalletX, but if you want a certain DApp to be supported then please send us a suggestion in our Discord! Join Discord button",
+      "We are working to get more and more DApps to support WalletX, but if you want a certain DApp to be supported then please send us a suggestion in our Discord!",
     ],
     css: " lg:mb-[-6em]",
     imgCss: "max-h-[9em] md:max-h-[11rem] lg:max-h-[15rem]",
