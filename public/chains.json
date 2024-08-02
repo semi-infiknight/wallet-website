@@ -226,7 +226,7 @@
       "rpc": "https://rpc.ankr.com/scroll/248c5470b02742b543b7e8732daf515872c25f82c352598b4a154199f39a99b0",
       "wssRpc": "wss://rpc.ankr.com/scroll/ws/248c5470b02742b543b7e8732daf515872c25f82c352598b4a154199f39a99b0",
       "nativeAsset": "ETH",
-      "chainUri": "https://s2.coinmarketcap.com/static/img/coins/64x64/26998.png",
+      "chainUri": "https://tokenlogo.xyz/assets/chain/scroll.svg",
       "coinUri": "https://s2.coinmarketcap.com/static/img/coins/64x64/1027.png",
       "bundlerUrl": "https://bundler.biconomy.io/api/v2/534352/we89s.HI7fopYh-dekl-45ic-af80-6877fewdew89",
       "paymasterUrl": "https://paymaster.biconomy.io/api/v1/534352/DsaWh-uD7.7f4b05cc-6eb2-4cff-9dc0-10e88e9f7da0",
