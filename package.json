@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@next/third-parties": "^14.2.3",
+    "@rive-app/react-canvas": "^4.13.6",
     "axios": "^1.7.2",
     "ethers": "^5.7.2",
     "framer-motion": "^11.1.7",
