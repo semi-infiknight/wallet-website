@@ -41,7 +41,6 @@ const page = () => {
 
   const getGas = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("getGas");
     setShowLoader(true);
     setNoTransactionsFound(false);
     try {
@@ -206,8 +205,8 @@ const page = () => {
             <p className="flex flex-col items-center gap-2 mt-4">
               Want to save the gas fee for future transactions?
                 <a href="https://chromewebstore.google.com/detail/walletx-a-gasless-smart-w/mdjjoodeandllhefapdpnffjolechflh" target="_blank" className="w-fit px-3 py-1 rounded-md bg-gradient-to-r from-[#a961f0] to-[#6644e1]">
-                  Download Walletx
-                </a>{" "} 
+                  Download WalletX
+                </a>
 
               </p>
           </div>
