@@ -340,6 +340,26 @@
       "accentColor": "#CBC7AA",
       "isOnlyEoa": true
     },
+    {
+      "name": "Milkomeda Cardano (C1)",
+      "chainId": 2001,
+      "rpc": "https://rpc-mainnet-cardano-evm.c1.milkomeda.com ",
+      "wssRpc": "",
+      "nativeAsset": "MilkADA",
+      "chainUri": "https://s2.coinmarketcap.com/static/img/coins/64x64/2010.png",
+      "coinUri": "https://s2.coinmarketcap.com/static/img/coins/64x64/2010.png",
+      "bundlerUrl": "",
+      "paymasterUrl": "",
+      "paymasterApiKey": "",
+      "isMainnet": true,
+      "isL2": false,
+      "isERC20GasPaymentSupported": false,
+      "isEnabled": true,
+      "isGaslessEnabled": false,
+      "explorerUrl": "https://explorer-mainnet-cardano-evm.c1.milkomeda.com",
+      "accentColor": "#1442B3",
+      "isOnlyEoa": true
+    },
 
     {
       "name": "Ethereum Sepolia",
