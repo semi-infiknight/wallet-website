@@ -84,6 +84,12 @@ const team: TeamMember[] = [
     image: rohit,
     telegram: "https://t.me/cryptorohittt",
   },
+  { name: "xhakti", image: shakti, telegram: "https://t.me/web3xhakti" },
+  {
+    name: "viky4web3",
+    image: vicky,
+    telegram: "https://t.me/viky4web3",
+  },
   {
     name: "web3sandyyy",
     image: sandeep,
@@ -94,14 +100,8 @@ const team: TeamMember[] = [
     image: suraj,
     telegram: "https://t.me/walleyx_suraj",
   },
-  { name: "xhakti", image: shakti, telegram: "https://t.me/web3xhakti" },
   {
-    name: "viky4web3",
-    image: vicky,
-    telegram: "https://t.me/viky4web3",
-  },
-  {
-    name: "abhishek",
+    name: "devon",
     image: abhishek,
     telegram: "https://t.me/abhishek_007",
   },
