@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import logo from "../../assets/logo.png";
 import Image, { StaticImageData } from "next/image";
 import dynamic from "next/dynamic";
@@ -69,50 +69,82 @@ const generateRandomWiggleAnimation = () => {
 };
 
 const illustrations = [
-  illustration1,
   illustration2,
+  illustration3,
+  illustration2,
+  illustration1,
   illustration3,
   illustration4,
   illustration5,
+  illustration5,
+  illustration1,
+  illustration4,
+  null,
+  null,
   null,
   null,
 ];
 
-const team: TeamMember[] = [
-  {
-    name: "cryptorohittt",
-    image: rohit,
-    telegram: "https://t.me/cryptorohittt",
-  },
-  { name: "xhakti", image: shakti, telegram: "https://t.me/web3xhakti" },
-  {
-    name: "viky4web3",
-    image: vicky,
-    telegram: "https://t.me/viky4web3",
-  },
-  {
-    name: "web3sandyyy",
-    image: sandeep,
-    telegram: "https://t.me/web3sandyyy",
-  },
-  {
-    name: "suraj",
-    image: suraj,
-    telegram: "https://t.me/walleyx_suraj",
-  },
-  {
-    name: "devon",
-    image: abhishek,
-    telegram: "https://t.me/abhishek_007",
-  },
-  {
-    name: "kunalshah017",
-    image: kunal,
-    telegram: "https://t.me/kunalshah017",
-  },
+const team: TeamMember[][] = [
+  [
+    {
+      name: "cryptorohittt",
+      image: rohit,
+      telegram: "https://t.me/cryptorohittt",
+    },
+    { name: "xhakti", image: shakti, telegram: "https://t.me/web3xhakti" },
+    {
+      name: "viky4web3",
+      image: vicky,
+      telegram: "https://t.me/viky4web3",
+    },
+    {
+      name: "web3sandyyy",
+      image: sandeep,
+      telegram: "https://t.me/web3sandyyy",
+    },
+    {
+      name: "suraj",
+      image: suraj,
+      telegram: "https://t.me/walleyx_suraj",
+    },
+  ],
+  [
+    {
+      name: "cryptorohittt",
+      image: rohit,
+      telegram: "https://t.me/cryptorohittt",
+    },
+    { name: "xhakti", image: shakti, telegram: "https://t.me/web3xhakti" },
+    {
+      name: "viky4web3",
+      image: vicky,
+      telegram: "https://t.me/viky4web3",
+    },
+    {
+      name: "web3sandyyy",
+      image: sandeep,
+      telegram: "https://t.me/web3sandyyy",
+    },
+    {
+      name: "suraj",
+      image: suraj,
+      telegram: "https://t.me/walleyx_suraj",
+    },
+  ],
+  [
+    {
+      name: "devon",
+      image: abhishek,
+      telegram: "https://t.me/abhishek_007",
+    },
+    {
+      name: "kunalshah017",
+      image: kunal,
+      telegram: "https://t.me/kunalshah017",
+    },
+  ],
 ];
-
-let slideLeft = true;
 
 const TeamMember = ({ name, image, telegram }: TeamMember) => {
   const [isClient, setIsClient] = useState(false);
@@ -124,8 +156,9 @@ const TeamMember = ({ name, image, telegram }: TeamMember) => {
   const illustrationTop =
     illustrations[Math.floor(Math.random() * illustrations.length)];
 
-  const illustrationBottom =
-    illustrations[Math.floor(Math.random() * illustrations.length)];
+  const illustrationBottom = illustrations.filter(
+    (illustration) => illustration !== illustrationTop
+  )[Math.floor(Math.random() * (illustrations.length - 1))];
 
   const animation = generateRandomWiggleAnimation();
 
@@ -133,33 +166,25 @@ const TeamMember = ({ name, image, telegram }: TeamMember) => {
 
   return (
     <Link href={telegram} target="_blank">
-      <MotionDiv
-        initial={{ opacity: 0, x: slideLeft ? 100 : -100 }}
-        animate={{ opacity: 1, x: 0 }}
-        exit={{ opacity: 0, x: slideLeft ? 100 : -100 }}
-        transition={{ duration: 0.3 }}
-        className="flex flex-col items-center justify-center relative h-fit"
-      >
-        <MotionDiv
-          className="absolute md:-top-1 md:left-0 top-0 -left-3"
-          animate={animation}
-        >
+      <div className="flex flex-col items-center justify-center relative h-fit">
+        <MotionDiv className="absolute md:-top-1 md:left-0 top-0 left-0">
           {illustrationTop !== null && (
             <Image
               src={illustrationTop}
               alt="illustration"
-              className="md:h-10 md:w-10 h-8 w-8"
+              className="md:h-10 md:w-10 h-5 w-5"
+              onError={(e) => (e.currentTarget.style.display = "none")}
             />
           )}
         </MotionDiv>
-        <div className="md:w-44 md:h-44 h-24 w-24 bg-[#9d6cff] flex justify-center items-end rounded-full overflow-hidden z-10">
-          <Image src={image} alt={name} className="md:w-36 md:h-36 h-20 w-20" />
+        <div className="md:w-44 md:h-44 h-20 w-20 bg-[#9d6cff] flex justify-center items-end rounded-full overflow-hidden z-10">
+          <Image src={image} alt={name} className="md:w-36 md:h-36 h-16 w-16" />
         </div>
         <div className="text-white mt-4 md:text-lg text-sm font-montserrat font-semibold">
           {name}
         </div>
         <MotionDiv
-          className="absolute md:bottom-7 md:right-2 bottom-9 -right-3"
+          className="absolute md:bottom-7 md:right-2 bottom-9 -right-1"
           animate={animation}
           transition={{
             duration: 0.5,
@@ -172,74 +197,128 @@ const TeamMember = ({ name, image, telegram }: TeamMember) => {
             <Image
               src={illustrationBottom}
               alt="illustration"
-              className="md:h-10 md:w-10 h-8 w-8"
+              className="md:h-10 md:w-10 h-5 w-5"
+              onError={(e) => (e.currentTarget.style.display = "none")}
             />
           )}
         </MotionDiv>
+      </div>
+    </Link>
+  );
+};
+
+const AnimatedButton = ({
+  btnText,
+  link,
+  newTab,
+}: {
+  btnText: string;
+  link: string;
+  newTab: boolean;
+}) => {
+  const [isClicked, setIsClicked] = useState(false);
+
+  const handleClick = () => {
+    setIsClicked(true);
+  };
+
+  return (
+    <Link href={link} target={newTab ? "_blank" : "_self"}>
+      <MotionDiv
+        whileTap={{ scale: 0.95, x: 2, y: 2 }}
+        className="relative cursor-pointer"
+        onMouseDown={handleClick}
+        onMouseLeave={() => setIsClicked(false)}
+      >
+        <MotionDiv
+          className="absolute top-0 left-0 w-full h-full bg-[#eb42f9] rounded-full"
+          animate={{ x: isClicked ? 1 : 4, y: isClicked ? 1 : 4 }}
+          transition={{ type: "spring", stiffness: 300 }}
+        />
+        <div className="relative bg-white py-2 px-4 md:text-xl text-sm font-montserrat font-medium rounded-full">
+          {btnText}
+        </div>
       </MotionDiv>
     </Link>
   );
 };
 
 const Page = () => {
-  const [currentPage, setCurrentPage] = useState(0);
-  const itemsPerPage = 5;
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
 
-  // Calculate current members to show based on currentPage
-  const currentMembers = team.slice(
-    currentPage * itemsPerPage,
-    (currentPage + 1) * itemsPerPage
-  );
+  const [showLeftArrow, setShowLeftArrow] = useState(false);
+  const [showRightArrow, setShowRightArrow] = useState(false);
 
-  const canGoForward = (currentPage + 1) * itemsPerPage < team.length;
-  const canGoBackward = currentPage > 0;
+  const totalSlides = team.length;
+  const [currentSlide, setCurrentSlide] = useState(0);
 
-  const handleNextPage = () => {
-    if (canGoForward) {
-      slideLeft = true;
-      setCurrentPage((prevPage) => prevPage + 1);
+  useEffect(() => {
+    const checkArrowsVisibility = () => {
+      if (!scrollContainerRef.current) return;
+
+      const container = scrollContainerRef.current;
+      const { scrollLeft, scrollWidth, clientWidth } = container;
+
+      setShowLeftArrow(scrollLeft > 0);
+      setShowRightArrow(scrollWidth > clientWidth + scrollLeft);
+    };
+
+    checkArrowsVisibility();
+    window.addEventListener("resize", checkArrowsVisibility);
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.addEventListener(
+        "scroll",
+        checkArrowsVisibility
+      );
+    }
+
+    return () => {
+      window.removeEventListener("resize", checkArrowsVisibility);
+      if (scrollContainerRef.current) {
+        scrollContainerRef.current.removeEventListener(
+          "scroll",
+          checkArrowsVisibility
+        );
+      }
+    };
+  }, []);
+
+  const handleRightSwipe = () => {
+    if (scrollContainerRef.current && currentSlide < totalSlides - 1) {
+      setCurrentSlide((prevSlide) => prevSlide + 1);
+      const containerWidth = scrollContainerRef.current.offsetWidth;
+      scrollContainerRef.current.scrollBy({
+        left: containerWidth + 1,
+        behavior: "smooth",
+      });
     }
   };
 
-  const handlePreviousPage = () => {
-    if (canGoBackward) {
-      slideLeft = false;
-      setCurrentPage((prevPage) => prevPage - 1);
+  const handleLeftSwipe = () => {
+    if (scrollContainerRef.current && currentSlide > 0) {
+      setCurrentSlide((prevSlide) => prevSlide - 1);
+      console.log("left swipe");
+      const containerWidth = scrollContainerRef.current.offsetWidth;
+      scrollContainerRef.current.scrollBy({
+        left: -containerWidth - 1,
+        behavior: "smooth",
+      });
     }
   };
 
   return (
     <div className="min-h-screen h-full w-full bg-gradient p-4 md:p-6 flex flex-col justify-center items-center">
-      <div className="text-white md:text-5xl text-2xl font-medium font-montserrat ">
+      <div className="text-white md:text-[3.25rem] text-2xl font-medium font-montserrat ">
         wow... you caught us IRL!
       </div>
-      <div className="text-white text-center md:text-2xl text-[0.85rem] font-medium font-montserrat mt-4 ">
+      <div className="text-white text-center md:text-2xl text-[0.7rem] font-medium font-montserrat md:mt-[1.5rem] ">
         tap the person you want to connect with on telegram
       </div>
-      <div className="md:w-[90%] min-h-[300px] w-full grid grid-cols-3 gap-4 md:mt-20 mt-16 relative md:p-10 md:px-24 auto-cols-max justify-items-center">
-        {canGoForward && (
+      <div className="relative md:w-[90%] min-h-[300px] w-full md:mt-16 mt-7 flex justify-center">
+        {showLeftArrow && (
           <div
-            className="absolute top-1/2 right-0 -translate-y-1/2 cursor-pointer"
-            onClick={handleNextPage}
-          >
-            <Image
-              src={arrow}
-              alt="arrow"
-              className="md:w-24 md:h-24 w-12 h-12"
-            />
-          </div>
-        )}
-        <div className="col-span-full flex flex-wrap justify-center items-center md:gap-28 gap-7">
-          <AnimatePresence mode="wait">
-            {currentMembers.map((member) => (
-              <TeamMember key={member.name} {...member} />
-            ))}
-          </AnimatePresence>
-        </div>
-        {canGoBackward && (
-          <div
-            className="absolute top-1/2 left-0 -translate-y-1/2 cursor-pointer"
-            onClick={handlePreviousPage}
+            className="absolute top-1/2 left-0 -translate-y-1/2 cursor-pointer z-10"
+            onClick={handleLeftSwipe}
           >
             <Image
               src={arrow}
@@ -248,40 +327,82 @@ const Page = () => {
             />
           </div>
         )}
+
+        <div
+          ref={scrollContainerRef}
+          className="md:w-[90%] min-h-[300px] w-full relative flex overflow-auto hide-scrollbar"
+        >
+          {team.map((members) => (
+            <div className="w-full flex-shrink-0 flex flex-wrap justify-center items-center md:gap-28 gap-10">
+              {members.map((member) => (
+                <TeamMember key={member.name} {...member} />
+              ))}
+            </div>
+          ))}
+        </div>
+
+        {showRightArrow && (
+          <div
+            className="absolute top-1/2 right-0 -translate-y-1/2 cursor-pointer z-10"
+            onClick={handleRightSwipe}
+          >
+            <Image
+              src={arrow}
+              alt="arrow"
+              className="md:w-24 md:h-24 w-12 h-12"
+            />
+          </div>
+        )}
+
+        <div className="absolute -bottom-7 md:-bottom-3 left-0 right-0 flex justify-center items-center">
+          {Array.from({ length: totalSlides }).map((_, index) => (
+            <div
+              key={index}
+              className={`w-3 h-3 mx-1 rounded-full cursor-pointer transition-all duration-300 ${
+                currentSlide === index ? "bg-[#9d6cff]" : "bg-gray-400 scale-75"
+              }`}
+              onClick={() => {
+                if (scrollContainerRef.current) {
+                  setCurrentSlide(index);
+                  scrollContainerRef.current.scrollTo({
+                    left: scrollContainerRef.current.clientWidth * index,
+                    behavior: "smooth",
+                  });
+                }
+              }}
+            />
+          ))}
+        </div>
       </div>
 
-      <div className="flex md:flex-row flex-col justify-center items-center md:gap-10 gap-5 md:mt-20 mt-10">
-        <Link href={"/"}>
-          <div className="bg-white py-2 px-4 text-xl font-montserrat font-medium rounded-full cursor-pointer">
-            website?
-          </div>
-        </Link>
-        <Image src={logo} alt="logo" className="h-10 w-auto" />
-        <Link href={"https://app.getwalletx.com/"} target="_blank">
-          <div className="bg-white py-2 px-4 text-xl font-montserrat font-medium rounded-full">
-            webapp?
-          </div>
-        </Link>
+      <div className="flex md:flex-row flex-col justify-center items-center md:gap-10 gap-5 md:mt-16 mt-12">
+        <AnimatedButton btnText="website?" link={"/"} newTab={false} />
+        <Image src={logo} alt="logo" className="md:h-10 h-7 w-auto" />
+        <AnimatedButton
+          btnText="webapp?"
+          link={"https://app.getwalletx.com/"}
+          newTab={true}
+        />
       </div>
-      <div className="flex gap-7 mt-10">
+      <div className="flex justify-center items-center gap-7 mt-5">
         <Link href="https://discord.gg/Mc2XAUMvGb" target="_blank">
           <Image
             src={discord}
-            className="md:h-10 md:w-10 h-8 w-8"
+            className="md:h-10 md:w-10 h-7 w-7"
             alt="discord"
           />
         </Link>
         <Link href="https://twitter.com/getwalletx" target="_blank">
           <Image
             src={twitter}
-            className="md:h-9 md:w-9 h-6 w-6"
+            className="md:h-9 md:w-9 h-5 w-5"
             alt="twitter"
           />
         </Link>
         <Link href="https://t.me/getwalletx" target="_blank">
           <Image
             src={telegram}
-            className="md:h-10 md:w-10 h-8 w-8"
+            className="md:h-10 md:w-10 h-7 w-7"
             alt="telegram"
           />
         </Link>
@@ -291,21 +412,21 @@ const Page = () => {
         >
           <Image
             src={linkedin}
-            className="md:h-10 md:w-10 h-8 w-8"
+            className="md:h-10 md:w-10 h-7 w-7"
             alt="linkedin"
           />
         </Link>
         <Link href="https://getwalletx.medium.com/" target="_blank">
           <Image
             src={medium}
-            className="md:h-10 md:w-10 h-8 w-8"
+            className="md:h-10 md:w-10 h-7 w-7"
             alt="medium"
           />
         </Link>
         <Link href="https://www.youtube.com/@getWalletX" target="_blank">
           <Image
             src={youtube}
-            className="md:h-10 md:w-10 h-8 w-8"
+            className="md:h-10 md:w-10 h-7 w-7"
             alt="youtube"
           />
         </Link>
