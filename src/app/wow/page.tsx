@@ -155,7 +155,16 @@ const TeamMember = ({ name, image, telegram }: TeamMember) => {
       className="flex flex-col items-center justify-center relative h-fit"
       onClick={handleClick}
     >
-      <MotionDiv className="absolute md:top-1 md:-left-2 top-0 left-0">
+      <MotionDiv
+        className="absolute md:top-1 md:-left-2 top-0 left-0"
+        animate={animation}
+        transition={{
+          duration: 0.5,
+          ease: "easeInOut",
+          repeat: Infinity,
+          repeatType: "loop",
+        }}
+      >
         {illustrationTop !== null && (
           <Image
             src={illustrationTop}
