@@ -26,8 +26,8 @@ import telegram from "../../assets/socials/telegram.svg";
 import linkedin from "../../assets/socials/linkedin.svg";
 import medium from "../../assets/socials/medium.svg";
 import youtube from "../../assets/socials/youtube.svg";
-import arrow from "../../assets/icons/arrow.svg";
-import { AnimatePresence } from "framer-motion";
+import animatedArrow from "../../assets/icons/animated_arrow.webp";
+import angle from "../../assets/icons/angle.svg";
 
 type TeamMember = {
   name: string;
@@ -83,6 +83,7 @@ const illustrations = [
   null,
   null,
   null,
+  null,
 ];
 
 const team: TeamMember[][] = [
@@ -130,6 +131,14 @@ const TeamMember = ({ name, image, telegram }: TeamMember) => {
     setIsClient(true);
   }, []);
 
+  const handleClick = (e: React.MouseEvent) => {
+    e.preventDefault(); // Prevent the default link redirection
+
+    setTimeout(() => {
+      window.open(telegram, "_blank"); // Open the link in a new tab after 200ms
+    }, 250);
+  };
+
   const illustrationTop =
     illustrations[Math.floor(Math.random() * illustrations.length)];
 
@@ -142,45 +151,59 @@ const TeamMember = ({ name, image, telegram }: TeamMember) => {
   if (!isClient) return null;
 
   return (
-    <Link href={telegram} target="_blank">
-      <div className="flex flex-col items-center justify-center relative h-fit">
-        <MotionDiv className="absolute md:-top-1 md:left-0 top-0 left-0">
-          {illustrationTop !== null && (
-            <Image
-              src={illustrationTop}
-              alt="illustration"
-              className="md:h-10 md:w-10 h-5 w-5"
-              onError={(e) => (e.currentTarget.style.display = "none")}
-            />
-          )}
-        </MotionDiv>
-        <div className="md:w-44 md:h-44 h-20 w-20 bg-[#9d6cff] flex justify-center items-end rounded-full overflow-hidden z-10">
-          <Image src={image} alt={name} className="md:w-36 md:h-36 h-16 w-16" />
-        </div>
-        <div className="text-white mt-4 md:text-lg text-sm font-montserrat font-semibold">
-          {name}
-        </div>
-        <MotionDiv
-          className="absolute md:bottom-7 md:right-2 bottom-9 -right-1"
-          animate={animation}
-          transition={{
-            duration: 0.5,
-            ease: "easeInOut",
-            repeat: Infinity,
-            repeatType: "loop",
-          }}
-        >
-          {illustrationBottom !== null && (
-            <Image
-              src={illustrationBottom}
-              alt="illustration"
-              className="md:h-10 md:w-10 h-5 w-5"
-              onError={(e) => (e.currentTarget.style.display = "none")}
-            />
-          )}
-        </MotionDiv>
+    <div
+      className="flex flex-col items-center justify-center relative h-fit"
+      onClick={handleClick}
+    >
+      <MotionDiv className="absolute md:top-1 md:-left-2 top-0 left-0">
+        {illustrationTop !== null && (
+          <Image
+            src={illustrationTop}
+            alt="illustration"
+            className="md:h-10 md:w-10 h-5 w-5 select-none"
+            onError={(e) => (e.currentTarget.style.display = "none")}
+            draggable={false}
+          />
+        )}
+      </MotionDiv>
+      <MotionDiv
+        className="bg-[#9d6cff] rounded-full overflow-hidden z-10 w-20 md:w-24 lg:w-36 aspect-square"
+        initial={{ scale: 1 }}
+        whileTap={{ scale: 0.9 }}
+        animate={{ scale: 1 }}
+        transition={{ duration: 0.2 }}
+      >
+        <Image
+          src={image}
+          alt={name}
+          className="object-cover w-full h-full select-none"
+          draggable={false}
+        />
+      </MotionDiv>
+      <div className="text-white mt-4 md:text-lg text-sm font-montserrat font-semibold">
+        {name}
       </div>
-    </Link>
+      <MotionDiv
+        className="absolute md:bottom-7 md:right-2 bottom-9 -right-1"
+        animate={animation}
+        transition={{
+          duration: 0.5,
+          ease: "easeInOut",
+          repeat: Infinity,
+          repeatType: "loop",
+        }}
+      >
+        {illustrationBottom !== null && (
+          <Image
+            src={illustrationBottom}
+            alt="illustration"
+            className="md:h-10 md:w-10 h-5 w-5 select-none"
+            onError={(e) => (e.currentTarget.style.display = "none")}
+            draggable={false}
+          />
+        )}
+      </MotionDiv>
+    </div>
   );
 };
 
@@ -204,16 +227,19 @@ const AnimatedButton = ({
       <MotionDiv
         whileTap={{ scale: 0.95, x: 2, y: 2 }}
         className="relative cursor-pointer"
-        onMouseDown={handleClick}
-        onMouseLeave={() => setIsClicked(false)}
+        onTapStart={handleClick}
+        onTapCancel={() => setIsClicked(false)}
       >
         <MotionDiv
           className="absolute top-0 left-0 w-full h-full bg-[#eb42f9] rounded-full"
           animate={{ x: isClicked ? 1 : 4, y: isClicked ? 1 : 4 }}
           transition={{ type: "spring", stiffness: 300 }}
         />
-        <div className="relative bg-white py-2 px-4 md:text-xl text-sm font-montserrat font-medium rounded-full">
+        <div className="relative bg-white py-2 px-2 pl-4 md:text-xl text-sm font-montserrat font-medium rounded-full flex justify-center items-center">
           {btnText}
+          <span>
+            <Image src={angle} alt="angle" className="md:h-7 md:w-7 h-5 w-5 " />
+          </span>
         </div>
       </MotionDiv>
     </Link>
@@ -240,7 +266,8 @@ const Page = () => {
       setShowRightArrow(scrollWidth > clientWidth + scrollLeft);
     };
 
-    checkArrowsVisibility();
+    const timeoutId = setTimeout(checkArrowsVisibility, 100);
+
     window.addEventListener("resize", checkArrowsVisibility);
     if (scrollContainerRef.current) {
       scrollContainerRef.current.addEventListener(
@@ -250,6 +277,7 @@ const Page = () => {
     }
 
     return () => {
+      clearTimeout(timeoutId);
       window.removeEventListener("resize", checkArrowsVisibility);
       if (scrollContainerRef.current) {
         scrollContainerRef.current.removeEventListener(
@@ -291,47 +319,51 @@ const Page = () => {
       <div className="text-white text-center md:text-2xl text-[0.7rem] font-medium font-montserrat md:mt-[1.5rem] ">
         tap the person you want to connect with on telegram
       </div>
-      <div className="relative md:w-[90%] min-h-[300px] w-full md:mt-16 mt-7 flex justify-center">
+      <div className="relative md:w-[90%] w-full md:mt-20 mt-12 flex justify-center">
         {showLeftArrow && (
           <div
-            className="absolute top-1/2 left-0 -translate-y-1/2 cursor-pointer z-10"
+            className="absolute md:top-1/2 top-[60%] md:-left-6 left-0 -translate-y-1/2 cursor-pointer z-10"
             onClick={handleLeftSwipe}
           >
             <Image
-              src={arrow}
+              src={animatedArrow}
               alt="arrow"
-              className="md:w-24 md:h-24 w-12 h-12 rotate-180"
+              className="md:w-28 md:h-28 h-12 w-12 rotate-180 select-none"
+              draggable={false}
             />
           </div>
         )}
 
         <div
           ref={scrollContainerRef}
-          className="md:w-[90%] min-h-[300px] w-full relative flex overflow-auto hide-scrollbar"
+          className="md:w-[90%] w-full relative flex overflow-auto hide-scrollbar"
         >
           {team.map((members) => (
-            <div className="w-full flex-shrink-0 flex flex-wrap justify-center items-center md:gap-28 gap-10">
-              {members.map((member) => (
-                <TeamMember key={member.name} {...member} />
-              ))}
+            <div className="w-full flex-shrink-0 grid md:grid-cols-5 grid-cols-3 auto-cols-max justify-items-center items-center ">
+              <div className="col-span-full flex flex-wrap justify-evenly w-full gap-4 ">
+                {members.map((member) => (
+                  <TeamMember key={member.name} {...member} />
+                ))}
+              </div>
             </div>
           ))}
         </div>
 
         {showRightArrow && (
           <div
-            className="absolute top-1/2 right-0 -translate-y-1/2 cursor-pointer z-10"
+            className="absolute md:top-1/2 top-[60%] md:-right-6 right-0 -translate-y-1/2 cursor-pointer z-10"
             onClick={handleRightSwipe}
           >
             <Image
-              src={arrow}
+              src={animatedArrow}
               alt="arrow"
-              className="md:w-24 md:h-24 w-12 h-12"
+              className="md:w-28 md:h-28 h-12 w-12 select-none"
+              draggable={false}
             />
           </div>
         )}
 
-        <div className="absolute -bottom-7 md:-bottom-3 left-0 right-0 flex justify-center items-center">
+        <div className="absolute -bottom-7 md:-bottom-10 left-0 right-0 flex justify-center items-center">
           {Array.from({ length: totalSlides }).map((_, index) => (
             <div
               key={index}
@@ -352,7 +384,7 @@ const Page = () => {
         </div>
       </div>
 
-      <div className="flex md:flex-row flex-col justify-center items-center md:gap-10 gap-5 md:mt-16 mt-12">
+      <div className="flex justify-center items-center md:gap-10 gap-5 md:mt-24 mt-12">
         <AnimatedButton btnText="website?" link={"/"} newTab={false} />
         <Image src={logo} alt="logo" className="md:h-10 h-7 w-auto" />
         <AnimatedButton
@@ -361,7 +393,7 @@ const Page = () => {
           newTab={true}
         />
       </div>
-      <div className="flex justify-center items-center gap-7 mt-5">
+      <div className="flex justify-center items-center gap-7 mt-7">
         <Link href="https://discord.gg/Mc2XAUMvGb" target="_blank">
           <Image
             src={discord}
@@ -389,7 +421,7 @@ const Page = () => {
         >
           <Image
             src={linkedin}
-            className="md:h-10 md:w-10 h-7 w-7"
+            className="md:h-12 md:w-12 h-7 w-7"
             alt="linkedin"
           />
         </Link>
